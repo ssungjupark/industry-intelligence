@@ -3,14 +3,18 @@ import { notFound, redirect } from 'next/navigation';
 import { productData } from '@/lib/product-data';
 import { ChangeFeed } from '@/components/product/changes';
 import { CompanyBriefing } from '@/components/product/company-briefing';
+import { CompanyPerformancePanel } from '@/components/product/company-performance';
 import { CompanyTable } from '@/components/product/company-table';
 import { Implications } from '@/components/product/implications';
 import { SourceDocuments } from '@/components/product/source-documents';
 import { OfficialSources } from '@/components/product/official-sources';
 import { PublicationTimeline } from '@/components/product/publication-timeline';
 import { updated } from '@/components/product/format';
+import performanceData from '@/config/company-performance.json';
+import type { CompanyPerformance } from '@/lib/company-performance';
 
 export const dynamic = 'force-dynamic';
+const companyPerformance = performanceData as Record<string, CompanyPerformance | undefined>;
 
 export default async function CompanyPage({ params, searchParams }: {
   params: Promise<{ slug: string }>;
@@ -28,6 +32,7 @@ export default async function CompanyPage({ params, searchParams }: {
   const localName = typeof company.metadata?.label === 'string' ? company.metadata.label : company.name;
   const title = company.country === 'KR' ? localName : company.name;
   const companyChanges = data.changes.filter((change) => change.entity_id === company.id);
+  const performance = companyPerformance[company.slug];
 
   return (
     <>
@@ -49,6 +54,7 @@ export default async function CompanyPage({ params, searchParams }: {
       {tab === 'implications'
         ? <Implications items={data.implications} changes={data.changes}/>
         : <>
+          {performance && <CompanyPerformancePanel key={company.slug} data={performance}/>}
           <PublicationTimeline documents={data.documents} companies={[company]} title="최근 공식 발표" limit={3} showCompany={false} preferredIds={data.preferredPublicationIds}/>
           <CompanyBriefing slug={company.slug} documents={data.documents}/>
           {companyChanges.length > 0 && <ChangeFeed changes={companyChanges}/>}

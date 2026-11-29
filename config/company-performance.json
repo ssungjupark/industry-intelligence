@@ -1,0 +1,390 @@
+{
+  "samsung-electronics": {
+    "currency": "KRW",
+    "standard": "K-IFRS",
+    "quarters": [
+      {
+        "year": 2024,
+        "quarter": 3,
+        "end": "2024-09-30",
+        "revenue": 79098731,
+        "operatingProfit": 9183371,
+        "sourceUrl": "https://images.samsung.com/kdp/ir/financial-info/2025/2025_con_quarter03_soi.pdf#page=1"
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "end": "2024-12-31",
+        "revenue": 75790000,
+        "operatingProfit": 6490000,
+        "sourceUrl": "https://www.samsung.com/sec/ir/reports-disclosures/public-disclosure/3492/",
+        "preliminary": true
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "end": "2025-03-31",
+        "revenue": 79140503,
+        "operatingProfit": 6685272,
+        "sourceUrl": "https://images.samsung.com/kdp/ir/financial-info/2026/2026_con_quarter01_soi.pdf#page=1"
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "end": "2025-06-30",
+        "revenue": 74566317,
+        "operatingProfit": 4676057,
+        "sourceUrl": "https://images.samsung.com/kdp/ir/financial-info/2025/2025_con_quarter02_soi.pdf#page=1"
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 86061747,
+        "operatingProfit": 12166062,
+        "sourceUrl": "https://images.samsung.com/kdp/ir/financial-info/2025/2025_con_quarter03_soi.pdf#page=1"
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "end": "2025-12-31",
+        "revenue": 93840000,
+        "operatingProfit": 20070000,
+        "sourceUrl": "https://www.samsung.com/sec/ir/reports-disclosures/public-disclosure/3715/",
+        "preliminary": true
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "end": "2026-03-31",
+        "revenue": 133873444,
+        "operatingProfit": 57232797,
+        "sourceUrl": "https://images.samsung.com/kdp/ir/financial-info/2026/2026_con_quarter01_soi.pdf#page=1"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 171499470,
+        "operatingProfit": 89492412,
+        "sourceUrl": "https://images.samsung.com/kdp/ir/financial-info/2026/2026_con_quarter02_soi.pdf#page=1"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 195253209,
+        "operatingProfit": 107440482,
+        "sourceUrl": "https://images.samsung.com/kdp/ir/financial-info/2026/2026_con_quarter03_soi.pdf#page=1"
+      }
+    ],
+    "reportedHalves": [
+      {
+        "year": 2025,
+        "half": 1,
+        "end": "2025-06-30",
+        "revenue": 153706820,
+        "operatingProfit": 11361329,
+        "sourceUrl": "https://images.samsung.com/kdp/ir/financial-info/2025/2025_con_quarter02_soi.pdf#page=1"
+      },
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2026-06-30",
+        "revenue": 305372914,
+        "operatingProfit": 146725209,
+        "sourceUrl": "https://images.samsung.com/kdp/ir/financial-info/2026/2026_con_quarter02_soi.pdf#page=1"
+      }
+    ]
+  },
+  "sk-hynix": {
+    "currency": "KRW",
+    "standard": "K-IFRS",
+    "quarters": [
+      {
+        "year": 2024,
+        "quarter": 3,
+        "end": "2024-09-30",
+        "revenue": 17573100,
+        "operatingProfit": 7030000,
+        "sourceUrl": "https://news.skhynix.com/en/sk-hynix-announces-4q24-financial-results/",
+        "preliminary": true
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "end": "2024-12-31",
+        "revenue": 19767000,
+        "operatingProfit": 8082800,
+        "sourceUrl": "https://news.skhynix.com/en/sk-hynix-announces-4q24-financial-results/",
+        "preliminary": true
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "end": "2025-03-31",
+        "revenue": 17639100,
+        "operatingProfit": 7440500,
+        "sourceUrl": "https://news.skhynix.com/en/sk-hynix-announces-1q25-financial-results/",
+        "preliminary": true
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "end": "2025-06-30",
+        "revenue": 22232000,
+        "operatingProfit": 9212900,
+        "sourceUrl": "https://news.skhynix.com/en/sk-hynix-announces-2q25-financial-results/",
+        "preliminary": true
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 24448900,
+        "operatingProfit": 11383400,
+        "sourceUrl": "https://news.skhynix.com/en/sk-hynix-announces-3q25-financial-results/",
+        "preliminary": true
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "end": "2025-12-31",
+        "revenue": 32826700,
+        "operatingProfit": 19169600,
+        "sourceUrl": "https://news.skhynix.com/en/sk-hynix-announces-fy25-financial-results/",
+        "preliminary": true
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "end": "2026-03-31",
+        "revenue": 52576300,
+        "operatingProfit": 37610300,
+        "sourceUrl": "https://news.skhynix.com/en/q1-2026-business-results/",
+        "preliminary": true
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 79318700,
+        "operatingProfit": 60542600,
+        "sourceUrl": "https://news.skhynix.com/en/q2-2026-business-results/",
+        "preliminary": true
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 104615500,
+        "operatingProfit": 83333800,
+        "sourceUrl": "https://news.skhynix.com/en/q3-2026-business-results/",
+        "preliminary": true
+      }
+    ]
+  },
+  "hyundai-motor": {
+    "currency": "KRW",
+    "standard": "K-IFRS",
+    "quarters": [
+      {
+        "year": 2024,
+        "quarter": 3,
+        "end": "2024-09-30",
+        "revenue": 42928000,
+        "operatingProfit": 3581000,
+        "sourceUrl": "https://www.hyundai.com/content/hyundai/worldwide/en/newsroom/detail/hyundai-motor-announces-2025-q3-business-results-0000001042.html"
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "end": "2024-12-31",
+        "revenue": 46623701,
+        "operatingProfit": 2822194,
+        "sourceUrl": "https://www.hyundai.com/worldwide/en/company/ir/notices/view-0000000347-en-10-1-",
+        "preliminary": true
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "end": "2025-03-31",
+        "revenue": 44407761,
+        "operatingProfit": 3633609,
+        "sourceUrl": "https://www.hyundai.com/worldwide/en/company/ir/notices/view-0000000326-en-10-1-",
+        "preliminary": true
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "end": "2025-06-30",
+        "revenue": 48286677,
+        "operatingProfit": 3601597,
+        "sourceUrl": "https://www.hyundai.com/worldwide/en/company/ir/notices/view-0000000326-en-10-1-",
+        "preliminary": true
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 46721448,
+        "operatingProfit": 2537266,
+        "sourceUrl": "https://www.hyundai.com/worldwide/en/company/ir/notices/view-0000000347-en-10-1-",
+        "preliminary": true
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "end": "2025-12-31",
+        "revenue": 46838586,
+        "operatingProfit": 1695379,
+        "sourceUrl": "https://www.hyundai.com/worldwide/en/company/ir/notices/view-0000000347-en-10-1-",
+        "preliminary": true
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "end": "2026-03-31",
+        "revenue": 45938886,
+        "operatingProfit": 2514686,
+        "sourceUrl": "https://www.hyundai.com/worldwide/en/company/ir/notices/view-0000000362-en-50-1-2026",
+        "preliminary": true
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 49215328,
+        "operatingProfit": 2850888,
+        "sourceUrl": "https://www.hyundai.com/worldwide/en/company/ir/notices/view-0000000373-en-50-1-2026",
+        "preliminary": true
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 45110247,
+        "operatingProfit": 2677232,
+        "sourceUrl": "https://www.hyundai.com/worldwide/en/company/ir/notices/view-0000000382-en-50-1-2026",
+        "preliminary": true
+      }
+    ],
+    "reportedHalves": [
+      {
+        "year": 2025,
+        "half": 1,
+        "end": "2025-06-30",
+        "revenue": 92694438,
+        "operatingProfit": 7235206,
+        "sourceUrl": "https://www.hyundai.com/worldwide/en/company/ir/notices/view-0000000326-en-10-1-",
+        "preliminary": true
+      },
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2026-06-30",
+        "revenue": 95154214,
+        "operatingProfit": 5365574,
+        "sourceUrl": "https://www.hyundai.com/worldwide/en/company/ir/notices/view-0000000373-en-50-1-2026",
+        "preliminary": true
+      }
+    ]
+  },
+  "nvidia": {
+    "currency": "USD",
+    "standard": "US GAAP",
+    "fiscalYearLabels": true,
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2024-10-27",
+        "revenue": 35082,
+        "operatingProfit": 21869,
+        "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2025"
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "end": "2025-01-26",
+        "revenue": 39331,
+        "operatingProfit": 24034,
+        "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025"
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "end": "2025-04-27",
+        "revenue": 44062,
+        "operatingProfit": 21638,
+        "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2025-07-27",
+        "revenue": 46743,
+        "operatingProfit": 28440,
+        "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2025-10-26",
+        "revenue": 57006,
+        "operatingProfit": 36010,
+        "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026"
+      },
+      {
+        "year": 2026,
+        "quarter": 4,
+        "end": "2026-01-25",
+        "revenue": 68127,
+        "operatingProfit": 44299,
+        "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026"
+      },
+      {
+        "year": 2027,
+        "quarter": 1,
+        "end": "2026-04-26",
+        "revenue": 81615,
+        "operatingProfit": 53536,
+        "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2027"
+      },
+      {
+        "year": 2027,
+        "quarter": 2,
+        "end": "2026-07-26",
+        "revenue": 96221,
+        "operatingProfit": 63734,
+        "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027"
+      },
+      {
+        "year": 2027,
+        "quarter": 3,
+        "end": "2026-10-25",
+        "revenue": 115844,
+        "operatingProfit": 77520,
+        "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+      }
+    ],
+    "reportedHalves": [
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2025-07-27",
+        "revenue": 90805,
+        "operatingProfit": 50078,
+        "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026"
+      },
+      {
+        "year": 2027,
+        "half": 1,
+        "end": "2026-07-26",
+        "revenue": 177837,
+        "operatingProfit": 117270,
+        "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027"
+      }
+    ]
+  }
+}
