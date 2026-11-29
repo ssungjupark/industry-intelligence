@@ -2,8 +2,24 @@
   {
     "industrySlug": "semiconductor",
     "from": "2026-10-28",
-    "through": "2026-11-18",
+    "through": "2026-11-20",
     "items": [
+      {
+        "date": "2026-11-20",
+        "company": "삼성전자",
+        "title": "삼성전자, 메모리·시스템반도체 사업 책임자 교체",
+        "summary": "삼성전자는 황상준 사장을 메모리사업부장, 조상연 사장을 시스템LSI사업부장으로 선임했습니다. 이종명 사장은 반도체 부문 최고기술책임자와 반도체연구소장을 겸합니다.",
+        "sourceUrl": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EC%82%AC%EC%9E%A5%EB%8B%A8-%EC%9D%B8%EC%82%AC-2",
+        "sourceLabel": "삼성전자 공식 발표"
+      },
+      {
+        "date": "2026-11-20",
+        "company": "SK하이닉스",
+        "title": "SK하이닉스, 서버 여러 대가 메모리를 공유하는 기술 시연",
+        "summary": "SK하이닉스는 슈퍼컴퓨팅 행사에서 서버 여러 대가 AI의 중간 계산 결과를 공동 메모리에 저장하고 다시 불러오는 기술을 시연했습니다. 시연 장비는 CXL 연결로 DRAM과 SSD를 함께 사용합니다.",
+        "sourceUrl": "https://news.skhynix.com/en/sc26-ai-hpc-exhibition/",
+        "sourceLabel": "SK하이닉스 공식 발표"
+      },
       {
         "date": "2026-11-18",
         "company": "삼성전기 · 엔비디아",
@@ -88,14 +104,30 @@
         "summary": "아리스타는 여러 AI 시스템이 요청을 나눠 처리할 때 전송 지연을 줄이기 위해 R4 네트워크 제품군을 확대했습니다.",
         "sourceUrl": "https://www.arista.com/en/company/news/press-release/25174-pr-20261117",
         "sourceLabel": "아리스타 공식 발표"
+      },
+      {
+        "date": "2026-11-17",
+        "company": "AMD · 네이사",
+        "title": "인도 네이사, AMD GPU를 탑재한 AI 서버 가동",
+        "summary": "인도 클라우드 업체 네이사는 AMD MI350X GPU를 탑재한 전용 AI 서버를 가동했습니다. 기업 고객은 이 서버에서 AI 모델을 학습시키거나 이미 학습한 모델을 실행할 수 있습니다.",
+        "sourceUrl": "https://newsroom.amd.com/news/neysa-scales-ai-infrastructure-india/",
+        "sourceLabel": "AMD 공식 발표"
       }
     ]
   },
   {
     "industrySlug": "cloud-software",
     "from": "2026-11-11",
-    "through": "2026-11-24",
+    "through": "2026-11-25",
     "items": [
+      {
+        "date": "2026-11-25",
+        "company": "구글 클라우드",
+        "title": "구글 빅쿼리, 다른 클라우드 데이터 조회 기능 정식 출시",
+        "summary": "구글 클라우드는 모든 빅쿼리 리전에서 AWS, 마이크로소프트 애저, 세일즈포스 데이터 360의 데이터를 조회할 수 있는 연결 기능을 정식 출시했습니다.",
+        "sourceUrl": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_25_2026",
+        "sourceLabel": "구글 클라우드 출시 기록"
+      },
       {
         "date": "2026-11-24",
         "company": "AWS",
@@ -124,7 +156,7 @@
   },
   {
     "industrySlug": "consumer-electronics",
-    "from": "2026-11-12",
+    "from": "2026-11-03",
     "through": "2026-11-23",
     "items": [
       {
@@ -150,6 +182,14 @@
         "summary": "삼성전자는 젠틀몬스터와 워비파커가 디자인에 참여한 스마트 안경의 12월 출시 계획을 공개했습니다.",
         "sourceUrl": "https://news.samsung.com/global/samsung-announces-december-release-for-intelligent-eyewear-bringing-a-smarter-way-to-see-the-world",
         "sourceLabel": "삼성전자 뉴스룸"
+      },
+      {
+        "date": "2026-11-03",
+        "company": "LG전자",
+        "title": "LG전자, 스마트 TV 미술 서비스에 조선 왕실 작품 21점 추가",
+        "summary": "LG전자는 스마트 TV용 미술 서비스 ‘LG 갤러리+’에 조선 왕실 문화를 주제로 한 디지털 작품 21점을 추가했습니다. 경복궁 건축, 궁중 회화, 도자기를 담은 첫 지역 문화 시리즈입니다.",
+        "sourceUrl": "https://www.lgcorp.com/media/release/30743",
+        "sourceLabel": "LG 공식 발표"
       }
     ]
   },
@@ -183,6 +223,14 @@
             "label": "토요타 공식 상세표 (Excel)"
           }
         ]
+      },
+      {
+        "date": "2026-11-27",
+        "company": "현대자동차",
+        "title": "현대차, 중국에서 2027년 아이오닉 두 모델 출시 계획 공개",
+        "summary": "현대차는 광저우 모터쇼에서 중국 시장용 전기 SUV 콘셉트 ‘머큐리’를 공개했습니다. 2027년 머큐리 양산형과 주행거리 연장형 아이오닉 V를, 2028년에는 어스 콘셉트의 양산형을 출시할 계획입니다.",
+        "sourceUrl": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000001311",
+        "sourceLabel": "현대차 공식 발표"
       },
       {
         "date": "2026-11-10",
@@ -234,7 +282,7 @@
   },
   {
     "industrySlug": "aerospace-defense",
-    "from": "2026-11-17",
+    "from": "2026-11-11",
     "through": "2026-11-19",
     "items": [
       {
@@ -260,14 +308,46 @@
         "summary": "에어버스는 레바논 미들 이스트 항공에 첫 A321XLR을 인도했다고 발표했습니다.",
         "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-11-middle-east-airlines-takes-delivery-of-its-first-airbus-a321xlr",
         "sourceLabel": "에어버스 공식 발표"
+      },
+      {
+        "date": "2026-11-15",
+        "company": "보잉 · 필리핀항공",
+        "title": "필리핀항공, 보잉 787-10 15대 주문 확정",
+        "summary": "필리핀항공은 7월 발표했던 보잉 787-10 15대 주문을 확정했습니다. 계약에는 5대를 추가로 구매할 수 있는 옵션이 포함됐습니다.",
+        "sourceUrl": "https://boeing.mediaroom.com/2026-11-15-Boeing-and-Philippine-Airlines-Finalize-Order-for-up-to-20-787-Dreamliners?asPDF=1",
+        "sourceLabel": "보잉 공식 발표"
+      },
+      {
+        "date": "2026-11-11",
+        "company": "에어버스 · 캐세이그룹",
+        "title": "캐세이그룹, 에어버스 항공기 14대 추가 주문",
+        "summary": "캐세이그룹은 에어버스 A330-900 11대와 A321neo 3대를 확정 주문했습니다. 이번 계약으로 캐세이그룹의 A330-900 확정 주문은 총 41대가 됐습니다.",
+        "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-11-the-cathay-group-orders-14-additional-airbus-aircraft",
+        "sourceLabel": "에어버스 공식 발표"
       }
     ]
   },
   {
     "industrySlug": "power-infrastructure",
     "from": "2026-11-06",
-    "through": "2026-11-11",
+    "through": "2026-11-24",
     "items": [
+      {
+        "date": "2026-11-24",
+        "company": "슈나이더 일렉트릭",
+        "title": "슈나이더 일렉트릭, 7개 파트너와 배전 기술 공동 개발",
+        "summary": "슈나이더 일렉트릭은 넥상스와 제이콥스 등 7개 파트너와 배전 기술을 공동 개발한다고 발표했습니다. 협력 범위에는 교류와 직류를 함께 쓰는 배전 설계와 소프트웨어로 전력 흐름을 제어하는 기술이 포함됩니다.",
+        "sourceUrl": "https://www.se.com/ie/en/about-us/newsroom/news/press-releases/Schneider-Electric-launches-Partnerships-for-Innovation-to-shape-the-next-generation-of-electrical-distribution-6b046145cd8125d80004ee98/",
+        "sourceLabel": "슈나이더 일렉트릭 공식 발표"
+      },
+      {
+        "date": "2026-11-19",
+        "company": "지멘스 · 에넥시스",
+        "title": "지멘스·에넥시스, 네덜란드 변전소 최대 800곳 설치 추진",
+        "summary": "네덜란드 배전사 에넥시스는 지멘스의 사전 조립 장비를 적용해 연간 변전소 설치 역량을 약 10곳에서 약 100곳으로 늘릴 계획입니다. 목표는 8년간 최대 800곳입니다.",
+        "sourceUrl": "https://press.siemens.com/global/fi/node/7498",
+        "sourceLabel": "지멘스 공식 발표"
+      },
       {
         "date": "2026-11-11",
         "company": "지멘스 에너지",
@@ -316,6 +396,14 @@
         "sourceLabel": "SEC 공시"
       },
       {
+        "date": "2026-11-04",
+        "company": "토탈에너지스",
+        "title": "토탈에너지스, 중국에 연 90만 톤 LNG 공급 기본합의",
+        "summary": "토탈에너지스는 중국 장쑤궈신그룹에 LNG를 연 90만 톤씩 공급하기로 기본합의했습니다. 최종 매매계약이 체결되면 2028년부터 15년간 공급할 예정입니다.",
+        "sourceUrl": "https://totalenergies.com/newsroom/chine-totalenergies-fournira-900-000-tonnes-de-gnl-par-an-a-jiangsu-guoxin-group-pendant-15-ans-517516/?lang=eng",
+        "sourceLabel": "토탈에너지스 공식 발표"
+      },
+      {
         "date": "2026-11-01",
         "company": "에니",
         "title": "에니, 모잠비크 해상 LNG 사업의 시추 시작",
@@ -339,6 +427,14 @@
         "sourceLabel": "BHP 현장 설명 자료"
       },
       {
+        "date": "2026-11-04",
+        "company": "프리포트맥모란",
+        "title": "프리포트맥모란, 미국 구리 광산에 45억 달러 증설 승인",
+        "summary": "프리포트맥모란 이사회는 애리조나주 배그대드 광산의 증설과 현대화에 45억 달러를 투자하는 계획을 승인했습니다. 회사는 증설 후 장기 구리 생산량이 연간 4억 파운드를 넘을 것으로 예상합니다.",
+        "sourceUrl": "https://investors.fcx.com/investors/news-releases/news-release-details/2026/Freeport-Announces-Plans-to-Boost-U-S--Copper--Molybdenum-Production/default.aspx",
+        "sourceLabel": "프리포트맥모란 공식 발표"
+      },
+      {
         "date": "2026-10-30",
         "company": "리오 틴토",
         "title": "리오 틴토, 오유톨고이 지하 구리 광산 운영 단계적 재개",
@@ -359,8 +455,22 @@
   {
     "industrySlug": "biopharma",
     "from": "2026-11-16",
-    "through": "2026-11-20",
+    "through": "2026-11-23",
     "items": [
+      {
+        "date": "2026-11-23",
+        "company": "로슈",
+        "title": "미 FDA, 로슈의 초기 유방암 수술 후 보조치료제 승인",
+        "summary": "미국 FDA는 재발 위험이 중간 이상인 특정 초기 유방암 성인의 수술 후 보조치료로 기레데스트란트를 승인했습니다. 3상에서 3년간 침습성 암 재발이나 사망 없이 지낸 비율은 기레데스트란트군 92.4%, 기존 호르몬 치료군 89.6%였습니다.",
+        "sourceUrl": "https://www.roche.com/investors/updates/inv-update-2026-11-23",
+        "sourceLabel": "로슈 공식 발표",
+        "references": [
+          {
+            "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-giredestrant-adjuvant-treatment-er-positive-her2-negative-stage-i-ii-and-iii-breast",
+            "label": "미 FDA 승인 발표"
+          }
+        ]
+      },
       {
         "date": "2026-11-20",
         "company": "존슨앤드존슨",
@@ -390,8 +500,16 @@
   {
     "industrySlug": "consumer-luxury",
     "from": "2026-11-04",
-    "through": "2026-11-13",
+    "through": "2026-11-20",
     "items": [
+      {
+        "date": "2026-11-20",
+        "company": "LVMH · 리모와",
+        "title": "리모와, 오리지널 여행가방으로 맞춤 서비스 확대",
+        "summary": "LVMH 산하 리모와가 오리지널 여행가방까지 맞춤 서비스를 확대했습니다. 새 가방과 이미 구매한 가방 모두 바퀴, 손잡이, 가죽 태그를 12가지 색상으로 바꿀 수 있습니다.",
+        "sourceUrl": "https://www.lvmh.com/fr/les-actualites-lvmh/lart-doffrir-rimowa-etend-son-service-de-personnalisation-unique-a-la-collection-original",
+        "sourceLabel": "LVMH 공식 발표"
+      },
       {
         "date": "2026-11-13",
         "company": "리치몬트",
@@ -442,6 +560,14 @@
             "baseline": "가맹점·결제 처리 분야"
           }
         ]
+      },
+      {
+        "date": "2026-11-18",
+        "company": "마스터카드 · 테무",
+        "title": "마스터카드·테무, 온라인 간편결제 도입 검토",
+        "summary": "마스터카드와 테무는 카드 번호를 매번 입력하지 않아도 되는 간편결제 도입을 검토하기로 했습니다. 양사는 결제 사기와 정상 거래의 승인 거절을 줄이는 방안도 살펴볼 계획입니다.",
+        "sourceUrl": "https://www.mastercard.com/global/en/news-and-trends/press/2026/november/mastercard-temu-expand-collaboration.html",
+        "sourceLabel": "마스터카드 공식 발표"
       },
       {
         "date": "2026-10-29",
