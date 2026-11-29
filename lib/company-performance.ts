@@ -11,8 +11,8 @@ type Quarter = ReportedPeriod & { quarter: 1 | 2 | 3 | 4 };
 type Half = ReportedPeriod & { half: 1 | 2 };
 
 export type CompanyPerformance = {
-  currency: 'KRW' | 'USD';
-  standard: 'K-IFRS' | 'US GAAP';
+  currency: keyof typeof performanceCurrencies;
+  standard: 'K-IFRS' | 'US GAAP' | 'IFRS' | 'TIFRS';
   fiscalYearLabels?: boolean;
   quarters: Quarter[];
   reportedHalves?: Half[];
@@ -30,6 +30,13 @@ export const performanceMetrics = {
   operatingProfit: '영업이익',
   operatingMargin: '영업이익률',
 } satisfies Record<PerformanceMetric, string>;
+
+export const performanceCurrencies = {
+  KRW: { unit: '조 원', exactUnit: '백만 원', divisor: 1_000_000 },
+  USD: { unit: '십억 달러', exactUnit: '백만 달러', divisor: 1000 },
+  TWD: { unit: '십억 대만달러', exactUnit: '백만 대만달러', divisor: 1000 },
+  JPY: { unit: '조 엔', exactUnit: '백만 엔', divisor: 1_000_000 },
+};
 
 export function performancePeriods(series: CompanyPerformance, interval: PerformanceInterval): PerformancePeriod[] {
   const { quarters, reportedHalves = [] } = series;

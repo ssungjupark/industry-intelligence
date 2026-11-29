@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import {
+  performanceCurrencies,
   performanceMetrics,
   performancePeriods,
   performanceValue,
@@ -35,8 +36,7 @@ export function CompanyPerformancePanel({ data }: { data: CompanyPerformance }) 
   const latestData = latest?.data;
   if (!latestData) return null;
 
-  const currencyUnit = data.currency === 'KRW' ? '조 원' : '십억 달러';
-  const divisor = data.currency === 'KRW' ? 1_000_000 : 1000;
+  const { unit: currencyUnit, exactUnit, divisor } = performanceCurrencies[data.currency];
   const fiscal = data.fiscalYearLabels ?? false;
   const priorYear = periods.find(period => period.key === latest.key - (interval === 'quarter' ? 4 : 2))?.data;
   const chartValues = periods.map(period => period.data ? performanceValue(period.data, metric) : null);
@@ -53,7 +53,6 @@ export function CompanyPerformancePanel({ data }: { data: CompanyPerformance }) 
     : `${money.format(value / divisor)} ${currencyUnit}`;
   const chartAmount = (value: number) => metric === 'operatingMargin' ? number.format(value) : money.format(value / divisor);
   const selectedValue = performanceValue(selectedData, metric);
-  const exactUnit = data.currency === 'KRW' ? '백만 원' : '백만 달러';
   const detailAmount = selectedValue === null ? '—' : metric === 'operatingMargin'
     ? displayValue(selectedValue, metric)
     : `${exactMoney.format(selectedValue)} ${exactUnit}`;

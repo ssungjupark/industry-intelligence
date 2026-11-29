@@ -386,5 +386,375 @@
         "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027"
       }
     ]
+  },
+  "tsmc": {
+    "currency": "TWD",
+    "standard": "TIFRS",
+    "quarters": [
+      {
+        "year": 2024,
+        "quarter": 3,
+        "end": "2024-09-30",
+        "revenue": 759690,
+        "operatingProfit": 360770,
+        "sourceUrl": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/qr/phase4_reports/2024-10/e39cbdb85e21c1f9080be1a4ba966bb21a526b1c/3Q24ManagementReport.pdf#page=1"
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "end": "2024-12-31",
+        "revenue": 868460,
+        "operatingProfit": 425710,
+        "sourceUrl": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2025-01/2d8b2bb6fc3b5887d24ae0635f639c1cdca834f3/4Q24ManagementReport.pdf#page=1"
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "end": "2025-03-31",
+        "revenue": 839250,
+        "operatingProfit": 407080,
+        "sourceUrl": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/qr/phase4_reports/2026-04/9f060092ba29ff3630cfdaefd67774026195e135/1Q26ManagementReport.pdf#page=1"
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "end": "2025-06-30",
+        "revenue": 933790,
+        "operatingProfit": 463420,
+        "sourceUrl": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/qr/phase4_reports/2025-07/3145487c31efd1e24ab378d0e64e4a83ef9776ef/2Q25ManagementReport.pdf#page=1"
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 989920,
+        "operatingProfit": 500690,
+        "sourceUrl": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/f83780000ddc0c3b48e57a87eab6814c4ab35058/3Q26%20ManagementReport.pdf#page=1"
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "end": "2025-12-31",
+        "revenue": 1046090,
+        "operatingProfit": 564900,
+        "sourceUrl": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/qr/phase4_reports/2026-01/a920e9c2e3879f198dc700d041344229e7ffb438/4Q25%20Management%20Report.pdf#page=1"
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "end": "2026-03-31",
+        "revenue": 1134100,
+        "operatingProfit": 658970,
+        "sourceUrl": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/qr/phase4_reports/2026-04/9f060092ba29ff3630cfdaefd67774026195e135/1Q26ManagementReport.pdf#page=1"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 1270380,
+        "operatingProfit": 766600,
+        "sourceUrl": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/qr/phase4_reports/2026-07/bf09036349a253e83f78155099133806cad0320b/2Q26%20ManagementReport.pdf#page=1"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 1494240,
+        "operatingProfit": 876450,
+        "sourceUrl": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/f83780000ddc0c3b48e57a87eab6814c4ab35058/3Q26%20ManagementReport.pdf#page=1"
+      }
+    ],
+    "reportedHalves": [
+      {
+        "year": 2025,
+        "half": 1,
+        "end": "2025-06-30",
+        "revenue": 1773045.533,
+        "operatingProfit": 870504.446,
+        "sourceUrl": "https://investor.tsmc.com/sites/ir/financial-report/2026/TSMC%202026Q2%20Consolidated%20Financial%20Statements_E_3.pdf"
+      },
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2026-06-30",
+        "revenue": 2404483.69,
+        "operatingProfit": 1425568.793,
+        "sourceUrl": "https://investor.tsmc.com/sites/ir/financial-report/2026/TSMC%202026Q2%20Consolidated%20Financial%20Statements_E_3.pdf"
+      }
+    ]
+  },
+  "micron": {
+    "currency": "USD",
+    "standard": "US GAAP",
+    "fiscalYearLabels": true,
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 1,
+        "end": "2024-11-28",
+        "revenue": 8709,
+        "operatingProfit": 2174,
+        "sourceUrl": "https://investors.micron.com/news/press-release/2024/Micron-Technology-Inc--Reports-Results-for-the-First-Quarter-of-Fiscal-2025-12-18-2024/default.aspx"
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "end": "2025-02-27",
+        "revenue": 8053,
+        "operatingProfit": 1773,
+        "sourceUrl": "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Third-Quarter-of-Fiscal-2025-06-25-2025/default.aspx"
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-05-29",
+        "revenue": 9301,
+        "operatingProfit": 2169,
+        "sourceUrl": "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Third-Quarter-of-Fiscal-2025-06-25-2025/default.aspx"
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "end": "2025-08-28",
+        "revenue": 11315,
+        "operatingProfit": 3654,
+        "sourceUrl": "https://investors.micron.com/news/press-release/2025/Micron-Technology-Inc--Reports-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2025-09-23-2025/default.aspx"
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "end": "2025-11-27",
+        "revenue": 13643,
+        "operatingProfit": 6136,
+        "sourceUrl": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Results-for-the-Second-Quarter-of-Fiscal-2026-03-18-2026/default.aspx"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-02-26",
+        "revenue": 23860,
+        "operatingProfit": 16135,
+        "sourceUrl": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Results-for-the-Second-Quarter-of-Fiscal-2026-03-18-2026/default.aspx"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-05-28",
+        "revenue": 41456,
+        "operatingProfit": 33318,
+        "sourceUrl": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-Third-Quarter-of-Fiscal-2026/default.aspx"
+      },
+      {
+        "year": 2026,
+        "quarter": 4,
+        "end": "2026-09-03",
+        "revenue": 54229,
+        "operatingProfit": 43751,
+        "sourceUrl": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/default.aspx"
+      }
+    ],
+    "reportedHalves": [
+      {
+        "year": 2025,
+        "half": 1,
+        "end": "2025-02-27",
+        "revenue": 16762,
+        "operatingProfit": 3947,
+        "sourceUrl": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Results-for-the-Second-Quarter-of-Fiscal-2026-03-18-2026/default.aspx"
+      },
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2026-02-26",
+        "revenue": 37503,
+        "operatingProfit": 22271,
+        "sourceUrl": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Results-for-the-Second-Quarter-of-Fiscal-2026-03-18-2026/default.aspx"
+      }
+    ]
+  },
+  "toyota-motor": {
+    "currency": "JPY",
+    "standard": "IFRS",
+    "fiscalYearLabels": true,
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2024-12-31",
+        "revenue": 12391000,
+        "operatingProfit": 1215200,
+        "sourceUrl": "https://global.toyota/pages/global_toyota/ir/financial-results/2026_3q_presentation_en.pdf#page=19"
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "end": "2025-03-31",
+        "revenue": 12363100,
+        "operatingProfit": 1116000,
+        "sourceUrl": "https://global.toyota/pages/global_toyota/ir/financial-results/2026_4q_presentation_en.pdf#page=25"
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "end": "2025-06-30",
+        "revenue": 12253300,
+        "operatingProfit": 1166100,
+        "sourceUrl": "https://global.toyota/pages/global_toyota/ir/financial-results/2027_1q_presentation_en.pdf#page=6"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2025-09-30",
+        "revenue": 12377400,
+        "operatingProfit": 839500,
+        "sourceUrl": "https://global.toyota/pages/global_toyota/ir/financial-results/2027_2q_presentation_2_en.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2025-12-31",
+        "revenue": 13456800,
+        "operatingProfit": 1191000,
+        "sourceUrl": "https://global.toyota/pages/global_toyota/ir/financial-results/2026_3q_presentation_en.pdf#page=19"
+      },
+      {
+        "year": 2026,
+        "quarter": 4,
+        "end": "2026-03-31",
+        "revenue": 12597300,
+        "operatingProfit": 569400,
+        "sourceUrl": "https://global.toyota/pages/global_toyota/ir/financial-results/2026_4q_presentation_en.pdf#page=25"
+      },
+      {
+        "year": 2027,
+        "quarter": 1,
+        "end": "2026-06-30",
+        "revenue": 13525400,
+        "operatingProfit": 1063400,
+        "sourceUrl": "https://global.toyota/pages/global_toyota/ir/financial-results/2027_1q_presentation_en.pdf#page=6"
+      },
+      {
+        "year": 2027,
+        "quarter": 2,
+        "end": "2026-09-30",
+        "revenue": 13437000,
+        "operatingProfit": 1127600,
+        "sourceUrl": "https://global.toyota/pages/global_toyota/ir/financial-results/2027_2q_presentation_2_en.pdf"
+      }
+    ],
+    "reportedHalves": [
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2025-09-30",
+        "revenue": 24630753,
+        "operatingProfit": 2005692,
+        "sourceUrl": "https://global.toyota/pages/global_toyota/ir/financial-results/2027_2q_summary_en.pdf"
+      },
+      {
+        "year": 2027,
+        "half": 1,
+        "end": "2026-09-30",
+        "revenue": 26962462,
+        "operatingProfit": 2191124,
+        "sourceUrl": "https://global.toyota/pages/global_toyota/ir/financial-results/2027_2q_summary_en.pdf"
+      }
+    ]
+  },
+  "eli-lilly": {
+    "currency": "USD",
+    "standard": "US GAAP",
+    "quarters": [
+      {
+        "year": 2024,
+        "quarter": 3,
+        "end": "2024-09-30",
+        "revenue": 11439.1,
+        "operatingProfit": 1526.4,
+        "sourceUrl": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-third-quarter-2025-financial-results-highlights-rd"
+      },
+      {
+        "year": 2024,
+        "quarter": 4,
+        "end": "2024-12-31",
+        "revenue": 13533,
+        "operatingProfit": 5149,
+        "sourceUrl": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-fourth-quarter-2025-financial-results-and-provides"
+      },
+      {
+        "year": 2025,
+        "quarter": 1,
+        "end": "2025-03-31",
+        "revenue": 12729,
+        "operatingProfit": 3695,
+        "sourceUrl": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-first-quarter-2026-financial-results-raises-full"
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "end": "2025-06-30",
+        "revenue": 15558,
+        "operatingProfit": 6867,
+        "sourceUrl": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-second-quarter-2026-financial-results-raises-full"
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 17600.8,
+        "operatingProfit": 7365.4,
+        "sourceUrl": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-third-quarter-2025-financial-results-highlights-rd"
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "end": "2025-12-31",
+        "revenue": 19292,
+        "operatingProfit": 8373,
+        "sourceUrl": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-fourth-quarter-2025-financial-results-and-provides"
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "end": "2026-03-31",
+        "revenue": 19799,
+        "operatingProfit": 8915,
+        "sourceUrl": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-first-quarter-2026-financial-results-raises-full"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 22974,
+        "operatingProfit": 8978,
+        "sourceUrl": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-second-quarter-2026-financial-results-raises-full"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 24397,
+        "operatingProfit": 8608,
+        "sourceUrl": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-third-quarter-2026-financial-results-raises-full"
+      }
+    ],
+    "reportedHalves": [
+      {
+        "year": 2025,
+        "half": 1,
+        "end": "2025-06-30",
+        "revenue": 28286,
+        "operatingProfit": 10562,
+        "sourceUrl": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-second-quarter-2026-financial-results-raises-full"
+      },
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2026-06-30",
+        "revenue": 42773,
+        "operatingProfit": 17893,
+        "sourceUrl": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-second-quarter-2026-financial-results-raises-full"
+      }
+    ]
   }
 }
