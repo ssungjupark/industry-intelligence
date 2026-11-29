@@ -51,6 +51,7 @@
 .summary > div:first-child { padding-inline-start: 0; border-left: 0; }
 .summary dt { color: #465469; font-size: 11px; }
 .summary dd { margin: 2px 0 0; color: var(--ink); font-size: 17px; font-weight: 700; }
+.summaryUnit { font-size: .75em; white-space: nowrap; }
 .summary .change { color: #4d5c6d; font-size: 10px; font-weight: 400; }
 
 .chartHeader { margin-bottom: 8px; }
@@ -116,4 +117,10 @@
   .summary .change, .tick { font-size: 9px; }
   .details > div { justify-content: flex-start; gap: 3px 8px; }
   .fiscalPrefix { display: none; }
+}
+
+@media (max-width: 420px) {
+  .chart { padding-bottom: 31px; }
+  .tick { line-height: 1.15; }
+  .tickPart, .summaryUnit { display: block; }
 }

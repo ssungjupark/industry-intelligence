@@ -90,7 +90,9 @@ export function CompanyPerformancePanel({ data }: { data: CompanyPerformance }) 
           const change = priorYear ? yearOverYear(latestData, priorYear, field) : null;
           return <div key={field}>
             <dt>{performanceMetrics[field]}</dt>
-            <dd>{value === null ? '—' : displayValue(value, field)}</dd>
+            <dd>{value === null ? '—' : field === 'operatingMargin' ? displayValue(value, field) : <>
+              {money.format(value / divisor)} <small className={styles.summaryUnit}>{currencyUnit}</small>
+            </>}</dd>
             {change && <dd className={styles.change}>전년 동기 {change}</dd>}
           </div>;
         })}
@@ -117,7 +119,10 @@ export function CompanyPerformancePanel({ data }: { data: CompanyPerformance }) 
             {periods.map((period, index) => {
               const value = chartValues[index];
               const part = interval === 'quarter' ? `Q${period.part}` : `H${period.part}`;
-              const label = <>{fiscal && <span className={styles.fiscalPrefix}>FY</span>}{String(period.year).slice(-2)} {part}</>;
+              const label = <>
+                <span>{fiscal && <span className={styles.fiscalPrefix}>FY</span>}{String(period.year).slice(-2)}</span>
+                {' '}<span className={styles.tickPart}>{part}</span>
+              </>;
               const detailLabel = `${periodLabel(period, interval, fiscal)} ${value === null ? '자료 없음' : displayValue(value, metric)}`;
               return <li key={period.key}>
                 {period.data ? <button
