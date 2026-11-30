@@ -1,0 +1,20 @@
+{
+  "eaton": {"ticker":"ETN"},
+  "sony-group": {"ticker":"SONY"},
+  "honda-motor": {"ticker":"HMC"},
+  "totalenergies": {"ticker":"TTE"},
+  "asml": {"ticker":"ASML"},
+  "sap": {"ticker":"SAP"},
+  "novo-nordisk": {"ticker":"NVO"},
+  "shell": {"ticker":"SHEL"},
+  "rio-tinto": {"ticker":"RIO"},
+  "bp": {"ticker":"BP"},
+  "astrazeneca": {"ticker":"AZN"},
+  "bhp": {"ticker":"BHP"},
+  "novartis": {"ticker":"NVS"},
+  "vale": {"ticker":"VALE"},
+  "jpmorgan-chase": {"profile":"banking"},
+  "bank-of-america": {"cik":"0000070858","profile":"banking"},
+  "exxonmobil": {"previousCik":"0000034088"},
+  "goldman-sachs": {"profile":"banking"}
+}

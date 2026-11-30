@@ -1,0 +1,271 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const SEC_HEADERS = {
+  'user-agent': 'Industry Intelligence Research (https://industry-intelligence-nine.vercel.app/)',
+  accept: 'application/json',
+};
+const DAY = 86_400_000;
+const MILLION = 1_000_000;
+const ACCESSION = /^\d{10}-\d{2}-\d{6}$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const FILINGS = /^(?:10-[KQ]|20-F|40-F|6-K)(?:\/A)?$/;
+const CURRENCIES = ['USD', 'EUR', 'JPY', 'DKK', 'CHF', 'BRL', 'GBP', 'TWD', 'KRW'];
+const CONCEPTS = {
+  'us-gaap': {
+    revenue: ['RevenueFromContractWithCustomerExcludingAssessedTax', 'Revenues', 'SalesRevenueNet', 'RevenueFromContractWithCustomerIncludingAssessedTax'],
+    banking: ['RevenuesNetOfInterestExpense'],
+    operating: ['OperatingIncomeLoss'],
+    net: ['NetIncomeLoss', 'ProfitLoss'],
+  },
+  'ifrs-full': {
+    revenue: ['Revenue', 'RevenueFromContractsWithCustomers'],
+    banking: [],
+    operating: ['ProfitLossFromOperatingActivities'],
+    net: ['ProfitLossAttributableToOwnersOfParent', 'ProfitLoss'],
+  },
+};
+
+const dateNumber = value => Date.parse(value + 'T00:00:00Z') / DAY;
+const dayAfter = value => new Date((dateNumber(value) + 1) * DAY).toISOString().slice(0, 10);
+const length = (start, end) => dateNumber(end) - dateNumber(start) + 1;
+const isDuration = (row, min, max) => length(row.start, row.end) >= min && length(row.start, row.end) <= max;
+const filingUrl = (cik, accn) => `https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${accn.replaceAll('-', '')}/${accn}-index.htm`;
+
+function collectFacts(taxonomy, names, currency, asOf, cutoff) {
+  const facts = new Map();
+  for (const name of names) {
+    for (const row of taxonomy[name]?.units?.[currency] ?? []) {
+      if (!DATE.test(row.start) || !DATE.test(row.end) || !DATE.test(row.filed) || !ACCESSION.test(row.accn) ||
+          !FILINGS.test(row.form) || row.filed > asOf || row.end < cutoff || row.filed < row.end || !Number.isFinite(row.val)) continue;
+      const key = `${row.start}/${row.end}/${row.accn}`;
+      if (!facts.has(key)) facts.set(key, row);
+    }
+  }
+  return facts;
+}
+
+function observations(taxonomy, concepts, currency, asOf, profile) {
+  const cutoff = `${Number(asOf.slice(0, 4)) - 4}-01-01`;
+  const revenue = collectFacts(taxonomy, profile === 'banking' ? concepts.banking : concepts.revenue, currency, asOf, cutoff);
+  if (profile === 'banking') {
+    const interest = collectFacts(taxonomy, ['InterestIncomeExpenseNet'], currency, asOf, cutoff);
+    const other = collectFacts(taxonomy, ['NoninterestIncome'], currency, asOf, cutoff);
+    for (const [key, row] of interest) {
+      const noninterest = other.get(key);
+      if (!revenue.has(key) && noninterest) revenue.set(key, { ...row, val: row.val + noninterest.val });
+    }
+  }
+  const profit = collectFacts(taxonomy, profile === 'banking' ? concepts.net : concepts.operating, currency, asOf, cutoff);
+  const net = collectFacts(taxonomy, concepts.net, currency, asOf, cutoff);
+  return [...revenue].filter(([, row]) => row.val >= 0).map(([key, row]) => ({
+    ...row,
+    revenue: row.val,
+    profit: profit.get(key)?.val ?? null,
+    net: net.get(key)?.val ?? null,
+  })).sort((a, b) => b.filed.localeCompare(a.filed) || b.accn.localeCompare(a.accn));
+}
+
+function newest(rows, start, min, max, expectedEnd) {
+  const eligible = rows.filter(row => row.start === start && isDuration(row, min, max) && (!expectedEnd || row.end === expectedEnd));
+  if (!eligible.length) return undefined;
+  // Keep reported start/end and prefer a statement containing both metrics for that exact window.
+  const end = eligible[0].end;
+  return eligible.find(row => row.end === end && row.profit !== null) ?? eligible[0];
+}
+
+function derive(end, base) {
+  if (!end || !base || end.start !== base.start || end.revenue < base.revenue || end.end <= base.end) return undefined;
+  return {
+    ...end,
+    start: dayAfter(base.end),
+    revenue: end.revenue - base.revenue,
+    profit: end.profit === null || base.profit === null ? null : end.profit - base.profit,
+    net: end.net === null || base.net === null ? null : end.net - base.net,
+    baseAccession: base.accn,
+    baseCik: base.filingCik,
+  };
+}
+
+function periodCollection(rows, cik, profile) {
+  const annual = new Map();
+  for (const row of rows) {
+    if (!/^(10-K|20-F|40-F)(?:\/A)?$/.test(row.form) || !isDuration(row, 350, 380)) continue;
+    const existing = annual.get(row.end);
+    if (!existing || (existing.profit === null && row.profit !== null && row.start === existing.start)) annual.set(row.end, row);
+  }
+  const years = [...annual.values()].sort((a, b) => a.end.localeCompare(b.end)).slice(-4);
+  if (!years.length) return { quarters: [], reportedHalves: [], reportedYears: [] };
+  const lastAnnual = years.at(-1);
+  const periods = [...years.map(row => ({ year: Number(row.end.slice(0, 4)), start: row.start, full: row })),
+    { year: Number(lastAnnual.end.slice(0, 4)) + 1, start: dayAfter(lastAnnual.end), full: null }];
+  const quarters = [];
+  const reportedHalves = [];
+  const point = (row, position) => ({
+    ...position,
+    end: row.end,
+    revenue: row.revenue / MILLION,
+    operatingProfit: profile === 'banking' ? null : row.profit === null ? null : row.profit / MILLION,
+    ...(row.net === null ? {} : { netIncome: row.net / MILLION }),
+    sourceUrl: filingUrl(row.filingCik ?? cik, row.accn),
+    ...(row.baseAccession ? { calculationBaseUrl: filingUrl(row.baseCik ?? cik, row.baseAccession) } : {}),
+  });
+  for (const { year, start, full } of periods) {
+    const annualStartRows = rows.filter(row => row.start === start);
+    const first = newest(annualStartRows, start, 78, 108);
+    const half = newest(annualStartRows, start, 165, 198);
+    const nine = newest(annualStartRows, start, 252, 290);
+    const second = first && (newest(rows, dayAfter(first.end), 78, 108, half?.end) ?? derive(half, first));
+    const secondEnd = half?.end ?? second?.end;
+    const third = secondEnd && (newest(rows, dayAfter(secondEnd), 78, 108, nine?.end) ?? derive(nine, half));
+    const thirdEnd = nine?.end ?? third?.end;
+    const fourth = full && thirdEnd && (newest(rows, dayAfter(thirdEnd), 78, 108, full.end) ?? derive(full, nine));
+    for (const [i, row] of [first, second, third, fourth].entries()) {
+      if (row && isDuration(row, 78, 108)) quarters.push(point(row, { year, quarter: i + 1 }));
+    }
+    if (half) reportedHalves.push(point(half, { year, half: 1 }));
+    const halfTwo = full && half && (newest(rows, dayAfter(half.end), 165, 198, full.end) ?? derive(full, half));
+    if (halfTwo && isDuration(halfTwo, 165, 198)) reportedHalves.push(point(halfTwo, { year, half: 2 }));
+  }
+  const reportedYears = years.map(row => point(row, { year: Number(row.end.slice(0, 4)) }));
+  return { quarters: quarters.slice(-9), reportedHalves: reportedHalves.slice(-5), reportedYears, fiscalYearLabels: !lastAnnual.end.endsWith('-12-31') };
+}
+
+export function secPerformance(document, asOf, profile = 'operating') {
+  if (!Number.isInteger(Number(document.cik)) || Number(document.cik) < 1 || !DATE.test(asOf)) return null;
+  const results = [];
+  for (const [taxonomy, concepts] of Object.entries(CONCEPTS)) {
+    const facts = document.facts?.[taxonomy];
+    if (!facts) continue;
+    for (const currency of CURRENCIES) {
+      const rows = observations(facts, concepts, currency, asOf, profile);
+      if (!rows.length) continue;
+      const series = periodCollection(rows, document.cik, profile);
+      const count = Math.max(series.quarters.length, series.reportedHalves.length, series.reportedYears.length);
+      if (count < 2) continue;
+      const latest = [...series.quarters, ...series.reportedHalves, ...series.reportedYears].map(row => row.end).sort().at(-1);
+      results.push({ currency, taxonomy, count, latest, ...series });
+    }
+  }
+  results.sort((a, b) => b.latest.localeCompare(a.latest) || b.count - a.count);
+  const result = results[0];
+  if (!result || length(result.latest, asOf) > 495) return null;
+  const quarterly = result.quarters.length >= 2;
+  const halfYearly = result.reportedHalves.length >= 2;
+  return {
+    currency: result.currency,
+    standard: result.taxonomy === 'us-gaap' ? 'US GAAP' : 'IFRS',
+    fiscalYearLabels: result.fiscalYearLabels,
+    ...(profile === 'banking' ? { profile } : {}),
+    quarters: quarterly ? result.quarters : [],
+    reportedHalves: halfYearly ? result.reportedHalves : [],
+    ...(!quarterly && !halfYearly ? { reportedYears: result.reportedYears } : {}),
+  };
+}
+
+function withPredecessor(current, previous) {
+  const facts = structuredClone(current.facts);
+  for (const [ns, taxonomy] of Object.entries(previous.facts ?? {})) {
+    const combined = facts[ns] ??= {};
+    for (const [concept, fact] of Object.entries(taxonomy)) {
+      const entry = combined[concept] ??= { ...fact, units: {} };
+      for (const [unit, rows] of Object.entries(fact.units)) {
+        const live = entry.units[unit] ?? [];
+        const known = new Set(live.map(row => row.accn));
+        entry.units[unit] = live.concat(rows.filter(row => !known.has(row.accn)).map(row => ({ ...row, filingCik: previous.cik })));
+      }
+    }
+  }
+  return { ...current, facts };
+}
+
+async function fetchJson(url) {
+  const r = await fetch(url, { headers: SEC_HEADERS, redirect: 'error', signal: AbortSignal.timeout(20000) });
+  if (!r.ok) {
+    await r.body?.cancel();
+    throw new Error(`SEC HTTP ${r.status}`);
+  }
+  return await r.json();
+}
+
+async function readCompanies(json) {
+  try {
+    return (await json('config/catalog.json')).companies;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  const companies = new Map();
+  for (const name of ['official-catalog', 'coverage-wave', 'korea-coverage']) {
+    try {
+      const { tables } = await json(`data/${name}.json`);
+      for (const entity of tables.entities) {
+        if (entity.entity_type === 'company') companies.set(entity.slug, entity);
+      }
+    } catch (error) {
+      if (error.code !== 'ENOENT' || name === 'official-catalog') throw error;
+    }
+  }
+  return [...companies.values()];
+}
+
+async function main() {
+  const local = process.argv.includes('--from-cache');
+  const asOf = process.argv.find(a => a.startsWith('--as-of='))?.slice(8) ?? new Date().toISOString().slice(0, 10);
+  if (!DATE.test(asOf)) throw new Error('Expected --as-of=YYYY-MM-DD');
+  const dir = resolve('artifacts/company-facts-cache');
+  const json = async path => JSON.parse(await readFile(path, 'utf8'));
+  const [companies, curated, overrides, previous] = await Promise.all([
+    readCompanies(json), json('config/company-performance.json'),
+    json('config/sec-performance-sources.json'),
+    json('config/sec-company-performance.json').catch(error => {
+      if (error.code === 'ENOENT') return {};
+      throw error;
+    }),
+  ]);
+  const generated = { ...previous };
+  const identities = local ? null : new Map(Object.values(await fetchJson('https://www.sec.gov/files/company_tickers.json')).map(row => [row.ticker, row]));
+  const result = { published: [], missing: [], errors: [] };
+  if (!local) await mkdir(dir, { recursive: true });
+  for (const company of companies) {
+    if (curated[company.slug]) continue;
+    const override = overrides[company.slug];
+    const ticker = override?.ticker ?? (company.country === 'US' ? company.ticker : null);
+    if (!ticker) continue;
+    try {
+      const path = join(dir, company.slug + '.json');
+      const identity = identities?.get(ticker);
+      if (!local && !identity && !override?.cik) throw Error('EDGAR ticker does not exist');
+      const cik = override?.cik ?? (identity && String(identity.cik_str).padStart(10, '0'));
+      let facts = local ? await json(path) : await fetchJson(`https://data.sec.gov/api/xbrl/companyfacts/CIK${cik}.json`);
+      if (override?.cik && Number(facts.cik) !== Number(override.cik)) throw Error('EDGAR configured CIK mismatch');
+      if (!local) {
+        if (Number(facts.cik) !== Number(cik)) throw Error('EDGAR company identifier mismatch');
+        await writeFile(path, JSON.stringify(facts));
+      }
+      if (override?.previousCik) {
+        const predecessorPath = join(dir, company.slug + '-predecessor.json');
+        const previous = local ? await json(predecessorPath) : await fetchJson(`https://data.sec.gov/api/xbrl/companyfacts/CIK${override.previousCik}.json`);
+        if (Number(previous.cik) !== Number(override.previousCik)) throw Error('EDGAR predecessor identifier mismatch');
+        if (!local) await writeFile(predecessorPath, JSON.stringify(previous));
+        facts = withPredecessor(facts, previous);
+      }
+      const performance = secPerformance(facts, asOf, override?.profile);
+      if (performance) {
+        generated[company.slug] = performance;
+        result.published.push([company.slug, performance.quarters.length, performance.reportedHalves.length, performance.reportedYears?.length ?? 0]);
+      } else result.missing.push(company.slug);
+    } catch (error) {
+      // Leave a previously published series in place if the official service is temporarily unavailable.
+      result.errors.push([company.slug, error.message]);
+    }
+    if (!local) await new Promise(resolve => setTimeout(resolve, 200));
+  }
+  if (!result.published.length) throw Error('No SEC performance could be verified');
+  await writeFile('config/sec-company-performance.json', JSON.stringify(generated, null, 2) + '\n');
+  console.log(JSON.stringify(result));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main().catch(error => { console.error(error.message); process.exitCode = 1; });
+}

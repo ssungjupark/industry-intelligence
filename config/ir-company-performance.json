@@ -1,0 +1,1264 @@
+{
+  "asml": {
+    "currency": "EUR",
+    "standard": "US GAAP",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 7516,
+        "operatingProfit": 2468,
+        "netIncome": 2125,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/a2026_10x14xpresentation.htm"
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "end": "2025-12-31",
+        "revenue": 9718,
+        "operatingProfit": 3431,
+        "netIncome": 2840,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/a2026_10x14xpresentation.htm"
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "end": "2026-03-31",
+        "revenue": 8767,
+        "operatingProfit": 3158,
+        "netIncome": 2757,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/a2026_10x14xpresentation.htm"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 9326,
+        "operatingProfit": 3456,
+        "netIncome": 2918,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/a2026_10x14xpresentation.htm"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 11662,
+        "operatingProfit": 5173,
+        "netIncome": 4960,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/a2026_10x14xpresentation.htm"
+      }
+    ]
+  },
+  "astrazeneca": {
+    "currency": "USD",
+    "standard": "IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 15191,
+        "operatingProfit": 3583,
+        "netIncome": 2535,
+        "sourceUrl": "https://www.astrazeneca.com/content/dam/az-se/dokument/ekonomiska-rapporter-2026/ENG%20AZN%20Q3%202026_FINAL.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 16209,
+        "operatingProfit": 4387,
+        "netIncome": 3116,
+        "sourceUrl": "https://www.astrazeneca.com/content/dam/az-se/dokument/ekonomiska-rapporter-2026/ENG%20AZN%20Q3%202026_FINAL.pdf"
+      }
+    ]
+  },
+  "bp": {
+    "currency": "USD",
+    "standard": "IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 48420,
+        "operatingProfit": null,
+        "netIncome": 1161,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/313807/000031380726000018/a30092026bp6kq3.htm"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 68399,
+        "operatingProfit": null,
+        "netIncome": 4696,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/313807/000031380726000018/a30092026bp6kq3.htm"
+      }
+    ]
+  },
+  "novo-nordisk": {
+    "currency": "DKK",
+    "standard": "IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 74976,
+        "operatingProfit": 23682,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/353278/000162828026069805/caq32026.htm"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 79195,
+        "operatingProfit": 23011,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/353278/000162828026069805/caq32026.htm"
+      }
+    ]
+  },
+  "rio-tinto": {
+    "currency": "USD",
+    "standard": "IFRS",
+    "quarters": [],
+    "reportedHalves": [
+      {
+        "year": 2025,
+        "half": 1,
+        "end": "2025-06-30",
+        "revenue": 26873,
+        "operatingProfit": null,
+        "netIncome": 4528,
+        "sourceUrl": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-step-change-in-performance-delivering-higher-shareholder-returns"
+      },
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2026-06-30",
+        "revenue": 31028,
+        "operatingProfit": null,
+        "netIncome": 6664,
+        "sourceUrl": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-step-change-in-performance-delivering-higher-shareholder-returns"
+      }
+    ]
+  },
+  "sap": {
+    "currency": "EUR",
+    "standard": "IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 9076,
+        "operatingProfit": 2487,
+        "netIncome": 2051,
+        "sourceUrl": "https://www.sap.com/docs/download/investors/2026/sap-2026-q3-statement.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 10270,
+        "operatingProfit": 2930,
+        "netIncome": 2269,
+        "sourceUrl": "https://www.sap.com/docs/download/investors/2026/sap-2026-q3-statement.pdf"
+      }
+    ]
+  },
+  "shell": {
+    "currency": "USD",
+    "standard": "IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 68153,
+        "operatingProfit": null,
+        "netIncome": 5322,
+        "sourceUrl": "https://www.shell.com/investors/results-and-reporting/quarterly-results/_jcr_content/root/main/section/simple/promo_1962010312_cop/links/item1.stream/1793238865458/4bc70d25b73a07e71802c547bf6df9afbb724171/q3-2026-qra-document.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 94664,
+        "operatingProfit": null,
+        "netIncome": 10821,
+        "sourceUrl": "https://www.shell.com/investors/results-and-reporting/quarterly-results/_jcr_content/root/main/section/simple/promo_1962010312_cop/links/item1.stream/1793238865458/4bc70d25b73a07e71802c547bf6df9afbb724171/q3-2026-qra-document.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 92848,
+        "operatingProfit": null,
+        "netIncome": 12057,
+        "sourceUrl": "https://www.shell.com/investors/results-and-reporting/quarterly-results/_jcr_content/root/main/section/simple/promo_1962010312_cop/links/item1.stream/1793238865458/4bc70d25b73a07e71802c547bf6df9afbb724171/q3-2026-qra-document.pdf"
+      }
+    ]
+  },
+  "totalenergies": {
+    "currency": "USD",
+    "standard": "IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 48691,
+        "operatingProfit": null,
+        "netIncome": 3683,
+        "sourceUrl": "https://totalenergies.com/newsroom/download/?n=122d95221a162110f4b2da36b809a22d-keeexed.pdf&picid=77619"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 61771,
+        "operatingProfit": null,
+        "netIncome": 5438,
+        "sourceUrl": "https://totalenergies.com/newsroom/download/?n=122d95221a162110f4b2da36b809a22d-keeexed.pdf&picid=77619"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 66819,
+        "operatingProfit": null,
+        "netIncome": 8263,
+        "sourceUrl": "https://totalenergies.com/newsroom/download/?n=122d95221a162110f4b2da36b809a22d-keeexed.pdf&picid=77619"
+      }
+    ]
+  },
+  "vale": {
+    "currency": "USD",
+    "standard": "IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 10420,
+        "operatingProfit": 2791,
+        "netIncome": 2685,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/917851/000129281426005058/vale20261029_6k.htm"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 10498,
+        "operatingProfit": 2155,
+        "netIncome": 1375,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/917851/000129281426005058/vale20261029_6k.htm"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 10599,
+        "operatingProfit": 1593,
+        "netIncome": 1255,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/917851/000129281426005058/vale20261029_6k.htm"
+      }
+    ]
+  },
+  "abb": {
+    "currency": "USD",
+    "standard": "US GAAP",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 8491,
+        "operatingProfit": 1602,
+        "netIncome": 1208,
+        "sourceUrl": "https://library.e.abb.com/public/add34d4881164f39abfd190711d92bea/ABB-Q3-2026-Financial-Information.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 9701,
+        "operatingProfit": 1846,
+        "netIncome": 1181,
+        "sourceUrl": "https://library.e.abb.com/public/add34d4881164f39abfd190711d92bea/ABB-Q3-2026-Financial-Information.pdf"
+      }
+    ]
+  },
+  "airbus": {
+    "currency": "EUR",
+    "standard": "IFRS",
+    "operatingProfitLabel": "공시 EBIT",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 17826,
+        "operatingProfit": 1748,
+        "netIncome": 1116,
+        "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-nine-month-9m-2026-results"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 17469,
+        "operatingProfit": 1805,
+        "netIncome": 1344,
+        "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-nine-month-9m-2026-results"
+      }
+    ]
+  },
+  "amorepacific-holdings": {
+    "currency": "KRW",
+    "standard": "K-IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 1108200,
+        "operatingProfit": 104300,
+        "sourceUrl": "https://www.apgroup.com/int/ko/news/2026-10-29-3.html"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 1207300,
+        "operatingProfit": 130100,
+        "sourceUrl": "https://www.apgroup.com/int/ko/news/2026-10-29-3.html"
+      }
+    ]
+  },
+  "bhp": {
+    "currency": "USD",
+    "standard": "IFRS",
+    "fiscalYearLabels": true,
+    "quarters": [],
+    "reportedYears": [
+      {
+        "year": 2024,
+        "end": "2024-06-30",
+        "revenue": 55658,
+        "operatingProfit": 17537,
+        "sourceUrl": "https://www.bhp.com/-/media/documents/investors/annual-reports/2026/260818_bhpannualreport2026"
+      },
+      {
+        "year": 2025,
+        "end": "2025-06-30",
+        "revenue": 51262,
+        "operatingProfit": 19464,
+        "sourceUrl": "https://www.bhp.com/-/media/documents/investors/annual-reports/2026/260818_bhpannualreport2026"
+      },
+      {
+        "year": 2026,
+        "end": "2026-06-30",
+        "revenue": 58760,
+        "operatingProfit": 23869,
+        "sourceUrl": "https://www.bhp.com/-/media/documents/investors/annual-reports/2026/260818_bhpannualreport2026"
+      }
+    ]
+  },
+  "bmw": {
+    "currency": "EUR",
+    "standard": "IFRS",
+    "operatingProfitLabel": "공시 EBIT",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 32314,
+        "operatingProfit": 2261,
+        "sourceUrl": "https://www.bmwgroup.com/content/dam/grpw/websites/bmwgroup_com/ir/downloads/en/2026/q3/BMW_Q3-2026-EN.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 30452,
+        "operatingProfit": 1589,
+        "sourceUrl": "https://www.bmwgroup.com/content/dam/grpw/websites/bmwgroup_com/ir/downloads/en/2026/q3/BMW_Q3-2026-EN.pdf"
+      }
+    ]
+  },
+  "byd": {
+    "currency": "CNY",
+    "standard": "PRC GAAP",
+    "quarters": [],
+    "reportedHalves": [
+      {
+        "year": 2025,
+        "half": 1,
+        "end": "2025-06-30",
+        "revenue": 371280.948,
+        "operatingProfit": 18719.509,
+        "netIncome": 15510.533,
+        "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801695.pdf"
+      },
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2026-06-30",
+        "revenue": 344815.421,
+        "operatingProfit": 14743.578,
+        "netIncome": 12325.408,
+        "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801695.pdf"
+      }
+    ]
+  },
+  "glencore": {
+    "currency": "USD",
+    "standard": "IFRS",
+    "quarters": [],
+    "reportedHalves": [
+      {
+        "year": 2025,
+        "half": 1,
+        "end": "2025-06-30",
+        "revenue": 117396,
+        "operatingProfit": null,
+        "netIncome": -655,
+        "sourceUrl": "https://www.glencore.com/media-and-insights/news/2026-half-year-report"
+      },
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2026-06-30",
+        "revenue": 174430,
+        "operatingProfit": null,
+        "netIncome": 4405,
+        "sourceUrl": "https://www.glencore.com/media-and-insights/news/2026-half-year-report"
+      }
+    ]
+  },
+  "hermes": {
+    "currency": "EUR",
+    "standard": "IFRS",
+    "quarters": [],
+    "reportedHalves": [
+      {
+        "year": 2025,
+        "half": 1,
+        "end": "2025-06-30",
+        "revenue": 8034,
+        "operatingProfit": 3327,
+        "sourceUrl": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-09/1789652100/hermes-2026-first-half-results-presentation-en_2_eaccessible.pdf?VersionId=7er6oAt52O1b_6IbMNcjU6aSkdPZOOGJ"
+      },
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2026-06-30",
+        "revenue": 8163,
+        "operatingProfit": 3351,
+        "sourceUrl": "https://assets-finance.hermes.com/s3fs-public/node/pdf_file/2026-09/1789652100/hermes-2026-first-half-results-presentation-en_2_eaccessible.pdf?VersionId=7er6oAt52O1b_6IbMNcjU6aSkdPZOOGJ"
+      }
+    ]
+  },
+  "honda-motor": {
+    "currency": "JPY",
+    "standard": "IFRS",
+    "fiscalYearLabels": true,
+    "quarters": [],
+    "reportedHalves": [
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2025-09-30",
+        "revenue": 10632600,
+        "operatingProfit": 438100,
+        "sourceUrl": "https://global.honda/en/investors/news/news20261110/main/0/link/FYE202703_2Q_financial_presentation_script_e.pdf"
+      },
+      {
+        "year": 2027,
+        "half": 1,
+        "end": "2026-09-30",
+        "revenue": 12037600,
+        "operatingProfit": 648700,
+        "sourceUrl": "https://global.honda/en/investors/news/news20261110/main/0/link/FYE202703_2Q_financial_presentation_script_e.pdf"
+      }
+    ]
+  },
+  "kakao": {
+    "currency": "KRW",
+    "standard": "K-IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 1962000,
+        "operatingProfit": 224000,
+        "netIncome": 193000,
+        "sourceUrl": "https://t1.kakaocdn.net/kakaocorp/admin/ir/event/6123.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 2098000,
+        "operatingProfit": 277000,
+        "netIncome": 18000,
+        "sourceUrl": "https://t1.kakaocdn.net/kakaocorp/admin/ir/event/6123.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 2087000,
+        "operatingProfit": 240000,
+        "netIncome": 178000,
+        "sourceUrl": "https://t1.kakaocdn.net/kakaocorp/admin/ir/event/6123.pdf",
+        "preliminary": true
+      }
+    ]
+  },
+  "kb-financial-group": {
+    "currency": "KRW",
+    "standard": "K-IFRS",
+    "profile": "banking",
+    "revenueLabel": "총영업이익",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 1,
+        "end": "2025-03-31",
+        "revenue": 4554200,
+        "operatingProfit": null,
+        "netIncome": 1697300,
+        "sourceUrl": "https://kbfg.com/data/factbook/2026_3Q_Factbook.pdf"
+      },
+      {
+        "year": 2025,
+        "quarter": 2,
+        "end": "2025-06-30",
+        "revenue": 4537800,
+        "operatingProfit": null,
+        "netIncome": 1738400,
+        "sourceUrl": "https://kbfg.com/data/factbook/2026_3Q_Factbook.pdf"
+      },
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 4351900,
+        "operatingProfit": null,
+        "netIncome": 1686000,
+        "sourceUrl": "https://kbfg.com/data/factbook/2026_3Q_Factbook.pdf"
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "end": "2025-12-31",
+        "revenue": 4501300,
+        "operatingProfit": null,
+        "netIncome": 711500,
+        "sourceUrl": "https://kbfg.com/data/factbook/2026_3Q_Factbook.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "end": "2026-03-31",
+        "revenue": 4985700,
+        "operatingProfit": null,
+        "netIncome": 1892400,
+        "sourceUrl": "https://kbfg.com/data/factbook/2026_3Q_Factbook.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 5121800,
+        "operatingProfit": null,
+        "netIncome": 1992200,
+        "sourceUrl": "https://kbfg.com/data/factbook/2026_3Q_Factbook.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 4636600,
+        "operatingProfit": null,
+        "netIncome": 1907500,
+        "sourceUrl": "https://kbfg.com/data/factbook/2026_3Q_Factbook.pdf",
+        "preliminary": true
+      }
+    ]
+  },
+  "kering": {
+    "currency": "EUR",
+    "standard": "IFRS",
+    "quarters": [],
+    "reportedHalves": [
+      {
+        "year": 2025,
+        "half": 1,
+        "end": "2025-06-30",
+        "revenue": 7439,
+        "operatingProfit": 954,
+        "netIncome": 474,
+        "sourceUrl": "https://www.kering.com/api/download-file/?path=Kering_H1_26_Press_Release_28_07_26_719df26bd0.pdf"
+      },
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2026-06-30",
+        "revenue": 7220,
+        "operatingProfit": 698,
+        "netIncome": 189,
+        "sourceUrl": "https://www.kering.com/api/download-file/?path=Kering_H1_26_Press_Release_28_07_26_719df26bd0.pdf"
+      }
+    ]
+  },
+  "kia": {
+    "currency": "KRW",
+    "standard": "K-IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 28686000,
+        "operatingProfit": 1462300,
+        "netIncome": 1422500,
+        "sourceUrl": "https://worldwide.kia.com/en/newsroom/view?id=161963"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 31597400,
+        "operatingProfit": 1818300,
+        "netIncome": 1285500,
+        "sourceUrl": "https://worldwide.kia.com/en/newsroom/view?id=161963",
+        "preliminary": true
+      }
+    ]
+  },
+  "lg-electronics": {
+    "currency": "KRW",
+    "standard": "K-IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 21873700,
+        "operatingProfit": 688900,
+        "sourceUrl": "https://www.lge.co.kr/kr/upload/admin/investment/result/2026_Q3_Earnings_Release_of_LGE_EN.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 23826500,
+        "operatingProfit": 1579100,
+        "sourceUrl": "https://www.lge.co.kr/kr/upload/admin/investment/result/2026_Q3_Earnings_Release_of_LGE_EN.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 23824100,
+        "operatingProfit": 781900,
+        "sourceUrl": "https://www.lge.co.kr/kr/upload/admin/investment/result/2026_Q3_Earnings_Release_of_LGE_EN.pdf"
+      }
+    ]
+  },
+  "lg-energy-solution": {
+    "currency": "KRW",
+    "standard": "K-IFRS",
+    "revenueLabel": "매출 및 기타수익",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 6065369,
+        "operatingProfit": 601309,
+        "netIncome": 536096,
+        "sourceUrl": "https://www.lgensol.com/upload/file/download/263Q_LGES_Review_Report_Con_EN%5B0%5D.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 9643433,
+        "operatingProfit": 756005,
+        "netIncome": -296906,
+        "sourceUrl": "https://www.lgensol.com/upload/file/download/263Q_LGES_Review_Report_Con_EN%5B0%5D.pdf"
+      }
+    ]
+  },
+  "loreal": {
+    "currency": "EUR",
+    "standard": "IFRS",
+    "quarters": [],
+    "reportedHalves": [
+      {
+        "year": 2025,
+        "half": 1,
+        "end": "2025-06-30",
+        "revenue": 22473.3,
+        "operatingProfit": 4740.1,
+        "sourceUrl": "https://www.loreal-finance.com/eng/press-release/2026-half-year-results"
+      },
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2026-06-30",
+        "revenue": 23776.1,
+        "operatingProfit": 5063,
+        "sourceUrl": "https://www.loreal-finance.com/eng/press-release/2026-half-year-results"
+      }
+    ]
+  },
+  "ls-electric": {
+    "currency": "KRW",
+    "standard": "K-IFRS",
+    "quarters": [
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 1577000,
+        "operatingProfit": 178500,
+        "sourceUrl": "https://lsholdings.co.kr/ko/media/news/61564b62656e354c446b79766e44394176764c4144566c6e6e77584733564b35"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 1877800,
+        "operatingProfit": 233500,
+        "sourceUrl": "https://www.ls-electric.com/ko/pr/news/view/401478"
+      }
+    ],
+    "reportedYears": [
+      {
+        "year": 2023,
+        "end": "2023-12-31",
+        "revenue": 4230483,
+        "operatingProfit": 324878,
+        "netIncome": 207673,
+        "sourceUrl": "https://www.ls-electric.com/ko/company/invest/result"
+      },
+      {
+        "year": 2024,
+        "end": "2024-12-31",
+        "revenue": 4551837,
+        "operatingProfit": 389717,
+        "netIncome": 242238,
+        "sourceUrl": "https://www.ls-electric.com/ko/company/invest/result"
+      },
+      {
+        "year": 2025,
+        "end": "2025-12-31",
+        "revenue": 4965799,
+        "operatingProfit": 426407,
+        "netIncome": 284257,
+        "sourceUrl": "https://www.ls-electric.com/ko/company/invest/result"
+      }
+    ]
+  },
+  "lvmh": {
+    "currency": "EUR",
+    "standard": "IFRS",
+    "operatingProfitLabel": "경상 영업이익",
+    "quarters": [],
+    "reportedHalves": [
+      {
+        "year": 2025,
+        "half": 1,
+        "end": "2025-06-30",
+        "revenue": 39810,
+        "operatingProfit": 9012,
+        "netIncome": 5698,
+        "sourceUrl": "https://www.lvmh.com/en/publications/accelerating-growth-in-the-second-quarter---solid-first-half-results"
+      },
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2026-06-30",
+        "revenue": 38644,
+        "operatingProfit": 8691,
+        "netIncome": 5697,
+        "sourceUrl": "https://www.lvmh.com/en/publications/accelerating-growth-in-the-second-quarter---solid-first-half-results"
+      }
+    ]
+  },
+  "mercedes-benz-group": {
+    "currency": "EUR",
+    "standard": "IFRS",
+    "operatingProfitLabel": "공시 EBIT",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 32100,
+        "operatingProfit": 750,
+        "netIncome": 1190,
+        "sourceUrl": "https://group.mercedes-benz.com/q3-2026/en/"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 30700,
+        "operatingProfit": 1770,
+        "netIncome": 1520,
+        "sourceUrl": "https://group.mercedes-benz.com/q3-2026/en/"
+      }
+    ]
+  },
+  "naver": {
+    "currency": "KRW",
+    "standard": "K-IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 3138100,
+        "operatingProfit": 570600,
+        "netIncome": 734700,
+        "sourceUrl": "https://www.navercorp.com/api/article/read/5424bdee-8b0f-4f03-b38f-a308a9381eb9/3Q26_Naver_Earnings_KOR_vF.pdf"
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "end": "2025-12-31",
+        "revenue": 3195100,
+        "operatingProfit": 610600,
+        "netIncome": 163000,
+        "sourceUrl": "https://www.navercorp.com/api/article/read/5424bdee-8b0f-4f03-b38f-a308a9381eb9/3Q26_Naver_Earnings_KOR_vF.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 1,
+        "end": "2026-03-31",
+        "revenue": 3241100,
+        "operatingProfit": 541800,
+        "netIncome": 291000,
+        "sourceUrl": "https://www.navercorp.com/api/article/read/5424bdee-8b0f-4f03-b38f-a308a9381eb9/3Q26_Naver_Earnings_KOR_vF.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 3388800,
+        "operatingProfit": 520300,
+        "netIncome": 704300,
+        "sourceUrl": "https://www.navercorp.com/api/article/read/5424bdee-8b0f-4f03-b38f-a308a9381eb9/3Q26_Naver_Earnings_KOR_vF.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 3472400,
+        "operatingProfit": 451300,
+        "netIncome": 402500,
+        "sourceUrl": "https://www.navercorp.com/api/article/read/5424bdee-8b0f-4f03-b38f-a308a9381eb9/3Q26_Naver_Earnings_KOR_vF.pdf"
+      }
+    ]
+  },
+  "novartis": {
+    "currency": "USD",
+    "standard": "IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 13909,
+        "operatingProfit": 4501,
+        "netIncome": 3930,
+        "sourceUrl": "https://www.novartis.com/news/media-releases/novartis-delivered-sales-growth-and-core-margin-expansion-q3-raised-fy-core-operating-income-guidance"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 14522,
+        "operatingProfit": 1843,
+        "netIncome": 1196,
+        "sourceUrl": "https://www.novartis.com/news/media-releases/novartis-delivered-sales-growth-and-core-margin-expansion-q3-raised-fy-core-operating-income-guidance"
+      }
+    ]
+  },
+  "panasonic-holdings": {
+    "currency": "JPY",
+    "standard": "IFRS",
+    "fiscalYearLabels": true,
+    "quarters": [
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2025-09-30",
+        "revenue": 1923800,
+        "operatingProfit": 78100,
+        "netIncome": 70900,
+        "sourceUrl": "https://news.panasonic.com/global/stories/19173"
+      },
+      {
+        "year": 2027,
+        "quarter": 2,
+        "end": "2026-09-30",
+        "revenue": 2073600,
+        "operatingProfit": 180700,
+        "netIncome": 141800,
+        "sourceUrl": "https://news.panasonic.com/global/stories/19173"
+      }
+    ]
+  },
+  "posco-holdings": {
+    "currency": "KRW",
+    "standard": "K-IFRS",
+    "quarters": [
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 19259000,
+        "operatingProfit": 819000,
+        "netIncome": 761000,
+        "sourceUrl": "https://newsroom.posco.com/kr/%ED%8F%AC%EC%8A%A4%EC%BD%94%ED%99%80%EB%94%A9%EC%8A%A4-2026%EB%85%84-2%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EB%B0%9C%ED%91%9C%EB%A6%AC%ED%8A%AC-lng-%EB%93%B1-%EC%9E%90%EC%9B%90-%EC%A4%91/"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 19141000,
+        "operatingProfit": 945000,
+        "netIncome": 380000,
+        "sourceUrl": "https://newsroom.posco.com/kr/%ED%8F%AC%EC%8A%A4%EC%BD%94%ED%99%80%EB%94%A9%EC%8A%A4-3%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EB%B0%9C%ED%91%9C3%EA%B0%9C-%EB%B6%84%EA%B8%B0-%EC%97%B0%EC%86%8D-%EC%8B%A4%EC%A0%81-%EA%B0%9C/"
+      }
+    ],
+    "reportedYears": [
+      {
+        "year": 2022,
+        "end": "2022-12-31",
+        "revenue": 84750000,
+        "operatingProfit": 4850000,
+        "sourceUrl": "https://posco-inc.com/hs91a1-front/app/ir/financial-information.html"
+      },
+      {
+        "year": 2023,
+        "end": "2023-12-31",
+        "revenue": 77127000,
+        "operatingProfit": 3531000,
+        "sourceUrl": "https://posco-inc.com/hs91a1-front/app/ir/financial-information.html"
+      },
+      {
+        "year": 2024,
+        "end": "2024-12-31",
+        "revenue": 72668000,
+        "operatingProfit": 2173000,
+        "sourceUrl": "https://posco-inc.com/hs91a1-front/app/ir/financial-information.html"
+      },
+      {
+        "year": 2025,
+        "end": "2025-12-31",
+        "revenue": 69095000,
+        "operatingProfit": 1827000,
+        "sourceUrl": "https://posco-inc.com/hs91a1-front/app/ir/financial-information.html"
+      }
+    ]
+  },
+  "richemont": {
+    "currency": "EUR",
+    "standard": "IFRS",
+    "fiscalYearLabels": true,
+    "quarters": [],
+    "reportedHalves": [
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2025-09-30",
+        "revenue": 10619,
+        "operatingProfit": 2358,
+        "netIncome": 1813,
+        "sourceUrl": "https://www.richemont.com/news-media/press-releases-news/richemont-posts-strong-results-for-the-six-month-period-ended-30-september-2026-driven-by-sustained-double-digit-sales-growth/"
+      },
+      {
+        "year": 2027,
+        "half": 1,
+        "end": "2026-09-30",
+        "revenue": 12282,
+        "operatingProfit": 3129,
+        "netIncome": 2528,
+        "sourceUrl": "https://www.richemont.com/news-media/press-releases-news/richemont-posts-strong-results-for-the-six-month-period-ended-30-september-2026-driven-by-sustained-double-digit-sales-growth/"
+      }
+    ]
+  },
+  "roche": {
+    "currency": "CHF",
+    "standard": "IFRS",
+    "quarters": [],
+    "reportedHalves": [
+      {
+        "year": 2025,
+        "half": 1,
+        "end": "2025-06-30",
+        "revenue": 30944,
+        "operatingProfit": 10330,
+        "sourceUrl": "https://www.roche.com/investors/updates/inv-update-2026-07-23"
+      },
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2026-06-30",
+        "revenue": 30364,
+        "operatingProfit": 9671,
+        "sourceUrl": "https://www.roche.com/investors/updates/inv-update-2026-07-23"
+      }
+    ]
+  },
+  "samsung-biologics": {
+    "currency": "KRW",
+    "standard": "K-IFRS",
+    "revenueLabel": "CDMO 매출",
+    "operatingProfitLabel": "CDMO 영업이익",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 1257500,
+        "operatingProfit": 633500,
+        "sourceUrl": "https://samsungbiologics.com/media/company-news/samsung-biologics-reports-third-quarter-2026-financial-results"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 1490300,
+        "operatingProfit": 640100,
+        "sourceUrl": "https://samsungbiologics.com/media/company-news/samsung-biologics-reports-third-quarter-2026-financial-results"
+      }
+    ]
+  },
+  "samsung-electro-mechanics": {
+    "currency": "KRW",
+    "standard": "K-IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 2889000,
+        "operatingProfit": 260300,
+        "sourceUrl": "https://www.samsungsem.com/global/newsroom/news/view.do?id=10628"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 3457200,
+        "operatingProfit": 440400,
+        "sourceUrl": "https://www.samsungsem.com/global/newsroom/news/view.do?id=10628"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 3763300,
+        "operatingProfit": 691000,
+        "sourceUrl": "https://www.samsungsem.com/global/newsroom/news/view.do?id=10628"
+      }
+    ]
+  },
+  "saudi-aramco": {
+    "currency": "SAR",
+    "standard": "IFRS",
+    "revenueLabel": "매출 및 기타 판매 관련 수익",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 418160,
+        "operatingProfit": 193520,
+        "sourceUrl": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2026/q3/saudi-aramco-q3-2026-interim-report-english.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 521797,
+        "operatingProfit": 216151,
+        "sourceUrl": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2026/q3/saudi-aramco-q3-2026-interim-report-english.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 526844,
+        "operatingProfit": 222264,
+        "sourceUrl": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2026/q3/saudi-aramco-q3-2026-interim-report-english.pdf"
+      }
+    ]
+  },
+  "schneider-electric": {
+    "currency": "EUR",
+    "standard": "IFRS",
+    "operatingProfitLabel": "공시 EBIT",
+    "quarters": [],
+    "reportedHalves": [
+      {
+        "year": 2025,
+        "half": 1,
+        "end": "2025-06-30",
+        "revenue": 19336,
+        "operatingProfit": 3223,
+        "netIncome": 1913,
+        "sourceUrl": "https://download.se.com/files?p_Doc_Ref=presentation-hy-results-2026"
+      },
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2026-06-30",
+        "revenue": 21226,
+        "operatingProfit": 3613,
+        "netIncome": 2488,
+        "sourceUrl": "https://download.se.com/files?p_Doc_Ref=presentation-hy-results-2026"
+      }
+    ]
+  },
+  "siemens": {
+    "currency": "EUR",
+    "standard": "IFRS",
+    "fiscalYearLabels": true,
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 4,
+        "end": "2025-09-30",
+        "revenue": 21427,
+        "operatingProfit": null,
+        "netIncome": 1837,
+        "sourceUrl": "https://assets.new.siemens.com/siemens/assets/api/uuid:11b1a70b-f540-45bb-824f-0b3fbb927e1b/dHQCOPR202611097494EN.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 4,
+        "end": "2026-09-30",
+        "revenue": 23683,
+        "operatingProfit": null,
+        "netIncome": 2434,
+        "sourceUrl": "https://assets.new.siemens.com/siemens/assets/api/uuid:11b1a70b-f540-45bb-824f-0b3fbb927e1b/dHQCOPR202611097494EN.pdf"
+      }
+    ],
+    "reportedYears": [
+      {
+        "year": 2025,
+        "end": "2025-09-30",
+        "revenue": 78914,
+        "operatingProfit": null,
+        "netIncome": 10387,
+        "sourceUrl": "https://assets.new.siemens.com/siemens/assets/api/uuid:11b1a70b-f540-45bb-824f-0b3fbb927e1b/dHQCOPR202611097494EN.pdf"
+      },
+      {
+        "year": 2026,
+        "end": "2026-09-30",
+        "revenue": 83372,
+        "operatingProfit": null,
+        "netIncome": 9474,
+        "sourceUrl": "https://assets.new.siemens.com/siemens/assets/api/uuid:11b1a70b-f540-45bb-824f-0b3fbb927e1b/dHQCOPR202611097494EN.pdf"
+      }
+    ]
+  },
+  "sony-group": {
+    "currency": "JPY",
+    "standard": "IFRS",
+    "fiscalYearLabels": true,
+    "quarters": [],
+    "reportedHalves": [
+      {
+        "year": 2026,
+        "half": 1,
+        "end": "2025-09-30",
+        "revenue": 5729522,
+        "operatingProfit": 768929,
+        "netIncome": 570452,
+        "sourceUrl": "https://www.sony.com/en/SonyInfo/IR/library/er/pdf/26q2_sony.pdf"
+      },
+      {
+        "year": 2027,
+        "half": 1,
+        "end": "2026-09-30",
+        "revenue": 6267217,
+        "operatingProfit": 1098828,
+        "netIncome": 791764,
+        "sourceUrl": "https://www.sony.com/en/SonyInfo/IR/library/er/pdf/26q2_sony.pdf"
+      }
+    ]
+  },
+  "volkswagen-group": {
+    "currency": "EUR",
+    "standard": "IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 80305,
+        "operatingProfit": -1299,
+        "netIncome": -1072,
+        "sourceUrl": "https://uploads.vw-mms.de/system/production/documents/cws/003/405/file_en/3c1bdaa9a1b90e1cb2d8683aff1330dc0394a36a/2026-10-29-volkswagen-group-9m-conference-call-website-en.pdf?1793225348=&disposition=attachment"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 75277,
+        "operatingProfit": -5860,
+        "netIncome": -5822,
+        "sourceUrl": "https://uploads.vw-mms.de/system/production/documents/cws/003/405/file_en/3c1bdaa9a1b90e1cb2d8683aff1330dc0394a36a/2026-10-29-volkswagen-group-9m-conference-call-website-en.pdf?1793225348=&disposition=attachment"
+      }
+    ]
+  },
+  "xiaomi": {
+    "currency": "CNY",
+    "standard": "IFRS",
+    "quarters": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "end": "2025-09-30",
+        "revenue": 113120.7,
+        "operatingProfit": 15110.1,
+        "netIncome": 12256.7,
+        "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400538.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 2,
+        "end": "2026-06-30",
+        "revenue": 108921.6,
+        "operatingProfit": 10870.2,
+        "netIncome": 9463.4,
+        "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400538.pdf"
+      },
+      {
+        "year": 2026,
+        "quarter": 3,
+        "end": "2026-09-30",
+        "revenue": 107239.5,
+        "operatingProfit": 6572,
+        "netIncome": 3876.3,
+        "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400538.pdf"
+      }
+    ]
+  }
+}

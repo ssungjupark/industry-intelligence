@@ -11,10 +11,16 @@ import { OfficialSources } from '@/components/product/official-sources';
 import { PublicationTimeline } from '@/components/product/publication-timeline';
 import { updated } from '@/components/product/format';
 import performanceData from '@/config/company-performance.json';
-import type { CompanyPerformance } from '@/lib/company-performance';
+import secPerformanceData from '@/config/sec-company-performance.json';
+import irPerformanceData from '@/config/ir-company-performance.json';
+import { mergeCompanyPerformance, type CompanyPerformance } from '@/lib/company-performance';
 
 export const dynamic = 'force-dynamic';
-const companyPerformance = performanceData as Record<string, CompanyPerformance | undefined>;
+const companyPerformance = { ...secPerformanceData } as Record<string, CompanyPerformance | undefined>;
+for (const [slug, reviewed] of Object.entries(irPerformanceData as Record<string, CompanyPerformance>)) {
+  companyPerformance[slug] = mergeCompanyPerformance(companyPerformance[slug], reviewed);
+}
+Object.assign(companyPerformance, performanceData);
 
 export default async function CompanyPage({ params, searchParams }: {
   params: Promise<{ slug: string }>;
@@ -54,7 +60,15 @@ export default async function CompanyPage({ params, searchParams }: {
       {tab === 'implications'
         ? <Implications items={data.implications} changes={data.changes}/>
         : <>
-          {performance && <CompanyPerformancePanel key={company.slug} data={performance}/>}
+          {performance ? <CompanyPerformancePanel key={company.slug} data={performance}/> : (
+            <section className="product-section" aria-labelledby="company-performance-title">
+              <div className="section-title">
+                <h2 id="company-performance-title">실적 추이</h2>
+                <a href="#official-documents">공식 발표·자료 ↓</a>
+              </div>
+              <p className="empty-state">비교할 기간별 실적 자료가 아직 없습니다.</p>
+            </section>
+          )}
           <PublicationTimeline documents={data.documents} companies={[company]} title="최근 공식 발표" limit={3} showCompany={false} preferredIds={data.preferredPublicationIds}/>
           <CompanyBriefing slug={company.slug} documents={data.documents}/>
           {companyChanges.length > 0 && <ChangeFeed changes={companyChanges}/>}

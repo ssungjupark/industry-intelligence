@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import {
+  defaultPerformanceInterval,
   performanceCurrencies,
   performanceMetrics,
   performancePeriods,
@@ -15,20 +16,20 @@ import {
 import { sourceLink } from '@/lib/source-link';
 import styles from './company-performance.module.css';
 
-const metrics = ['revenue', 'operatingProfit', 'operatingMargin'] as const;
 const money = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
 const exactMoney = new Intl.NumberFormat('ko-KR');
 const number = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 });
-const intervals = { quarter: '분기', half: '반기' } as const;
+const intervals = { quarter: '분기', half: '반기', annual: '연간' } as const;
 const marginUnit = '%';
 
 function periodLabel(period: PerformancePeriod, interval: PerformanceInterval, fiscal: boolean) {
   const year = fiscal ? `FY${period.year}` : `${period.year}년`;
-  return interval === 'quarter' ? `${year} ${period.part}분기` : `${year} ${period.part === 1 ? '상반기' : '하반기'}`;
+  if (interval === 'quarter') return `${year} ${period.part}분기`;
+  return interval === 'half' ? `${year} ${period.part === 1 ? '상반기' : '하반기'}` : year;
 }
 
 export function CompanyPerformancePanel({ data }: { data: CompanyPerformance }) {
-  const [interval, setInterval] = useState<PerformanceInterval>('quarter');
+  const [interval, setInterval] = useState<PerformanceInterval>(() => defaultPerformanceInterval(data));
   const [metric, setMetric] = useState<PerformanceMetric>('revenue');
   const [selectedKey, setSelectedKey] = useState<number>();
   const periods = performancePeriods(data, interval);
@@ -36,32 +37,47 @@ export function CompanyPerformancePanel({ data }: { data: CompanyPerformance }) 
   const latestData = latest?.data;
   if (!latestData) return null;
 
+  const supportedMetrics: PerformanceMetric[] = data.profile === 'banking'
+    ? ['revenue', 'netIncome']
+    : ['revenue', 'operatingProfit', 'operatingMargin'];
+  if (data.profile !== 'banking' && latestData.operatingProfit === null) supportedMetrics.push('netIncome');
+  const metrics = supportedMetrics.filter(field => periods.some(period => period.data && performanceValue(period.data, field) !== null));
+  const summaryMetrics = metrics.filter(field => performanceValue(latestData, field) !== null);
+  const activeMetric = metrics.includes(metric) ? metric : 'revenue';
+  const labelFor = (field: PerformanceMetric) => {
+    if (field === 'revenue') return data.revenueLabel ?? (data.profile === 'banking' ? '순영업수익' : performanceMetrics.revenue);
+    if (field === 'operatingProfit') return data.operatingProfitLabel ?? performanceMetrics.operatingProfit;
+    if (field === 'operatingMargin' && data.operatingProfitLabel) return `${data.operatingProfitLabel}률`;
+    return performanceMetrics[field];
+  };
   const { unit: currencyUnit, exactUnit, divisor } = performanceCurrencies[data.currency];
   const fiscal = data.fiscalYearLabels ?? false;
-  const priorYear = periods.find(period => period.key === latest.key - (interval === 'quarter' ? 4 : 2))?.data;
-  const chartValues = periods.map(period => period.data ? performanceValue(period.data, metric) : null);
+  const priorYear = periods.find(period => period.key === latest.key - (interval === 'quarter' ? 4 : interval === 'half' ? 2 : 1))?.data;
+  const chartValues = periods.map(period => period.data ? performanceValue(period.data, activeMetric) : null);
   const validValues = chartValues.filter((value): value is number => value !== null);
   const max = Math.max(0, ...validValues);
   const min = Math.min(0, ...validValues);
   const range = max - min || 1;
-  const chartUnit = metric === 'operatingMargin' ? marginUnit : currencyUnit;
+  const chartUnit = activeMetric === 'operatingMargin' ? marginUnit : currencyUnit;
   const selected = periods.find(period => period.key === selectedKey && period.data) ?? latest;
   const selectedData = selected.data ?? latestData;
-  const showHalf = performancePeriods(data, 'half').some(period => period.data);
+  const availableIntervals = (['quarter', 'half', 'annual'] as const)
+    .filter(option => performancePeriods(data, option).some(period => period.data));
   const displayValue = (value: number, field: PerformanceMetric) => field === 'operatingMargin'
     ? `${number.format(value)}%`
     : `${money.format(value / divisor)} ${currencyUnit}`;
-  const chartAmount = (value: number) => metric === 'operatingMargin' ? number.format(value) : money.format(value / divisor);
-  const selectedValue = performanceValue(selectedData, metric);
-  const detailAmount = selectedValue === null ? '—' : metric === 'operatingMargin'
-    ? displayValue(selectedValue, metric)
+  const chartAmount = (value: number) => activeMetric === 'operatingMargin' ? number.format(value) : money.format(value / divisor);
+  const selectedValue = performanceValue(selectedData, activeMetric);
+  const detailAmount = selectedValue === null ? '—' : activeMetric === 'operatingMargin'
+    ? displayValue(selectedValue, activeMetric)
     : `${exactMoney.format(selectedValue)} ${exactUnit}`;
-  const selectedSources = selectedData.report
-    ? [{ url: selectedData.report.sourceUrl, label: '공식 반기 실적' }]
-    : selectedData.sources.map(quarter => ({
-      url: quarter.sourceUrl,
-      label: interval === 'quarter' ? '공식 실적 원문' : `${quarter.quarter}분기 실적 출처`,
-    }));
+  const selectedReports = selectedData.report ? [selectedData.report] : selectedData.sources;
+  const sources = new Map<string, string>();
+  for (const row of selectedReports) {
+    sources.set(row.sourceUrl, row.calculationBaseUrl ? '누적 실적 출처' : interval === 'half' ? '반기 실적 출처' : '공식 실적 원문');
+    if (row.calculationBaseUrl && row.sourceUrl !== row.calculationBaseUrl) sources.set(row.calculationBaseUrl, '차감 기준 공시');
+  }
+  const calculated = selectedReports.some(row => row.calculationBaseUrl);
 
   return (
     <section className={styles.panel} aria-labelledby="company-performance-title">
@@ -70,8 +86,8 @@ export function CompanyPerformancePanel({ data }: { data: CompanyPerformance }) 
           <h2 id="company-performance-title">실적 추이</h2>
           <p>연결 실적 · {data.standard}</p>
         </div>
-        {showHalf && <div className={styles.switches} role="group" aria-label="실적 기간">
-          {(['quarter', 'half'] as const).map(option => (
+        {availableIntervals.length > 1 && <div className={styles.switches} role="group" aria-label="실적 기간">
+          {availableIntervals.map(option => (
             <button key={option} type="button" aria-pressed={interval === option} onClick={() => {
               setInterval(option);
               setSelectedKey(undefined);
@@ -83,12 +99,12 @@ export function CompanyPerformancePanel({ data }: { data: CompanyPerformance }) 
       <div className={styles.periodHeading}>
         {periodLabel(latest, interval, fiscal)}{latestData.preliminary && ' · 잠정 발표 기준'}
       </div>
-      <dl className={styles.summary}>
-        {metrics.map(field => {
+      <dl className={styles.summary} style={{ gridTemplateColumns: `repeat(${summaryMetrics.length}, minmax(0, 1fr))` }}>
+        {summaryMetrics.map(field => {
           const value = performanceValue(latestData, field);
           const change = priorYear ? yearOverYear(latestData, priorYear, field) : null;
           return <div key={field}>
-            <dt>{performanceMetrics[field]}</dt>
+            <dt>{labelFor(field)}</dt>
             <dd>{value === null ? '—' : field === 'operatingMargin' ? displayValue(value, field) : <>
               {money.format(value / divisor)} <small className={styles.summaryUnit}>{currencyUnit}</small>
             </>}</dd>
@@ -100,14 +116,14 @@ export function CompanyPerformancePanel({ data }: { data: CompanyPerformance }) 
       <div className={styles.chartHeader}>
         <div className={styles.switches} role="group" aria-label="그래프 지표">
           {metrics.map(field => (
-            <button key={field} type="button" aria-pressed={metric === field} onClick={() => setMetric(field)}>
-              {performanceMetrics[field]}
+            <button key={field} type="button" aria-pressed={activeMetric === field} onClick={() => setMetric(field)}>
+              {labelFor(field)}
             </button>
           ))}
         </div>
         <span className={styles.unit}>{chartUnit}</span>
       </div>
-      <div className={styles.chart} role="group" aria-label={`${intervals[interval]}별 ${performanceMetrics[metric]} 그래프`}>
+      <div className={styles.chart} role="group" aria-label={`${intervals[interval]}별 ${labelFor(activeMetric)} 그래프`}>
         <div className={styles.axis} aria-hidden="true">
           <span>{chartAmount(max)}</span>
           <span>{chartAmount(min)}</span>
@@ -117,12 +133,12 @@ export function CompanyPerformancePanel({ data }: { data: CompanyPerformance }) 
           <ol className={styles.columns}>
             {periods.map((period, index) => {
               const value = chartValues[index];
-              const part = interval === 'quarter' ? `Q${period.part}` : `H${period.part}`;
+              const part = interval === 'quarter' ? `Q${period.part}` : interval === 'half' ? `H${period.part}` : '';
               const label = <>
                 <span>{fiscal && <span className={styles.fiscalPrefix}>FY</span>}{String(period.year).slice(-2)}</span>
                 {' '}<span className={styles.tickPart}>{part}</span>
               </>;
-              const detailLabel = `${periodLabel(period, interval, fiscal)} ${value === null ? '자료 없음' : displayValue(value, metric)}`;
+              const detailLabel = `${periodLabel(period, interval, fiscal)} ${value === null ? '자료 없음' : displayValue(value, activeMetric)}`;
               return <li key={period.key}>
                 {period.data ? <button
                   type="button"
@@ -148,13 +164,13 @@ export function CompanyPerformancePanel({ data }: { data: CompanyPerformance }) 
       <div className={styles.details} aria-live="polite">
         <div>
           <strong>{periodLabel(selected, interval, fiscal)}</strong>
-          <span>{performanceMetrics[metric]} {detailAmount}</span>
-          <span className={styles.periodEnd}><time dateTime={selectedData.end}>{selectedData.end.replaceAll('-', '.')}</time> 종료{interval === 'half' && !selectedData.report && ' · 분기 합산'}{selectedData.preliminary && ' · 잠정'}</span>
+          <span>{labelFor(activeMetric)} {detailAmount}</span>
+          <span className={styles.periodEnd}><time dateTime={selectedData.end}>{selectedData.end.replaceAll('-', '.')}</time> 종료{calculated && ' · 누적 공시 차감'}{interval === 'half' && !selectedData.report && ' · 분기 합산'}{selectedData.preliminary && ' · 잠정'}</span>
         </div>
         <div>
-          {selectedSources.map(({ url, label }) => {
+          {[...sources].map(([url, label]) => {
             const href = sourceLink(url);
-            return href && <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+            return href && <a key={url} href={href} target="_blank" rel="noopener noreferrer">
               {label} ↗
             </a>;
           })}
