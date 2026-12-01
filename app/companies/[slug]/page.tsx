@@ -17,10 +17,11 @@ import { mergeCompanyPerformance, type CompanyPerformance } from '@/lib/company-
 
 export const dynamic = 'force-dynamic';
 const companyPerformance = { ...secPerformanceData } as Record<string, CompanyPerformance | undefined>;
-for (const [slug, reviewed] of Object.entries(irPerformanceData as Record<string, CompanyPerformance>)) {
-  companyPerformance[slug] = mergeCompanyPerformance(companyPerformance[slug], reviewed);
+for (const reviewedData of [irPerformanceData, performanceData]) {
+  for (const [slug, reviewed] of Object.entries(reviewedData as Record<string, CompanyPerformance>)) {
+    companyPerformance[slug] = mergeCompanyPerformance(companyPerformance[slug], reviewed);
+  }
 }
-Object.assign(companyPerformance, performanceData);
 
 export default async function CompanyPage({ params, searchParams }: {
   params: Promise<{ slug: string }>;

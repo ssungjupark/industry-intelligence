@@ -1,4 +1,4 @@
-name: Refresh official documents
+name: Refresh official data
 
 on:
   schedule:
@@ -9,6 +9,9 @@ on:
       - 'automation/refresh-official.mjs'
       - 'automation/refresh-official.test.mjs'
       - 'automation/source-registry.json'
+      - 'automation/sec-company-performance.mjs'
+      - 'automation/sec-company-performance.test.mjs'
+      - 'config/sec-performance-sources.json'
       - '.github/workflows/refresh-official.yml'
   workflow_dispatch:
 
@@ -34,19 +37,41 @@ jobs:
       - run: corepack enable
       - run: corepack pnpm install --frozen-lockfile
       - run: corepack pnpm test:collector
+      - name: Refresh verified SEC financial results
+        id: sec_performance
+        continue-on-error: true
+        run: node automation/sec-company-performance.mjs
       - name: Discover and download official sources
+        id: official_documents
+        continue-on-error: true
         run: node automation/refresh-official.mjs --batch=12 --max-new=12
       - name: Refresh home industry indicators
+        id: home_indicators
+        continue-on-error: true
         run: node automation/refresh-indicators.mjs
       - name: Publish changed official data
         shell: bash
+        env:
+          SEC_RESULT: ${{ steps.sec_performance.outcome }}
+          DOCUMENT_RESULT: ${{ steps.official_documents.outcome }}
+          INDICATOR_RESULT: ${{ steps.home_indicators.outcome }}
         run: |
-          git add -- data/official-catalog.json data/reading-content.json config/home-indicators.json
+          if [ "$SEC_RESULT" = success ]; then git add -- config/sec-company-performance.json; fi
+          if [ "$DOCUMENT_RESULT" = success ]; then git add -- data/official-catalog.json data/reading-content.json; fi
+          if [ "$INDICATOR_RESULT" = success ]; then git add -- config/home-indicators.json; fi
           if git diff --cached --quiet; then
             echo 'No changes to official data; no deployment needed.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'data: refresh verified official documents'
-          git push origin HEAD:main
+          git commit -m 'data: refresh verified official sources and results'
+          if ! git push origin HEAD:main; then
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Report a failed collection step
+        if: steps.sec_performance.outcome == 'failure' || steps.official_documents.outcome == 'failure' || steps.home_indicators.outcome == 'failure'
+        run: |
+          echo '::error::At least one collection step failed. Its last verified data remains published.'
+          exit 1

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { secPerformance } from './sec-company-performance.mjs';
+import { advanceSecPerformance, secPerformance } from './sec-company-performance.mjs';
 
 const fact = (start, end, val, form, filed, number) =>
   ({ start, end, val: val * 1e6, form, filed, accn: `0000123456-26-${String(number).padStart(6, '0')}` });
@@ -47,4 +47,34 @@ test('bank data uses net interest plus noninterest when a matching consolidated 
   assert.equal(result.reportedYears.at(-1).revenue, 135);
   assert.equal(result.reportedYears.at(-1).operatingProfit, null);
   assert.equal(result.reportedYears.at(-1).netIncome, 17.1);
+});
+
+const chartPoint = (quarter, end, revenue, operatingProfit, sourceUrl = 'https://www.sec.gov/old') =>
+  ({ year: 2026, quarter, end, revenue, operatingProfit, sourceUrl });
+const series = (...quarters) => ({ currency: 'USD', standard: 'US GAAP', fiscalYearLabels: false, quarters, reportedHalves: [] });
+
+test('the automatic refresh preserves periods, complete metrics and original citations on partial or duplicate results', () => {
+  const first = chartPoint(1, '2026-03-31', 100, 10);
+  const second = chartPoint(2, '2026-06-30', 110, 11);
+  const saved = series(first, second);
+  const duplicate = { ...first, sourceUrl: 'https://www.sec.gov/comparative-statement' };
+  const incomplete = { ...second, revenue: 150, operatingProfit: null };
+  assert.strictEqual(advanceSecPerformance(saved, series(duplicate, incomplete)), saved);
+  assert.strictEqual(advanceSecPerformance(saved, { ...series(), currency: 'EUR' }), saved);
+  assert.strictEqual(advanceSecPerformance(saved, null), saved);
+  const third = chartPoint(3, '2026-09-30', 130, 13, 'https://www.sec.gov/new');
+  const updated = advanceSecPerformance(saved, series(incomplete, third));
+  assert.deepEqual(updated.quarters, [first, second, third]);
+  assert.strictEqual(advanceSecPerformance(updated, series(incomplete, third)), updated);
+});
+
+test('a complete revision or a directly reported quarter can replace the same saved period', () => {
+  const first = chartPoint(1, '2026-03-31', 100, 10);
+  const derived = { ...chartPoint(2, '2026-06-30', 110, 11), calculationBaseUrl: 'https://www.sec.gov/base' };
+  const corrected = { ...first, revenue: 102, sourceUrl: 'https://www.sec.gov/revised' };
+  const direct = chartPoint(2, '2026-06-30', 110, 11, 'https://www.sec.gov/direct');
+  const saved = series(first, derived);
+  assert.deepEqual(advanceSecPerformance(saved, series(corrected, direct)).quarters, [corrected, direct]);
+  const unaligned = { ...corrected, end: '2026-03-30' };
+  assert.strictEqual(advanceSecPerformance(saved, series(unaligned)), saved);
 });

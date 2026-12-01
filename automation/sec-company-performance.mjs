@@ -1,5 +1,6 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 
 const SEC_HEADERS = {
@@ -12,6 +13,7 @@ const ACCESSION = /^\d{10}-\d{2}-\d{6}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const FILINGS = /^(?:10-[KQ]|20-F|40-F|6-K)(?:\/A)?$/;
 const CURRENCIES = ['USD', 'EUR', 'JPY', 'DKK', 'CHF', 'BRL', 'GBP', 'TWD', 'KRW'];
+const PERIODS = [['quarters', 'quarter', 9], ['reportedHalves', 'half', 5], ['reportedYears', null, 4]];
 const CONCEPTS = {
   'us-gaap': {
     revenue: ['RevenueFromContractWithCustomerExcludingAssessedTax', 'Revenues', 'SalesRevenueNet', 'RevenueFromContractWithCustomerIncludingAssessedTax'],
@@ -59,7 +61,7 @@ function observations(taxonomy, concepts, currency, asOf, profile) {
   }
   const profit = collectFacts(taxonomy, profile === 'banking' ? concepts.net : concepts.operating, currency, asOf, cutoff);
   const net = collectFacts(taxonomy, concepts.net, currency, asOf, cutoff);
-  return [...revenue].filter(([, row]) => row.val >= 0).map(([key, row]) => ({
+  return [...revenue].filter(([, row]) => row.val > 0).map(([key, row]) => ({
     ...row,
     revenue: row.val,
     profit: profit.get(key)?.val ?? null,
@@ -76,7 +78,7 @@ function newest(rows, start, min, max, expectedEnd) {
 }
 
 function derive(end, base) {
-  if (!end || !base || end.start !== base.start || end.revenue < base.revenue || end.end <= base.end) return undefined;
+  if (!end || !base || end.start !== base.start || end.revenue <= base.revenue || end.end <= base.end) return undefined;
   return {
     ...end,
     start: dayAfter(base.end),
@@ -133,7 +135,7 @@ function periodCollection(rows, cik, profile) {
 }
 
 export function secPerformance(document, asOf, profile = 'operating') {
-  if (!Number.isInteger(Number(document.cik)) || Number(document.cik) < 1 || !DATE.test(asOf)) return null;
+  if (!Number.isInteger(Number(document?.cik)) || Number(document.cik) < 1 || !DATE.test(asOf)) return null;
   const results = [];
   for (const [taxonomy, concepts] of Object.entries(CONCEPTS)) {
     const facts = document.facts?.[taxonomy];
@@ -164,6 +166,39 @@ export function secPerformance(document, asOf, profile = 'operating') {
   };
 }
 
+export function advanceSecPerformance(previous, incoming) {
+  if (!previous || !incoming) return incoming ?? previous;
+  if (previous.currency !== incoming.currency || previous.standard !== incoming.standard ||
+      Boolean(previous.fiscalYearLabels) !== Boolean(incoming.fiscalYearLabels) || previous.profile !== incoming.profile) return previous;
+
+  const updated = { ...previous };
+  for (const [field, part, limit] of PERIODS) {
+    if (!incoming[field]?.length) continue;
+    const key = row => part ? `${row.year}-${row[part]}` : row.year;
+    const existing = previous[field] ?? [];
+    const periods = new Map(existing.map(row => [key(row), row]));
+    const lastExisting = existing.at(-1)?.end;
+    for (const row of incoming[field]) {
+      const saved = periods.get(key(row));
+      if (saved) {
+        // Keep the original evidence for the same values and don't drop previously verified metrics.
+        if (saved.end !== row.end ||
+            (saved.operatingProfit != null && row.operatingProfit == null) ||
+            (saved.netIncome != null && row.netIncome == null)) continue;
+        const hasRevision = saved.revenue !== row.revenue || saved.operatingProfit !== row.operatingProfit ||
+          saved.netIncome !== row.netIncome || (saved.calculationBaseUrl && !row.calculationBaseUrl);
+        if (!hasRevision) continue;
+      } else if (row.end <= (lastExisting ?? '') && existing.some(item => item.end === row.end)) {
+        continue;
+      }
+      periods.set(key(row), row);
+    }
+    const rows = [...periods.values()].sort((a, b) => a.end.localeCompare(b.end)).slice(-limit);
+    if (rows.length !== existing.length || rows.some((row, index) => row !== existing[index])) updated[field] = rows;
+  }
+  return Object.keys(updated).some(field => updated[field] !== previous[field]) ? updated : previous;
+}
+
 function withPredecessor(current, previous) {
   const facts = structuredClone(current.facts);
   for (const [ns, taxonomy] of Object.entries(previous.facts ?? {})) {
@@ -181,12 +216,10 @@ function withPredecessor(current, previous) {
 }
 
 async function fetchJson(url) {
-  const r = await fetch(url, { headers: SEC_HEADERS, redirect: 'error', signal: AbortSignal.timeout(20000) });
-  if (!r.ok) {
-    await r.body?.cancel();
-    throw new Error(`SEC HTTP ${r.status}`);
-  }
-  return await r.json();
+  const response = await fetch(url, { headers: SEC_HEADERS, redirect: 'error', signal: AbortSignal.timeout(12000) });
+  if (response.ok) return await response.json();
+  await response.body?.cancel();
+  throw new Error(`SEC HTTP ${response.status}`);
 }
 
 async function readCompanies(json) {
@@ -211,12 +244,13 @@ async function readCompanies(json) {
 
 async function main() {
   const local = process.argv.includes('--from-cache');
+  const dryRun = process.argv.includes('--dry-run');
   const asOf = process.argv.find(a => a.startsWith('--as-of='))?.slice(8) ?? new Date().toISOString().slice(0, 10);
   if (!DATE.test(asOf)) throw new Error('Expected --as-of=YYYY-MM-DD');
   const dir = resolve('artifacts/company-facts-cache');
   const json = async path => JSON.parse(await readFile(path, 'utf8'));
-  const [companies, curated, overrides, previous] = await Promise.all([
-    readCompanies(json), json('config/company-performance.json'),
+  const [companies, overrides, previous] = await Promise.all([
+    readCompanies(json),
     json('config/sec-performance-sources.json'),
     json('config/sec-company-performance.json').catch(error => {
       if (error.code === 'ENOENT') return {};
@@ -224,46 +258,76 @@ async function main() {
     }),
   ]);
   const generated = { ...previous };
-  const identities = local ? null : new Map(Object.values(await fetchJson('https://www.sec.gov/files/company_tickers.json')).map(row => [row.ticker, row]));
-  const result = { published: [], missing: [], errors: [] };
-  if (!local) await mkdir(dir, { recursive: true });
-  for (const company of companies) {
-    if (curated[company.slug]) continue;
-    const override = overrides[company.slug];
-    const ticker = override?.ticker ?? (company.country === 'US' ? company.ticker : null);
-    if (!ticker) continue;
+  const eligible = companies.map(company => ({
+    slug: company.slug,
+    override: overrides[company.slug],
+    ticker: overrides[company.slug]?.ticker ?? (company.country === 'US' ? company.ticker : null),
+  })).filter(({ override, ticker }) => override?.cik || ticker);
+  let identities;
+  if (!local && eligible.some(({ override }) => !override?.cik)) {
     try {
-      const path = join(dir, company.slug + '.json');
-      const identity = identities?.get(ticker);
-      if (!local && !identity && !override?.cik) throw Error('EDGAR ticker does not exist');
-      const cik = override?.cik ?? (identity && String(identity.cik_str).padStart(10, '0'));
+      identities = new Map(Object.values(await fetchJson('https://www.sec.gov/files/company_tickers.json')).map(row => [row.ticker, row]));
+    } catch (error) {
+      console.warn(`SEC ticker lookup unavailable: ${error.message}. Configured CIKs will still be checked.`);
+    }
+  }
+  const result = { updated: [], unchanged: [], missing: [], errors: [] };
+  if (!local && !dryRun) await mkdir(dir, { recursive: true });
+  let consecutiveErrors = 0;
+  for (const { slug, override, ticker } of eligible) {
+    const identity = identities?.get(ticker);
+    const cik = override?.cik ?? (identity && String(identity.cik_str).padStart(10, '0'));
+    if (!local && !/^\d{10}$/.test(cik ?? '')) {
+      result.errors.push([slug, 'EDGAR issuer identifier unavailable']);
+      continue;
+    }
+    try {
+      const path = join(dir, slug + '.json');
       let facts = local ? await json(path) : await fetchJson(`https://data.sec.gov/api/xbrl/companyfacts/CIK${cik}.json`);
-      if (override?.cik && Number(facts.cik) !== Number(override.cik)) throw Error('EDGAR configured CIK mismatch');
+      if (cik && Number(facts.cik) !== Number(cik)) throw Error('EDGAR company identifier mismatch');
       if (!local) {
-        if (Number(facts.cik) !== Number(cik)) throw Error('EDGAR company identifier mismatch');
-        await writeFile(path, JSON.stringify(facts));
+        if (!dryRun) await writeFile(path, JSON.stringify(facts));
       }
       if (override?.previousCik) {
-        const predecessorPath = join(dir, company.slug + '-predecessor.json');
+        const predecessorPath = join(dir, slug + '-predecessor.json');
+        if (!local) await delay(250);
         const previous = local ? await json(predecessorPath) : await fetchJson(`https://data.sec.gov/api/xbrl/companyfacts/CIK${override.previousCik}.json`);
         if (Number(previous.cik) !== Number(override.previousCik)) throw Error('EDGAR predecessor identifier mismatch');
-        if (!local) await writeFile(predecessorPath, JSON.stringify(previous));
+        if (!local && !dryRun) await writeFile(predecessorPath, JSON.stringify(previous));
         facts = withPredecessor(facts, previous);
       }
       const performance = secPerformance(facts, asOf, override?.profile);
       if (performance) {
-        generated[company.slug] = performance;
-        result.published.push([company.slug, performance.quarters.length, performance.reportedHalves.length, performance.reportedYears?.length ?? 0]);
-      } else result.missing.push(company.slug);
+        const saved = previous[slug];
+        const updated = advanceSecPerformance(saved, performance);
+        generated[slug] = updated;
+        (saved === updated ? result.unchanged : result.updated).push(slug);
+      } else result.missing.push(slug);
+      consecutiveErrors = 0;
     } catch (error) {
       // Leave a previously published series in place if the official service is temporarily unavailable.
-      result.errors.push([company.slug, error.message]);
+      result.errors.push([slug, error.message]);
+      if (!local && ++consecutiveErrors >= 5) break;
     }
-    if (!local) await new Promise(resolve => setTimeout(resolve, 200));
+    if (!local) await delay(250);
   }
-  if (!result.published.length) throw Error('No SEC performance could be verified');
-  await writeFile('config/sec-company-performance.json', JSON.stringify(generated, null, 2) + '\n');
   console.log(JSON.stringify(result));
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    await appendFile(process.env.GITHUB_STEP_SUMMARY,
+      `\n### SEC financial results\n\n- Updated: ${result.updated.length}\n- Unchanged: ${result.unchanged.length}\n- No comparable data: ${result.missing.length}\n- Collection errors: ${result.errors.length}\n`);
+  }
+  if (!result.updated.length && !result.unchanged.length) throw Error('No SEC performance could be verified');
+  if (!dryRun && result.updated.length) {
+    const output = 'config/sec-company-performance.json';
+    const pending = `${output}.${process.pid}.tmp`;
+    try {
+      await writeFile(pending, JSON.stringify(generated, null, 2) + '\n');
+      await rename(pending, output);
+    } finally {
+      await rm(pending, { force: true });
+    }
+  }
+  if (consecutiveErrors >= 5) throw Error('SEC collection stopped after five consecutive errors');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
