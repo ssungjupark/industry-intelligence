@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {officialUrl,fetchOfficial,discoverHtml,discoverSource,discoverXmlList,selectSources,stableId,refresh,pdfHeaderMetadata,secFilingDocument,parseOfficial} from './refresh-official.mjs';
 import {applyCompanyOnboarding,validateCompanyOnboarding} from './company-onboarding.mjs';
+import {discoverSecSubmissions,secSubmissionsSource} from './sec-submissions.mjs';
 
 const source={id:'sample-newsroom',entityName:'Sample Inc',issuer:'Sample newsroom',enabled:true,allowedHosts:['example.com'],adapter:'html_links',discoveryUrls:['https://example.com/news'],rules:[{hrefContainsAny:['/press/'],documentType:'other',autoIngest:true}],config:{},maxDocsPerRun:2};
 const index='<html><a href="/press/new-release">New release</a><a href="https://attacker.example.net/press/fake">Fake</a></html>';
@@ -195,7 +196,7 @@ test('one company definition feeds the catalog and collector without touching pr
   'automation/source-registry.json':JSON.stringify([{...source,id:'missing-owner'},{...source,id:previousSource.id,entityName:'Old name',allowedHosts:['reports.example.com'],discoveryUrls:['https://reports.example.com/news']}]),
  };
  await Promise.all(Object.entries(files).map(([name,data])=>writeFile(join(directory,name),data)));
- assert.deepEqual(await validateCompanyOnboarding(directory),{companies:1,officialSources:1,secCandidates:1});
+ assert.deepEqual(await validateCompanyOnboarding(directory),{companies:1,officialSources:1,officialReferences:0,secCandidates:1});
  const before=structuredClone(tables);
  const invalid=[{...definitions[0],sources:[{...source,discoveryUrls:['https://example.com.evil.test/news']}]}];
  assert.throws(()=>applyCompanyOnboarding(tables,invalid),/outside official HTTPS hosts/);
@@ -213,4 +214,32 @@ test('one company definition feeds the catalog and collector without touching pr
  assert.deepEqual(saved.entity_industries,[{entity_id:newId,industry_id:industry.id,weight:1}]);
  assert.deepEqual(saved.documents.map(row=>row.entity_id),[previousEntity.id,newId]);
  assert.equal(await readFile(join(directory,'data/analysis.json'),'utf8'),analysis);
+});
+
+test('SEC submissions add periodic filings with source identity, date, and safe primary-document URLs', async () => {
+ const cik='0000012345';
+ const source={...secSubmissionsSource({slug:'filing-issuer'},cik),entityName:'Filing Issuer'};
+ const payload={cik:'12345',filings:{recent:{
+  form:['8-K','10-Q','10-K','10-Q','10-Q'],
+  filingDate:['2026-11-30','2026-11-14','2026-02-10','2026-08-16','2999-01-01'],
+  accessionNumber:['0000012345-26-000004','0000012345-26-000003','0000012345-26-000001','0000012345-26-000002','0000012345-99-000003'],
+  primaryDocument:['administrative.htm','quarter.htm','annual.htm','../unsafe.htm','future.htm'],
+ }}};
+ const found=discoverSecSubmissions(payload,cik,source.entityName,'2026-12-01');
+ assert.deepEqual(found.map(item=>item.url),[
+  'https://www.sec.gov/Archives/edgar/data/12345/000001234526000003/quarter.htm',
+  'https://www.sec.gov/Archives/edgar/data/12345/000001234526000001/annual.htm',
+ ]);
+ assert.equal(found[0].publishedAt,'2026-11-14T00:00:00.000Z');
+ assert.throws(()=>discoverSecSubmissions(payload,'0000099999',source.entityName),/identifier mismatch/);
+ assert.deepEqual(await discoverSource(source,async()=>new Response(JSON.stringify(payload),{headers:{'content-type':'application/json'}})),found);
+ const tables={industries:[{slug:'automotive',id:'i1'}],entities:[],entity_industries:[],source_registry:[],documents:[]};
+ const companies=[{slug:'filing-issuer',name:source.entityName,ticker:'SRC',country:'US',industries:['automotive'],sec:{cik},sources:[{...source,documents:found}]}];
+ applyCompanyOnboarding(tables,companies);
+ assert.equal(tables.documents.length,2);
+ assert.ok(tables.documents.every(doc=>doc.ingest_status==='discovered'&&doc.parsed_at===null));
+ tables.documents[0].raw_text='Previously downloaded text';
+ tables.documents[0].parsed_at='2026-12-01';
+ assert.equal(applyCompanyOnboarding(tables,companies).changed,false);
+ assert.equal(tables.documents[0].raw_text,'Previously downloaded text');
 });

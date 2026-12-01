@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'automation/company-onboarding.mjs'
+      - 'automation/sec-submissions.mjs'
       - 'config/company-onboarding.json'
       - 'automation/refresh-official.mjs'
       - 'automation/refresh-official.test.mjs'

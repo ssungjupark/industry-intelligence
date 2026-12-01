@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {load} from 'cheerio';
 import {extractText,getDocumentProxy} from 'unpdf';
 import {applyCompanyOnboarding,readCompanyOnboarding,stableId} from './company-onboarding.mjs';
+import {discoverSecSubmissions,secSubmissionsCik} from './sec-submissions.mjs';
 
 const hash=value=>createHash('sha256').update(value).digest('hex');
 export {stableId};
@@ -152,7 +153,7 @@ export async function discoverSource(source,fetcher){
  const urls=[...new Set(source.discoveryUrls)];const results=[];let loaded=0;
  const followLimit=Math.min(8,Math.max(0,Number(source.config?.maxFollowPages)||0));
  for(let index=0;index<urls.length;index++){
-  let fetched;try{fetched=source.adapter==='sec_filings'?await fetchSecOfficial(urls[index],source,fetcher):await fetchOfficial(urls[index],source,fetcher);loaded++;}
+  let fetched;try{fetched=source.adapter==='sec_filings'||source.adapter==='sec_submissions'?await fetchSecOfficial(urls[index],source,fetcher):await fetchOfficial(urls[index],source,fetcher);loaded++;}
   catch(error){console.warn(`Discovery ${source.id}: ${String(error)}`);continue;}
   const content=fetched.buffer.toString('utf8');
   if(source.adapter==='sec_filings'){
@@ -167,6 +168,10 @@ export async function discoverSource(source,fetcher){
      if(results.length>=3)break;
     }catch(error){console.warn(`SEC filing ${filing.url}: ${String(error)}`);}
    }
+  }else if(source.adapter==='sec_submissions'){
+   const cik=secSubmissionsCik(urls[index]);
+   if(!cik)throw Error('Invalid SEC submissions endpoint');
+   results.push(...discoverSecSubmissions(JSON.parse(content),cik,source.entityName).slice(0,3).map(row=>({...row,url:officialUrl(row.url,source).href})));
   }else if(source.adapter==='xml_list')results.push(...discoverXmlList(source,fetched.url.href,content));
   else results.push(...(source.adapter==='rss'?discoverRss(source,fetched.url.href,content):discoverHtml(source,fetched.url.href,content)));
   if(source.adapter==='html_links'&&index<source.discoveryUrls.length&&source.config?.followLinkSelector){
@@ -245,7 +250,7 @@ export async function parseOfficial(fetched,source,title){
  return {rawText,reading,pages:null,title:source.adapter==='sec_filings'?secHeadline(reading,source.entityName,pageTitle):pageTitle,publishedAt};
 }
 export function selectSources(registry,day=new Date(),batch=12){
- const active=registry.filter(source=>source.enabled!==false&&source.config?.discoveryMode!=='references'&&['html_links','rss','sec_filings','xml_list'].includes(source.adapter));
+ const active=registry.filter(source=>source.enabled!==false&&source.config?.discoveryMode!=='references'&&['html_links','rss','sec_filings','sec_submissions','xml_list'].includes(source.adapter));
  const daily=active.filter(source=>source.cadence==='daily');
  const rotating=active.filter(source=>source.cadence!=='daily');
  if(!rotating.length)return daily;

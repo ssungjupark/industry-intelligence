@@ -8,7 +8,7 @@
 2. 로컬 본체에서 `pnpm onboard:check`를 실행합니다. 별도 공개 배포 체크아웃에서는 `node automation/company-onboarding.mjs`를 실행합니다. 산업, 소스 ID 소유권, 공식 HTTPS 주소와 규칙을 검증합니다.
 3. 공개 저장소의 `config/company-onboarding.json`을 커밋하면 Vercel이 기업 페이지를 표시하고, GitHub Actions가 공식자료 수집을 시작합니다. 최근 자료가 아직 수집되지 않은 기업에는 수집 대기 상태가 표시됩니다. 신규 등록은 공개 카탈로그에 반영되며 Supabase에는 별도 적용이 필요합니다.
 
-기업 항목에는 `slug`, `name`, `ticker`, `country`, `industries`, `sources`가 필요합니다. 공식 소스에는 `id`, `issuer`, `adapter`, `allowedHosts`, `discoveryUrls`, `rules`를 넣습니다. `html_links`, `rss`, `sec_filings`, `xml_list`를 사용할 수 있으며 기존 소스와 동일하게 `config`에서 본문 선택자 등 수집 규칙을 줄 수 있습니다. 기본 점검 방식은 순환이며, `cadence`를 `daily`로 지정할 수 있습니다.
+기업 항목에는 `slug`, `name`, `ticker`, `country`, `industries`, `sources`가 필요합니다. 공식 소스에는 `id`, `issuer`, `adapter`, `allowedHosts`, `discoveryUrls`, `rules`를 넣습니다. `html_links`, `rss`, `sec_filings`, `sec_submissions`, `xml_list`를 사용할 수 있습니다. 날짜와 주소가 확인된 문서는 `sources[].documents`에 등록하면 본문 수집 전 상태로 바로 보입니다. 고정 자료실 링크만 제공하는 소스는 `config.discoveryMode`를 `references`로 설정합니다. 기본 점검 방식은 순환이며, `cadence`를 `daily`로 지정할 수 있습니다.
 
 SEC 실적을 제공하는 비미국 기업은 같은 항목에 선택적으로 `sec.cik`(10자리 문자열) 또는 `sec.ticker`(SEC 종목코드)를 넣습니다. 미국 기업은 기본으로 회사 종목코드를 조회합니다. SEC에서 호환되는 수치를 확인할 수 없는 기업의 실적 그래프에는 검증된 IR 수치가 필요합니다.
 
