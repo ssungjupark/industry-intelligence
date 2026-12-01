@@ -1,31 +1,15 @@
 import Link from "@/lib/site-link";
-import briefings from '@/config/industry-briefings.json';
+import { latestIndustryBriefing } from '@/lib/industry-briefing-data';
 import { eligibleDocument, type ProductDocument } from '@/lib/product-selection';
 import { sourceLink } from '@/lib/source-link';
 
 const dateLabel = (date: string) => date.replaceAll('-', '.');
-type Reference = { url: string; label: string };
-type Change = {
-  date: string;
-  company: string;
-  title: string;
-  summary: string;
-  sourceUrl: string;
-  sourceLabel: string;
-  comparisons?: { label: string; value: string; baseline: string }[];
-  references?: Reference[];
-};
-type Edition = { industrySlug: string; from: string; through: string; items: Change[] };
-
 function officialKey(url: string) {
   return url.replace(/%[0-9a-f]{2}/gi, part => part.toUpperCase());
 }
 
 export function IndustryBriefing({ industrySlug, documents = [] }: { industrySlug?: string; documents?: ProductDocument[] }) {
-  const editions: Edition[] = briefings;
-  const briefing = editions
-    .filter((edition) => edition.industrySlug === industrySlug)
-    .sort((a, b) => b.through.localeCompare(a.through))[0];
+  const briefing = latestIndustryBriefing(industrySlug);
   if (!briefing?.items.length) return null;
 
   const readers = new Map<string, string>();
@@ -41,11 +25,11 @@ export function IndustryBriefing({ industrySlug, documents = [] }: { industrySlu
         <p><time dateTime={briefing.from}>{dateLabel(briefing.from)}</time>–<time dateTime={briefing.through}>{dateLabel(briefing.through)}</time> 공식 발표 기준</p>
       </header>
       <ol>
-        {briefing.items.map((item) => {
+        {briefing.items.map((item,index) => {
           const href = sourceLink(item.sourceUrl);
           if (!href) return null;
           return (
-            <li key={item.sourceUrl}>
+            <li key={item.sourceUrl} id={`industry-briefing-item-${index+1}`}>
               <article>
                 <p className="industry-briefing-meta">
                   <time dateTime={item.date}>{dateLabel(item.date)}</time>

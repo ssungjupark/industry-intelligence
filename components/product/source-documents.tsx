@@ -7,7 +7,8 @@ import type {DocumentBrief} from '@/lib/document-brief';
 import {sourceLink} from '@/lib/source-link';
 import {acquisitionLabel} from '@/lib/catalog-coverage';
 import {displayDocumentTitle,relevanceStatus} from '@/lib/document-relevance';
-import {browseDocuments,documentTypeLabel} from '@/lib/document-browse';
+import {browseDocuments,documentPublicationLabel,documentTypeLabel} from '@/lib/document-browse';
+import {earningsCompanyQuery} from '@/lib/product-search';
 import {EvidenceDrawer} from './evidence-drawer';
 import {updated} from './format';
 
@@ -22,7 +23,7 @@ export function SourceDocuments({documents,companies,briefs=[],initialQuery='',c
  const query=industryMode?industryQuery:companyQuery;
  const scoped=industryMode?relevant:sources;
  const searchable=scoped.map(d=>({...d,headline:briefs.find(b=>b.documentId===d.id)?.headline,summary:briefs.find(b=>b.documentId===d.id)?.summary}));
- const filtered=browseDocuments(searchable,companies,{query,company:industryMode?'':company,type,from,to,readable});
+ const filtered=browseDocuments(searchable,companies,{query,company:industryMode?'':company,type,from,to,readable,prioritizeReleases:context==='search'&&!!earningsCompanyQuery(query)});
  const types=[...new Set(scoped.map(d=>d.document_type||'other'))];
  const members=companies.filter(c=>scoped.some(d=>d.entity_id===c.id));
  const resetFilters=()=>{setCompany('');setType('');setFrom('');setTo('');setReadable(false);setLimit(8);};
@@ -44,7 +45,7 @@ export function SourceDocuments({documents,companies,briefs=[],initialQuery='',c
   <p className="filter-result" role="status">{filtered.length}건{(from||to)&&' · 발표일 확인 자료 · 한국시간 기준'}</p>
   <div className="source-document-feed">{filtered.slice(0,limit).map(d=>{
    const company=companies.find(c=>c.id===d.entity_id),brief=briefs.find(b=>b.documentId===d.id);
-   return <article key={d.id}><div className="source-document-meta">{company&&context!=='company'&&<Link href={`/companies/${company.slug}`}>{company.name}</Link>}<span>{documentTypeLabel(d.document_type)}</span><span>{new URL(d.url!).hostname}</span><span className="source-stage">{acquisitionLabel(d)}</span>{d.published_at?<time dateTime={d.published_at}>{updated(d.published_at)}</time>:<span>발표일 미확인</span>}</div>
+   return <article key={d.id}><div className="source-document-meta">{company&&context!=='company'&&<Link href={`/companies/${company.slug}`}>{company.name}</Link>}<span>{documentPublicationLabel(d)}</span><span>{new URL(d.url!).hostname}</span><span className="source-stage">{acquisitionLabel(d)}</span>{d.published_at?<time dateTime={d.published_at}>{updated(d.published_at)}</time>:<span>발표일 미확인</span>}</div>
     <Link className="source-document-title" href={`/documents/${d.id}`}>{displayDocumentTitle(brief?.headline||d.title)}</Link>
     {brief?.summary&&<p className="source-brief-summary">{brief.summary}</p>}
     {!!brief?.facts.length&&<ul className="source-facts">{brief.facts.slice(0,2).map(f=><li key={f.id}><EvidenceDrawer kind="claim" id={f.id}>{f.statement}<span className="citation-hint"> ↗</span></EvidenceDrawer></li>)}</ul>}

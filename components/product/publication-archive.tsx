@@ -1,6 +1,6 @@
 import Link from "@/lib/site-link";
 import { companyCountries, matchesCompanyCountry } from '@/lib/company-country';
-import { browseDocuments, documentTypeLabel, documentTypeLabels, publicationDay } from '@/lib/document-browse';
+import { browseDocuments, documentPublicationLabel, documentTypeLabels, publicationDay } from '@/lib/document-browse';
 import { displayDocumentTitle } from '@/lib/document-relevance';
 import { archiveDateRange, archiveFilters, archiveHref, archivePeriods, type SearchParams } from '@/lib/publication-archive';
 import { productCatalog, readRows } from '@/lib/product-data';
@@ -116,7 +116,7 @@ export async function PublicationArchive({ params }: { params: SearchParams }) {
                 <div>
                   <div className="archive-record-meta">
                     {company && <Link href={`/companies/${company.slug}`}>{label}</Link>}
-                    <span>{documentTypeLabel(document.document_type)}</span>
+                    <span>{documentPublicationLabel(document)}</span>
                     {document.parsed_at && <span className="archive-readable">본문 확보</span>}
                   </div>
                   <Link className="archive-title" href={`/documents/${document.id}`}>{displayDocumentTitle(document.title)}</Link>

@@ -10,18 +10,9 @@ import { SourceDocuments } from '@/components/product/source-documents';
 import { OfficialSources } from '@/components/product/official-sources';
 import { PublicationTimeline } from '@/components/product/publication-timeline';
 import { updated } from '@/components/product/format';
-import performanceData from '@/config/company-performance.json';
-import secPerformanceData from '@/config/sec-company-performance.json';
-import irPerformanceData from '@/config/ir-company-performance.json';
-import { mergeCompanyPerformance, type CompanyPerformance } from '@/lib/company-performance';
+import { getCompanyPerformance } from '@/lib/company-performance-catalog';
 
 export const dynamic = 'force-dynamic';
-const companyPerformance = { ...secPerformanceData } as Record<string, CompanyPerformance | undefined>;
-for (const reviewedData of [irPerformanceData, performanceData]) {
-  for (const [slug, reviewed] of Object.entries(reviewedData as Record<string, CompanyPerformance>)) {
-    companyPerformance[slug] = mergeCompanyPerformance(companyPerformance[slug], reviewed);
-  }
-}
 
 export default async function CompanyPage({ params, searchParams }: {
   params: Promise<{ slug: string }>;
@@ -39,7 +30,7 @@ export default async function CompanyPage({ params, searchParams }: {
   const localName = typeof company.metadata?.label === 'string' ? company.metadata.label : company.name;
   const title = company.country === 'KR' ? localName : company.name;
   const companyChanges = data.changes.filter((change) => change.entity_id === company.id);
-  const performance = companyPerformance[company.slug];
+  const performance = getCompanyPerformance(company.slug);
 
   return (
     <>

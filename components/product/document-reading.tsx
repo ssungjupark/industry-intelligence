@@ -21,6 +21,5 @@ export function DocumentReading({document,brief,quotes,rawText,readingContent}:{
   {brief.summary&&!!document.next_checks?.length&&<section className="product-section document-next-checks"><h2>확인할 사항</h2><ul>{document.next_checks.map((check,index)=><li key={index}>{check}</li>)}</ul></section>}
   {quotes.length>0&&<details className="document-evidence"><summary>인용 원문과 한국어 번역 <span>{quotes.length}개</span></summary>{quotes.map(q=><details className="reading-quote" key={q.id}><summary>{q.translation_ko?.slice(0,100)||q.original_text.slice(0,100)}{q.source_page?` · p. ${q.source_page}`:""}</summary><div className="quote-grid"><blockquote>{q.original_text}</blockquote>{q.translation_ko&&<blockquote lang="ko">{q.translation_ko}</blockquote>}</div><a href={sourceLink(document.url,q.source_page)!} target="_blank" rel="noreferrer">공식 원문 ↗</a></details>)}</details>}
   {original?<details className="document-original"><summary>원문 전체 읽기</summary>{original}</details>:<p className="reading-status">원문은 공식 사이트에서 확인할 수 있습니다. 본문 수집 후 이곳에서도 읽을 수 있습니다.</p>}
-  {!brief.evidenceCount&&<p className="reading-status">이 문서의 한국어 해석과 검증된 수치는 아직 준비되지 않았습니다.</p>}
  </div>;
 }

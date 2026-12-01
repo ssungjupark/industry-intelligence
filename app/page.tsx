@@ -2,6 +2,7 @@ import Link from "@/lib/site-link";
 import {CatalystAgenda} from '@/components/product/catalyst-agenda';
 import {PublicationTimeline} from '@/components/product/publication-timeline';
 import {HomeIndicators} from '@/components/product/home-indicators';
+import {HomeBriefing} from '@/components/product/home-briefing';
 import {productData,productDirectory} from '@/lib/product-data';
 
 export const dynamic='force-dynamic';
@@ -13,6 +14,7 @@ export default async function Home(){
   <header className="page-heading home-page-heading">
    <div><h1>산업 인텔리전스</h1><p className="page-subtitle">산업별 변화와 주요 기업의 공식 발표</p></div>
   </header>
+  <HomeBriefing industries={data.industries} companies={data.companies} documents={data.documents}/>
   <div className="home-overview">
    <PublicationTimeline documents={data.documents} companies={data.companies} archiveHref="/search?archive=1" limit={5}/>
    <HomeIndicators/>

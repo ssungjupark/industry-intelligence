@@ -1,0 +1,44 @@
+[
+  {
+    "company": "asml",
+    "url": "https://investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026",
+    "interval": "quarter",
+    "end": "2026-09-30",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/a2026_10x14xpresentation.htm"
+  },
+  {
+    "company": "samsung-electronics",
+    "url": "https://images.samsung.com/kdp/ir/financial-info/2026/2026_con_quarter03_all.pdf",
+    "interval": "quarter",
+    "end": "2026-09-30",
+    "sourceUrl": "https://images.samsung.com/kdp/ir/financial-info/2026/2026_con_quarter03_soi.pdf"
+  },
+  {
+    "company": "hyundai-motor",
+    "url": "https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-company-2026-q3-earnings",
+    "interval": "quarter",
+    "end": "2026-09-30",
+    "sourceUrl": "https://www.hyundai.com/worldwide/en/company/ir/notices/view-0000000382-en-50-1-2026"
+  },
+  {
+    "company": "kia",
+    "url": "https://www.hyundaimotorgroup.com/ko/news/kia-2026-q3-earnings",
+    "interval": "quarter",
+    "end": "2026-09-30",
+    "sourceUrl": "https://worldwide.kia.com/en/newsroom/view?id=161963"
+  },
+  {
+    "company": "lg-electronics",
+    "url": "https://www.lg.com/my/about-lg/press-and-media/lg-electronics-releases-third-quarter-2026-financial-results/",
+    "interval": "quarter",
+    "end": "2026-09-30",
+    "sourceUrl": "https://www.lge.co.kr/kr/upload/admin/investment/result/2026_Q3_Earnings_Release_of_LGE_EN.pdf"
+  },
+  {
+    "company": "eli-lilly",
+    "url": "https://investor.lilly.com/static-files/1ce8d384-21b5-45a4-bafb-b981dc2d5e04",
+    "interval": "quarter",
+    "end": "2026-06-30",
+    "sourceUrl": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-second-quarter-2026-financial-results-raises-full"
+  }
+]

@@ -35,3 +35,11 @@ export function productSearch(query: string) {
     return terms.every((match) => match(text));
   };
 }
+
+export function earningsCompanyQuery(value: string) {
+  const query = normalize(value);
+  const intent = /실적(?:\s*(?:발표|추이|그래프))?|\b(?:financial\s+results|earnings|financials)\b/u;
+  if (!intent.test(query) || /예정|일정|\b(?:schedule|call|upcoming|webcast)\b/u.test(query)) return null;
+  const company = query.replace(intent, ' ').replace(/(?:^|\s)(?:[1-4]q|q[1-4]|(?:fy)?20\d{2}|[1-4]분기)(?=\s|$)/gi, ' ').trim();
+  return company || null;
+}
