@@ -69,9 +69,27 @@ function mergeReports<T extends ReportedPeriod>(filings: T[] = [], reviewed: T[]
   return [...reports.values()].sort((a, b) => a.end.localeCompare(b.end));
 }
 
-export function performancePeriods(series: CompanyPerformance, interval: PerformanceInterval): PerformancePeriod[] {
+const displayedPeriods = { quarter: 8, half: 4, annual: 4 } as const;
+const periodsPerYear = { quarter: 4, half: 2, annual: 1 } as const;
+
+export function performancePeriods(series: CompanyPerformance, interval: PerformanceInterval) {
+  return buildPeriods(series, interval, displayedPeriods[interval]);
+}
+
+export function performanceTimeline(series: CompanyPerformance, interval: PerformanceInterval) {
+  const displayCount = displayedPeriods[interval];
+  const priorOffset = periodsPerYear[interval];
+  const history = buildPeriods(series, interval, displayCount + priorOffset);
+  const byKey = new Map(history.map(period => [period.key, period.data]));
+  return {
+    periods: history.slice(-displayCount),
+    previousYear: (key: number) => byKey.get(key - priorOffset) ?? null,
+  };
+}
+
+function buildPeriods(series: CompanyPerformance, interval: PerformanceInterval, count: number): PerformancePeriod[] {
   if (interval === 'annual') {
-    return [...(series.reportedYears ?? [])].sort((a, b) => a.year - b.year).slice(-4).map(report => ({
+    return [...(series.reportedYears ?? [])].sort((a, b) => a.year - b.year).slice(-count).map(report => ({
       key: report.year, year: report.year, part: 1,
       data: { ...report, report, sources: [], preliminary: report.preliminary ?? false },
     }));
@@ -85,8 +103,8 @@ export function performancePeriods(series: CompanyPerformance, interval: Perform
     : [...byQuarter.keys()];
   if (!complete.length) return [];
   const lastKey = Math.max(...complete);
-  const firstKey = Math.max(Math.min(...complete), lastKey - 8 / quartersPerPeriod + 1);
-  const periodsPerYear = 4 / quartersPerPeriod;
+  const firstKey = Math.max(Math.min(...complete), lastKey - count + 1);
+  const periodsPerFiscalYear = periodsPerYear[interval];
   return Array.from({ length: Math.max(0, lastKey - firstKey + 1) }, (_, index) => {
     const key = firstKey + index;
     const rows = Array.from({ length: quartersPerPeriod }, (_, offset) => byQuarter.get(key * quartersPerPeriod + offset));
@@ -94,8 +112,8 @@ export function performancePeriods(series: CompanyPerformance, interval: Perform
     const report = interval === 'half' ? byHalf.get(key) : undefined;
     return {
       key,
-      year: Math.floor(key / periodsPerYear),
-      part: key % periodsPerYear + 1,
+      year: Math.floor(key / periodsPerFiscalYear),
+      part: key % periodsPerFiscalYear + 1,
       data: report ? { ...report, report, sources, preliminary: report.preliminary ?? false } : sources.length === quartersPerPeriod ? {
         revenue: sources.reduce((sum, row) => sum + row.revenue, 0),
         operatingProfit: totalMetric(sources, 'operatingProfit'),

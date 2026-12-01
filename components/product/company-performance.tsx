@@ -7,6 +7,7 @@ import {
   performanceCurrencies,
   performanceMetrics,
   performancePeriods,
+  performanceTimeline,
   performanceValue,
   yearOverYear,
   type CompanyPerformance,
@@ -37,7 +38,7 @@ export function CompanyPerformancePanel({ companySlug, data, comparisons, initia
   const [interval, setInterval] = useState<PerformanceInterval>(() => initialPeriod?.interval ?? defaultPerformanceInterval(data));
   const [metric, setMetric] = useState<PerformanceMetric>('revenue');
   const [selectedKey, setSelectedKey] = useState(initialPeriod?.key);
-  const periods = performancePeriods(data, interval);
+  const { periods, previousYear } = performanceTimeline(data, interval);
   const latest = periods.findLast(period => period.data);
   const latestData = latest?.data;
   if (!latestData) return null;
@@ -59,7 +60,7 @@ export function CompanyPerformancePanel({ companySlug, data, comparisons, initia
   };
   const { unit: currencyUnit, exactUnit, divisor } = performanceCurrencies[data.currency];
   const fiscal = data.fiscalYearLabels ?? false;
-  const priorYear = periods.find(period => period.key === selected.key - (interval === 'quarter' ? 4 : interval === 'half' ? 2 : 1))?.data;
+  const priorYear = previousYear(selected.key);
   const chartValues = periods.map(period => period.data ? performanceValue(period.data, activeMetric) : null);
   const validValues = chartValues.filter((value): value is number => value !== null);
   const max = Math.max(0, ...validValues);

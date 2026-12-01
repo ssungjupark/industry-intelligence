@@ -14,7 +14,10 @@ const ACCESSION = /^\d{10}-\d{2}-\d{6}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const FILINGS = /^(?:10-[KQ]|20-F|40-F|6-K)(?:\/A)?$/;
 const CURRENCIES = ['USD', 'EUR', 'JPY', 'DKK', 'CHF', 'BRL', 'GBP', 'TWD', 'KRW'];
-const PERIODS = [['quarters', 'quarter', 9], ['reportedHalves', 'half', 5], ['reportedYears', null, 4]];
+const QUARTER_HISTORY = 12;
+const HALF_HISTORY = 6;
+const YEAR_HISTORY = 5;
+const PERIODS = [['quarters', 'quarter', QUARTER_HISTORY], ['reportedHalves', 'half', HALF_HISTORY], ['reportedYears', null, YEAR_HISTORY]];
 const CONCEPTS = {
   'us-gaap': {
     revenue: ['RevenueFromContractWithCustomerExcludingAssessedTax', 'Revenues', 'SalesRevenueNet', 'RevenueFromContractWithCustomerIncludingAssessedTax'],
@@ -98,7 +101,7 @@ function periodCollection(rows, cik, profile) {
     const existing = annual.get(row.end);
     if (!existing || (existing.profit === null && row.profit !== null && row.start === existing.start)) annual.set(row.end, row);
   }
-  const years = [...annual.values()].sort((a, b) => a.end.localeCompare(b.end)).slice(-4);
+  const years = [...annual.values()].sort((a, b) => a.end.localeCompare(b.end)).slice(-YEAR_HISTORY);
   if (!years.length) return { quarters: [], reportedHalves: [], reportedYears: [] };
   const lastAnnual = years.at(-1);
   const periods = [...years.map(row => ({ year: Number(row.end.slice(0, 4)), start: row.start, full: row })),
@@ -132,7 +135,7 @@ function periodCollection(rows, cik, profile) {
     if (halfTwo && isDuration(halfTwo, 165, 198)) reportedHalves.push(point(halfTwo, { year, half: 2 }));
   }
   const reportedYears = years.map(row => point(row, { year: Number(row.end.slice(0, 4)) }));
-  return { quarters: quarters.slice(-9), reportedHalves: reportedHalves.slice(-5), reportedYears, fiscalYearLabels: !lastAnnual.end.endsWith('-12-31') };
+  return { quarters: quarters.slice(-QUARTER_HISTORY), reportedHalves: reportedHalves.slice(-HALF_HISTORY), reportedYears, fiscalYearLabels: !lastAnnual.end.endsWith('-12-31') };
 }
 
 export function secPerformance(document, asOf, profile = 'operating') {

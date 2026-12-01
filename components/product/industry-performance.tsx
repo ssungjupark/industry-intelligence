@@ -3,9 +3,11 @@
 import Link from "@/lib/site-link";
 import { useSearchParams } from 'next/navigation';
 import { useId, useState } from 'react';
+import { performanceCurrencies } from '@/lib/company-performance';
 import { companyPerformanceHref, comparisonIntervals, comparisonSelection, selectedComparisonCount, type IndustryPerformanceGroup } from '@/lib/industry-performance';
 
 const percent = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 });
+const money = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
 const groupLabel = (group: IndustryPerformanceGroup) => `${group.month.replace('-', '.')} 결산 · ${comparisonIntervals[group.interval]}`;
 
 function comparisonUrl(selection: string[], period?: string) {
@@ -89,18 +91,26 @@ export function IndustryPerformance({ groups, companies }: {
         <p className="visitor-note">결산일이 월말 전후 7일 이내인 실적을 같은 결산월로 묶습니다. 회사별 결산일과 지표의 기준을 확인할 수 있습니다.</p>
         <div className="product-table-scroll">
           <table className="product-table">
-            <thead><tr><th scope="col">기업</th><th scope="col">수익 전년 동기</th><th scope="col">영업이익률</th><th scope="col">결산일·기준</th><th scope="col">출처</th></tr></thead>
+            <thead><tr><th scope="col">기업</th><th scope="col">매출·수익</th><th scope="col">전년 동기 증감률</th><th scope="col">영업이익률</th><th scope="col">결산일·기준</th><th scope="col">출처</th></tr></thead>
             <tbody>{selected.filter(Boolean).map(slug => {
               const row = rows.get(slug);
+              const currency = row && performanceCurrencies[row.currency];
               return (
                 <tr key={slug}>
                   <th scope="row"><Link href={companyPerformanceHref(slug, row ? active.key : undefined)}>{companies.find(company => company.slug === slug)?.name}</Link></th>
-                  {row ? <>
-                    <td>{row.revenueChange ?? '—'}<small>{row.revenueLabel}</small></td>
+                  {row && currency ? <>
+                    <td title={`${money.format(row.revenue)} ${currency.exactUnit}`}>
+                      {money.format(row.revenue / currency.divisor)} {currency.unit}
+                      {row.revenueLabel !== '매출' && <small>{row.revenueLabel}</small>}
+                    </td>
+                    <td>{row.revenueChange ?? <small>비교 자료 없음</small>}</td>
                     <td>{row.margin === null ? '—' : `${percent.format(row.margin)}%`}{row.margin !== null && row.marginLabel !== '영업이익' && <small>{row.marginLabel} 기준</small>}</td>
                     <td><time dateTime={row.end}>{row.end}</time><small>{[row.standard, row.calculation, row.preliminary && '잠정'].filter(Boolean).join(' · ')}</small></td>
-                    <td className="visitor-source-links">{row.sourceUrls.map((url, index) => <a key={url} href={url} target="_blank" rel="noreferrer" aria-label={`${row.name} 공시 ${index + 1} (새 탭)`}>공시{row.sourceUrls.length > 1 ? ` ${index + 1}` : ''} ↗</a>)}</td>
-                  </> : <td colSpan={4}>선택한 기간에 확인된 실적이 없습니다.</td>}
+                    <td className="visitor-source-links">
+                      {row.sourceUrls.map((url, index) => <a key={url} href={url} target="_blank" rel="noreferrer" aria-label={`${row.name} 공시 ${index + 1} (새 탭)`}>공시{row.sourceUrls.length > 1 ? ` ${index + 1}` : ''} ↗</a>)}
+                      {row.previousYearSourceUrls.map((url, index) => <a key={url} href={url} target="_blank" rel="noreferrer" aria-label={`${row.name} 전년 동기 공시 ${index + 1} (새 탭)`}>전년 공시{row.previousYearSourceUrls.length > 1 ? ` ${index + 1}` : ''} ↗</a>)}
+                    </td>
+                  </> : <td colSpan={5}>선택한 기간에 확인된 실적이 없습니다.</td>}
                 </tr>
               );
             })}</tbody>

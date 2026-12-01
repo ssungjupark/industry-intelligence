@@ -22,6 +22,21 @@ test('SEC collection includes new registrations and retains existing identity ov
   ]);
 });
 
+test('SEC refresh keeps an extra year of quarters for the oldest visible growth comparison', () => {
+  const quarters = Array.from({ length: 13 }, (_, index) => {
+    const year = 2023 + Math.floor(index / 4);
+    const quarter = index % 4 + 1;
+    return {
+      year, quarter, end: new Date(Date.UTC(year, quarter * 3, 0)).toISOString().slice(0, 10),
+      revenue: 100 + index, operatingProfit: 20,
+      sourceUrl: `https://www.sec.gov/Archives/quarter-${index}`,
+    };
+  });
+  const incoming = { currency: 'USD', standard: 'US GAAP', quarters };
+  const previous = { ...incoming, quarters: quarters.slice(-9) };
+  assert.deepEqual(advanceSecPerformance(previous, incoming).quarters, quarters.slice(-12));
+});
+
 test('SEC series uses fiscal intervals, preserves the two Q4 source filings, and ignores a future filing', () => {
   const revenue = [
     fact('2024-07-01', '2025-06-30', 100, '10-K', '2025-07-30', 1),

@@ -1,4 +1,4 @@
-import { performancePeriods, performanceValue, yearOverYear, type CompanyPerformance, type PerformanceInterval } from './company-performance';
+import { performancePeriods, performanceTimeline, performanceValue, yearOverYear, type CompanyPerformance, type PerformanceInterval, type PerformancePeriod } from './company-performance';
 import { sourceLink } from './source-link';
 
 const day = 86_400_000;
@@ -6,10 +6,17 @@ export const comparisonIntervals = { quarter: '분기', half: '반기', annual: 
 
 export type IndustryPerformanceRow = {
   slug: string; name: string; end: string; standard: string; revenueLabel: string; marginLabel: string;
-  revenueChange: string | null; margin: number | null; sourceUrls: string[]; preliminary: boolean; calculation: string | null;
+  revenue: number; currency: CompanyPerformance['currency']; revenueChange: string | null; margin: number | null;
+  sourceUrls: string[]; previousYearSourceUrls: string[]; preliminary: boolean; calculation: string | null;
 };
 export type IndustryPerformanceGroup = { key: string; month: string; interval: PerformanceInterval; rows: IndustryPerformanceRow[] };
 export type IndustryComparisonLink = { slug: string; name: string; periods: string[] };
+
+type PerformanceSource = Pick<NonNullable<PerformancePeriod['data']>['sources'][number], 'sourceUrl' | 'calculationBaseUrl'>;
+
+function performanceSourceUrls(reports: PerformanceSource[]) {
+  return [...new Set(reports.flatMap(row => [sourceLink(row.sourceUrl), sourceLink(row.calculationBaseUrl)]).filter((url): url is string => !!url))];
+}
 
 export function comparisonPeriodKey(interval: PerformanceInterval, end: string) {
   const date = new Date(`${end}T00:00:00Z`);
@@ -76,25 +83,25 @@ export function industryPerformanceGroups(companies: { slug: string; name: strin
   const intervals: PerformanceInterval[] = ['quarter', 'half', 'annual'];
   for (const { slug, name, series } of companies) {
     for (const interval of intervals) {
-      const periods = performancePeriods(series, interval);
-      const length = interval === 'quarter' ? 4 : interval === 'half' ? 2 : 1;
+      const { periods, previousYear } = performanceTimeline(series, interval);
       for (const { key, data } of periods) {
-        if (!data) continue;
+        if (!data || !Number.isFinite(data.revenue)) continue;
         const groupKey = comparisonPeriodKey(interval, data.end);
         if (!groupKey) continue;
-        const prior = periods.find(period => period.key === key - length)?.data;
+        const prior = previousYear(key);
         const margin = performanceValue(data, 'operatingMargin');
-        const revenueChange = prior ? yearOverYear(data, prior, 'revenue') : null;
-        if (margin === null && revenueChange === null) continue;
         const reports = data.report ? [data.report] : data.sources;
-        const sourceUrls = [...new Set(reports.flatMap(row => [sourceLink(row.sourceUrl), sourceLink(row.calculationBaseUrl)]).filter((url): url is string => !!url))];
+        const sourceUrls = performanceSourceUrls(reports);
         if (!sourceUrls.length) continue;
+        const priorUrls = prior ? performanceSourceUrls(prior.report ? [prior.report] : prior.sources) : [];
+        const revenueChange = prior && priorUrls.length ? yearOverYear(data, prior, 'revenue') : null;
         const group = groups.get(groupKey) ?? { key: groupKey, month: groupKey.slice(interval.length + 1), interval, rows: [] };
         if (!group.rows.some(row => row.slug === slug)) group.rows.push({
           slug, name, end: data.end, standard: series.standard, preliminary: data.preliminary,
           revenueLabel: series.revenueLabel ?? (series.profile === 'banking' ? '순영업수익' : '매출'),
           marginLabel: series.operatingProfitLabel ?? '영업이익',
-          revenueChange, margin, sourceUrls,
+          revenue: data.revenue, currency: series.currency, revenueChange, margin, sourceUrls,
+          previousYearSourceUrls: revenueChange === null ? [] : priorUrls.filter(url => !sourceUrls.includes(url)),
           calculation: reports.some(report => report.calculationBaseUrl) ? '누적 공시 차감' : interval === 'half' && !data.report ? '분기 합산' : null,
         });
         groups.set(groupKey, group);
