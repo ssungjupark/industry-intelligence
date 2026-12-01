@@ -1,3 +1,5 @@
+import onboarding from '../config/company-onboarding.json';
+import {applyCompanyOnboarding} from '../automation/company-onboarding.mjs';
 import dataset from '../data/official-catalog.json';
 import readingDataset from '../data/reading-content.json';
 import analysisDataset from '../data/analysis.json';
@@ -14,6 +16,7 @@ for(const overlay of [coverageWave,koreaCoverage])for(const [name,rows] of Objec
  const seen=new Set(target.map(key));
  for(const row of rows as Array<Record<string,unknown>>)if(!seen.has(key(row))){target.push(row);seen.add(key(row));}
 }
+applyCompanyOnboarding(base,onboarding);
 const analysis=analysisDataset.tables as unknown as Record<string,Array<Record<string,unknown>>>;
 const patches=new Map(analysis.documents.map(d=>[String(d.id),d]));
 const tables={...base,...analysis,documents:base.documents.map(d=>{const patch=patches.get(String(d.id));return patch?{...d,...patch,metadata:{...(d.metadata as Record<string,unknown>),...(patch.metadata as Record<string,unknown>)}}:d;})};

@@ -6,6 +6,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'automation/company-onboarding.mjs'
+      - 'config/company-onboarding.json'
       - 'automation/refresh-official.mjs'
       - 'automation/refresh-official.test.mjs'
       - 'automation/source-registry.json'
@@ -37,6 +39,8 @@ jobs:
       - run: corepack enable
       - run: corepack pnpm install --frozen-lockfile
       - run: corepack pnpm test:collector
+      - name: Validate company registrations
+        run: node automation/company-onboarding.mjs
       - name: Refresh verified SEC financial results
         id: sec_performance
         continue-on-error: true

@@ -2,6 +2,16 @@
 
 공개 Vercel 사이트는 비공개 GitHub 저장소 `ssungjupark/industry-intelligence`의 공식자료와 실적 데이터를 사용합니다. GitHub Actions `Refresh official data`의 실행 예정 시각은 매일 한국시간 오전 10시 17분입니다. GitHub의 예약 실행은 지연될 수 있습니다.
 
+## 공개 사이트에 기업 등록
+
+1. `config/company-onboarding.json` 배열에 기업과 공식 출처를 한 항목으로 등록합니다. `slug`는 주소와 문서 연결에 쓰이는 고유 식별자입니다. 표시명은 `name` 또는 `label`에서 수정합니다.
+2. 로컬 본체에서 `pnpm onboard:check`를 실행합니다. 별도 공개 배포 체크아웃에서는 `node automation/company-onboarding.mjs`를 실행합니다. 산업, 소스 ID 소유권, 공식 HTTPS 주소와 규칙을 검증합니다.
+3. 공개 저장소의 `config/company-onboarding.json`을 커밋하면 Vercel이 기업 페이지를 표시하고, GitHub Actions가 공식자료 수집을 시작합니다. 최근 자료가 아직 수집되지 않은 기업에는 수집 대기 상태가 표시됩니다. 신규 등록은 공개 카탈로그에 반영되며 Supabase에는 별도 적용이 필요합니다.
+
+기업 항목에는 `slug`, `name`, `ticker`, `country`, `industries`, `sources`가 필요합니다. 공식 소스에는 `id`, `issuer`, `adapter`, `allowedHosts`, `discoveryUrls`, `rules`를 넣습니다. `html_links`, `rss`, `sec_filings`, `xml_list`를 사용할 수 있으며 기존 소스와 동일하게 `config`에서 본문 선택자 등 수집 규칙을 줄 수 있습니다. 기본 점검 방식은 순환이며, `cadence`를 `daily`로 지정할 수 있습니다.
+
+SEC 실적을 제공하는 비미국 기업은 같은 항목에 선택적으로 `sec.cik`(10자리 문자열) 또는 `sec.ticker`(SEC 종목코드)를 넣습니다. 미국 기업은 기본으로 회사 종목코드를 조회합니다. SEC에서 호환되는 수치를 확인할 수 없는 기업의 실적 그래프에는 검증된 IR 수치가 필요합니다.
+
 ## 기업 실적
 
 같은 작업에서 `config/sec-performance-sources.json`에 등록된 SEC 발행사의 Company Facts를 확인합니다. 새 비교 기간과 확인된 수치 변경을 `config/sec-company-performance.json`에 기록합니다. 같은 수치가 최신 공시에 다시 실려도 기존 출처를 유지합니다. 수집이 실패하거나 새 공시에 이미 확인된 지표가 빠져 있으면 해당 기간의 기존 기록을 유지합니다.

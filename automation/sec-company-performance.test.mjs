@@ -1,12 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advanceSecPerformance, secPerformance } from './sec-company-performance.mjs';
+import { advanceSecPerformance, secCompanyTargets, secPerformance } from './sec-company-performance.mjs';
 
 const fact = (start, end, val, form, filed, number) =>
   ({ start, end, val: val * 1e6, form, filed, accn: `0000123456-26-${String(number).padStart(6, '0')}` });
 const tag = rows => ({ units: { USD: rows } });
 const filing = facts => ({ cik: 123456, facts: { 'us-gaap': facts } });
 const publishDate = '2026-11-30';
+
+test('SEC collection includes new registrations and retains existing identity overrides', () => {
+  const result = secCompanyTargets([
+    { slug: 'existing', country: 'KR', ticker: '000000' },
+  ], { existing: { cik: '0000012345' } }, [
+    { slug: 'existing', country: 'KR', ticker: '000000', sec: { profile: 'banking' } },
+    { slug: 'new-us', country: 'US', ticker: 'NEW' },
+    { slug: 'new-kr', country: 'KR', ticker: '111111' },
+  ]);
+  assert.deepEqual(result, [
+    { slug: 'existing', override: { cik: '0000012345', profile: 'banking' }, ticker: null },
+    { slug: 'new-us', override: {}, ticker: 'NEW' },
+  ]);
+});
 
 test('SEC series uses fiscal intervals, preserves the two Q4 source filings, and ignores a future filing', () => {
   const revenue = [

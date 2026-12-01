@@ -5,9 +5,10 @@ import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {load} from 'cheerio';
 import {extractText,getDocumentProxy} from 'unpdf';
+import {applyCompanyOnboarding,readCompanyOnboarding,stableId} from './company-onboarding.mjs';
 
 const hash=value=>createHash('sha256').update(value).digest('hex');
-export const stableId=value=>{const h=hash(value);return `${h.slice(0,8)}-${h.slice(8,12)}-5${h.slice(13,16)}-a${h.slice(17,20)}-${h.slice(20,32)}`;};
+export {stableId};
 const clean=value=>String(value||'').replace(/\s+/g,' ').trim();
 const lower=value=>clean(value).toLowerCase();
 const MAX_BYTES=15*1024*1024;
@@ -270,15 +271,21 @@ async function mergeCoverage(path,stem,tables,reading){
 const documentKey=url=>url.replace(/%[a-f0-9]{2}/gi,part=>part.toUpperCase());
 export async function refresh({directory=process.cwd(),date=new Date(),batch=12,maxNew=12,dailyMaxNew=20,group='all',fetcher=fetch,dryRun=false}={}){
  const path=name=>`${directory}/${name}`;
- const [catalog,reading,registry]=await Promise.all(['data/official-catalog.json','data/reading-content.json','automation/source-registry.json'].map(async name=>JSON.parse(await readFile(path(name),'utf8'))));
+ const [catalog,reading,legacyRegistry,onboarding]=await Promise.all([
+  ...['data/official-catalog.json','data/reading-content.json','automation/source-registry.json'].map(async name=>JSON.parse(await readFile(path(name),'utf8'))),
+  readCompanyOnboarding(directory),
+ ]);
  const tables=catalog.tables;if(!Array.isArray(tables?.documents)||!Array.isArray(tables?.entities)||!Array.isArray(tables?.source_registry))throw Error('Invalid public catalog');
  // Fold reviewed additions into the catalog before looking up scheduled entities and URLs.
  let waveMerged=0;
  for(const stem of ['coverage-wave','korea-coverage'])waveMerged+=await mergeCoverage(path,stem,tables,reading);
+ const onboardingResult=applyCompanyOnboarding(tables,onboarding);
+ const sourceById=new Map(legacyRegistry.map(source=>[source.id,source]));
+ for(const source of onboardingResult.sources)sourceById.set(source.id,source);
+ const registry=[...sourceById.values()];
  const originalAnalysis=await readFile(path('data/analysis.json'));
- const companies=new Map(tables.entities.map(row=>[row.name,row]));
+ const companies=new Map(tables.entities.map(row=>[row.id,row]));
  const registered=new Map(tables.source_registry.map(row=>[row.id,row]));
- const sourceById=new Map(registry.map(source=>[source.id,source]));
  // Repair prior scheduled entries that turned out to be XBRL index attachments.
  const beforeCount=tables.documents.length;
  tables.documents=tables.documents.filter(doc=>doc.parsed_at||doc.analyzed_at||!/\bxbrl\b|\bex-101(?:\.|\b)/i.test(doc.title));
@@ -295,12 +302,19 @@ export async function refresh({directory=process.cwd(),date=new Date(),batch=12,
  }
  const existing=new Map(tables.documents.filter(row=>row.url).map(row=>[documentKey(row.url),row]));
  const selected=selectSources(registry,date,batch).filter(source=>group==='all'||source.cadence==='daily');
- const stats={checked:0,failed:0,discovered:0,downloaded:0,parsed:0,newDocuments:0,retried:0,removedInvalid,repaired,sourceIds:selected.map(s=>s.id),additions:[],errors:[]};
- let changed=waveMerged>0||removedInvalid>0||repaired>0;
+ const stats={checked:0,failed:0,invalidSources:0,discovered:0,downloaded:0,parsed:0,newDocuments:0,retried:0,removedInvalid,repaired,sourceIds:selected.map(s=>s.id),additions:[],errors:[]};
+ let changed=onboardingResult.changed||waveMerged>0||removedInvalid>0||repaired>0;
  const attempts={daily:0,rotating:0};
  const budgets={daily:dailyMaxNew,rotating:maxNew};
- for(const source of selected){
-  if(!registered.has(source.id)||!companies.has(source.entityName))throw Error(`Unregistered public source: ${source.id}`);
+ for(const configured of selected){
+  const company=companies.get(registered.get(configured.id)?.entity_id);
+  if(!company){
+   stats.invalidSources++;
+   stats.failed++;
+   stats.errors.push(`${configured.id}: missing registered company ID`);
+   continue;
+  }
+  const source={...configured,entityName:company.name};
   let found;try{found=await discoverSource(source,fetcher);stats.checked++;}
   catch(error){stats.failed++;stats.errors.push(`${source.id}: ${String(error)}`);continue;}
   let perSource=0;
@@ -309,7 +323,7 @@ export async function refresh({directory=process.cwd(),date=new Date(),batch=12,
   const candidates=Math.min(8,Math.max(1,Number(source.config?.maxCandidates)||8));
   for(const candidate of found.slice(0,candidates)){
    if(attempts[lane]>=budgets[lane]||perSource>=Math.min(2,source.maxDocsPerRun||2))break;
-   const now=date.toISOString(),company=companies.get(source.entityName);
+   const now=date.toISOString();
    const key=documentKey(candidate.url);
    const previous=existing.get(key);
    if(previous&&(previous.entity_id!==company.id||previous.analyzed_at||previous.parsed_at&&previous.raw_text))continue;

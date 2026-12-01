@@ -4,6 +4,7 @@ import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {officialUrl,fetchOfficial,discoverHtml,discoverSource,discoverXmlList,selectSources,stableId,refresh,pdfHeaderMetadata,secFilingDocument,parseOfficial} from './refresh-official.mjs';
+import {applyCompanyOnboarding,validateCompanyOnboarding} from './company-onboarding.mjs';
 
 const source={id:'sample-newsroom',entityName:'Sample Inc',issuer:'Sample newsroom',enabled:true,allowedHosts:['example.com'],adapter:'html_links',discoveryUrls:['https://example.com/news'],rules:[{hrefContainsAny:['/press/'],documentType:'other',autoIngest:true}],config:{},maxDocsPerRun:2};
 const index='<html><a href="/press/new-release">New release</a><a href="https://attacker.example.net/press/fake">Fake</a></html>';
@@ -79,7 +80,7 @@ test('daily refresh registers supplemental catalog rows and preserves prior docu
  const directory=await mkdtemp(join(tmpdir(),'official-daily-'));t.after(()=>rm(directory,{recursive:true,force:true}));
  await mkdir(join(directory,'data'));await mkdir(join(directory,'automation'));
  const base={tables:{entities:[],entity_industries:[],source_registry:[],documents:[]}};
- const overlay={tables:{entities:[{id:'new-company',name:source.entityName}],entity_industries:[],source_registry:[{id:source.id}],documents:[
+ const overlay={tables:{entities:[{id:'new-company',name:source.entityName}],entity_industries:[],source_registry:[{id:source.id,entity_id:'new-company'}],documents:[
   {id:'old',entity_id:'new-company',source_registry_id:source.id,title:'Prior release',url:'https://example.com/press/%ED%95%9C',parsed_at:'2026-10-01T00:00:00Z',raw_text:'Original reviewed release'},
  ]}};
  await writeFile(join(directory,'data/official-catalog.json'),JSON.stringify(base));
@@ -111,10 +112,10 @@ test('refresh adds a parsed official document once and preserves the analysis fi
  const directory=await mkdtemp(join(tmpdir(),'official-refresh-'));t.after(()=>rm(directory,{recursive:true,force:true}));
  await mkdir(join(directory,'data'));await mkdir(join(directory,'automation'));
  const entity={id:stableId('entity:sample'),name:source.entityName};
- const catalog={collectedAt:'2026-10-18T00:00:00.000Z',tables:{entities:[entity],entity_industries:[],source_registry:[{id:source.id}],documents:[]}};
+ const catalog={collectedAt:'2026-10-18T00:00:00.000Z',tables:{entities:[entity],entity_industries:[],source_registry:[{id:source.id,entity_id:entity.id}],documents:[]}};
  await writeFile(join(directory,'data/official-catalog.json'),JSON.stringify(catalog));
  await writeFile(join(directory,'data/reading-content.json'),'{}');
- await writeFile(join(directory,'data/coverage-wave.json'),JSON.stringify({tables:{entities:[{id:'new-company',name:'New Company'}],entity_industries:[],source_registry:[{id:'new-source'}],documents:[{id:'new-document',url:'https://example.com/press/previous',entity_id:'new-company',source_registry_id:'new-source',title:'Prior release',parsed_at:'2026-10-01T00:00:00Z',raw_text:'Original reviewed release'}]}}));
+ await writeFile(join(directory,'data/coverage-wave.json'),JSON.stringify({tables:{entities:[{id:'new-company',name:'New Company'}],entity_industries:[],source_registry:[{id:'new-source',entity_id:'new-company'}],documents:[{id:'new-document',url:'https://example.com/press/previous',entity_id:'new-company',source_registry_id:'new-source',title:'Prior release',parsed_at:'2026-10-01T00:00:00Z',raw_text:'Original reviewed release'}]}}));
  await writeFile(join(directory,'data/coverage-wave-reading.json'),JSON.stringify({'new-document':{version:1,format:'text',blocks:[]}}));
  const analysis='{"tables":{"signals":[],"evidence_segments":[]}}';
  await writeFile(join(directory,'data/analysis.json'),analysis);
@@ -140,7 +141,7 @@ test('refresh adds a parsed official document once and preserves the analysis fi
 test('failed download stays discovered and retries on next run',async t=>{
  const directory=await mkdtemp(join(tmpdir(),'official-retry-'));t.after(()=>rm(directory,{recursive:true,force:true}));
  await mkdir(join(directory,'data'));await mkdir(join(directory,'automation'));
- await writeFile(join(directory,'data/official-catalog.json'),JSON.stringify({collectedAt:'2026-10-18T00:00:00Z',tables:{entities:[{id:'company-id',name:source.entityName}],source_registry:[{id:source.id}],documents:[]}}));
+ await writeFile(join(directory,'data/official-catalog.json'),JSON.stringify({collectedAt:'2026-10-18T00:00:00Z',tables:{entities:[{id:'company-id',name:source.entityName}],source_registry:[{id:source.id,entity_id:'company-id'}],documents:[]}}));
  await writeFile(join(directory,'data/reading-content.json'),'{}');
  await writeFile(join(directory,'data/analysis.json'),'{}');
  await writeFile(join(directory,'automation/source-registry.json'),JSON.stringify([source]));
@@ -163,7 +164,7 @@ test('a later run removes unreadable XBRL links and repairs a PDF header without
   {id:'reviewed',url:'https://example.com/press/reviewed.pdf',source_registry_id:source.id,title:'Press Release',raw_text:raw,parsed_at:'2026-11-02T00:00:00Z',analyzed_at:'2026-11-02T01:00:00Z',published_at:null},
   {id:'generic',url:'https://example.com/press/Production-Update/default.aspx',source_registry_id:source.id,title:'default.aspx',parsed_at:null,analyzed_at:null}
  ];
- await writeFile(join(directory,'data/official-catalog.json'),JSON.stringify({collectedAt:'2026-10-18T00:00:00Z',tables:{entities:[{id:'company-id',name:source.entityName}],source_registry:[{id:source.id}],documents:docs}}));
+ await writeFile(join(directory,'data/official-catalog.json'),JSON.stringify({collectedAt:'2026-10-18T00:00:00Z',tables:{entities:[{id:'company-id',name:source.entityName}],source_registry:[{id:source.id,entity_id:'company-id'}],documents:docs}}));
  await writeFile(join(directory,'data/reading-content.json'),'{}');
  await writeFile(join(directory,'data/analysis.json'),'{}');
  await writeFile(join(directory,'automation/source-registry.json'),JSON.stringify([{...source,config:{pdfTitlePrefix:'Issuer reports',pdfTitleEnd:'\n•',pdfDateLine:0}}]));
@@ -174,4 +175,42 @@ test('a later run removes unreadable XBRL links and repairs a PDF header without
  assert.equal(updated.find(d=>d.id==='pdf').published_at,'2026-10-29T00:00:00.000Z');
  assert.deepEqual(updated.find(d=>d.id==='reviewed'),docs[2]);
  assert.equal(updated.find(d=>d.id==='generic').title,'Production Update');
+});
+
+test('one company definition feeds the catalog and collector without touching prior records', async t => {
+ const directory=await mkdtemp(join(tmpdir(),'company-onboarding-'));
+ t.after(()=>rm(directory,{recursive:true,force:true}));
+ await Promise.all(['data','config','automation'].map(name=>mkdir(join(directory,name))));
+ const industry={id:'industry-id',slug:'automotive'};
+ const previousEntity={id:'previous-id',entity_type:'company',slug:'existing',name:'Renamed company'};
+ const previousSource={id:'existing-ir',entity_id:previousEntity.id,issuer:'Existing IR'};
+ const tables={industries:[industry],entities:[previousEntity],entity_industries:[],source_registry:[previousSource],documents:[]};
+ const definitions=[{slug:'new-issuer',name:'New issuer',ticker:'NEW',country:'US',industries:[industry.slug],sources:[source]}];
+ const analysis='{"tables":{"signals":[]}}';
+ const files={
+  'data/official-catalog.json':JSON.stringify({tables}),
+  'data/reading-content.json':'{}',
+  'data/analysis.json':analysis,
+  'config/company-onboarding.json':JSON.stringify(definitions),
+  'automation/source-registry.json':JSON.stringify([{...source,id:'missing-owner'},{...source,id:previousSource.id,entityName:'Old name',allowedHosts:['reports.example.com'],discoveryUrls:['https://reports.example.com/news']}]),
+ };
+ await Promise.all(Object.entries(files).map(([name,data])=>writeFile(join(directory,name),data)));
+ assert.deepEqual(await validateCompanyOnboarding(directory),{companies:1,officialSources:1,secCandidates:1});
+ const before=structuredClone(tables);
+ const invalid=[{...definitions[0],sources:[{...source,discoveryUrls:['https://example.com.evil.test/news']}]}];
+ assert.throws(()=>applyCompanyOnboarding(tables,invalid),/outside official HTTPS hosts/);
+ assert.throws(()=>applyCompanyOnboarding(tables,[{...definitions[0],industries:['unknown']}]),/unknown or repeated industry/);
+ assert.throws(()=>applyCompanyOnboarding(tables,[{...definitions[0],sources:[{...source,id:previousSource.id}]}]),/source belongs to another company/);
+ assert.deepEqual(tables,before);
+ const {changed}=applyCompanyOnboarding(tables,definitions);
+ assert.equal(changed,true);
+ assert.equal(applyCompanyOnboarding(tables,definitions).changed,false);
+ const first=await refresh({directory,date:new Date('2026-11-03'),fetcher});
+ assert.deepEqual([first.invalidSources,first.checked,first.parsed],[1,2,2]);
+ const saved=JSON.parse(await readFile(join(directory,'data/official-catalog.json'),'utf8')).tables;
+ const newId=stableId('entity:new-issuer');
+ assert.equal(saved.entities.find(row=>row.slug==='new-issuer').id,newId);
+ assert.deepEqual(saved.entity_industries,[{entity_id:newId,industry_id:industry.id,weight:1}]);
+ assert.deepEqual(saved.documents.map(row=>row.entity_id),[previousEntity.id,newId]);
+ assert.equal(await readFile(join(directory,'data/analysis.json'),'utf8'),analysis);
 });

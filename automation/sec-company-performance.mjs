@@ -2,6 +2,7 @@ import { appendFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/prom
 import { join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
+import { readCompanyOnboarding } from './company-onboarding.mjs';
 
 const SEC_HEADERS = {
   'user-agent': 'Industry Intelligence Research (https://industry-intelligence-nine.vercel.app/)',
@@ -242,6 +243,17 @@ async function readCompanies(json) {
   return [...companies.values()];
 }
 
+export function secCompanyTargets(companies, overrides, onboarding) {
+  const entities = new Map(companies.map(company => [company.slug, company]));
+  const onboardingBySlug = new Map(onboarding.map(company => [company.slug, company]));
+  for (const [slug, company] of onboardingBySlug) entities.set(slug, company);
+  return [...entities.values()].flatMap(({ slug, country, ticker }) => {
+    const override = { ...overrides[slug], ...onboardingBySlug.get(slug)?.sec };
+    const secTicker = override.ticker ?? (country === 'US' ? ticker : null);
+    return override.cik || secTicker ? [{ slug, override, ticker: secTicker }] : [];
+  });
+}
+
 async function main() {
   const local = process.argv.includes('--from-cache');
   const dryRun = process.argv.includes('--dry-run');
@@ -249,20 +261,17 @@ async function main() {
   if (!DATE.test(asOf)) throw new Error('Expected --as-of=YYYY-MM-DD');
   const dir = resolve('artifacts/company-facts-cache');
   const json = async path => JSON.parse(await readFile(path, 'utf8'));
-  const [companies, overrides, previous] = await Promise.all([
+  const [companies, overrides, previous, onboarding] = await Promise.all([
     readCompanies(json),
     json('config/sec-performance-sources.json'),
     json('config/sec-company-performance.json').catch(error => {
       if (error.code === 'ENOENT') return {};
       throw error;
     }),
+    readCompanyOnboarding(),
   ]);
   const generated = { ...previous };
-  const eligible = companies.map(company => ({
-    slug: company.slug,
-    override: overrides[company.slug],
-    ticker: overrides[company.slug]?.ticker ?? (company.country === 'US' ? company.ticker : null),
-  })).filter(({ override, ticker }) => override?.cik || ticker);
+  const eligible = secCompanyTargets(companies, overrides, onboarding);
   let identities;
   if (!local && eligible.some(({ override }) => !override?.cik)) {
     try {
