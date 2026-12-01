@@ -31,6 +31,11 @@ export function IndustryPerformance({ groups, companies }: {
   const relevant = groups.filter(group => selectedComparisonCount(group, selected) > 0);
   const rows = new Map(active?.rows.map(row => [row.slug, row]));
 
+  function currentComparison() {
+    const params = new URLSearchParams(window.location.search);
+    return comparisonSelection(groups, params);
+  }
+
   function updateComparison(selection: string[], period?: string) {
     setShare(undefined);
     const next = comparisonUrl(selection, period);
@@ -38,12 +43,14 @@ export function IndustryPerformance({ groups, companies }: {
   }
 
   async function copyComparison() {
-    const url = comparisonUrl(selected, active?.key).href;
+    const current = currentComparison();
+    const url = comparisonUrl(current.selected, current.active?.key).href;
+    const selection = `${current.selected.join(',')}:${current.active?.key ?? ''}`;
     try {
       await navigator.clipboard.writeText(url);
-      setShare({ url, copied: true, selection: selectionKey });
+      setShare({ url, copied: true, selection });
     } catch {
-      setShare({ url, copied: false, selection: selectionKey });
+      setShare({ url, copied: false, selection });
     }
   }
 
@@ -53,20 +60,25 @@ export function IndustryPerformance({ groups, companies }: {
         <h2 id={titleId}>기업 실적 비교</h2>
         {active && <button className="visitor-share" type="button" onClick={copyComparison}>비교 링크 복사</button>}
       </header>
-      {share?.selection === selectionKey && <p className="visitor-note" role="status">{share.copied ? '비교 링크를 복사했습니다.' : <a href={share.url}>비교 링크 열기 ↗</a>}</p>}
+      {share?.selection === selectionKey && <p className="visitor-note" role="status">
+        {share.copied && '비교 링크를 복사했습니다. '}
+        <a href={share.url} target="_blank" rel="noreferrer">공유 링크 열기 ↗</a>
+      </p>}
       <div className="visitor-comparison-controls">
         {selected.map((slug, index) => <label key={index}>기업 {index + 1}
           <select value={slug} onChange={event => {
             const value = event.target.value;
-            const selection = selected.map((id, position) => position === index ? value : id);
-            const keepPeriod = active && selectedComparisonCount(active, selection) >= 2;
-            updateComparison(selection, keepPeriod ? active.key : undefined);
+            const current = currentComparison();
+            if (value && current.selected.some((id, position) => position !== index && id === value)) return;
+            const selection = current.selected.map((id, position) => position === index ? value : id);
+            const keepPeriod = current.active && selectedComparisonCount(current.active, selection) >= 2;
+            updateComparison(selection, keepPeriod ? current.active.key : undefined);
           }}>
             <option value="">기업 선택</option>
             {companies.map(company => <option key={company.slug} value={company.slug} disabled={company.slug !== slug && selected.includes(company.slug)}>{company.name}</option>)}
           </select>
         </label>)}
-        <label>비교 기간<select value={active?.key ?? ''} onChange={event => updateComparison(selected, event.target.value)}>
+        <label>비교 기간<select value={active?.key ?? ''} onChange={event => updateComparison(currentComparison().selected, event.target.value)}>
           <option value="" disabled>같은 결산월 실적을 선택하세요</option>
           {relevant.map(group => <option key={group.key} value={group.key} disabled={selectedComparisonCount(group, selected) < 2}>
             {groupLabel(group)} · {selectedComparisonCount(group, selected)}개
