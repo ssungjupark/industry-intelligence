@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import {
   defaultPerformanceInterval,
@@ -14,6 +15,7 @@ import {
   type PerformancePeriod,
 } from '@/lib/company-performance';
 import { sourceLink } from '@/lib/source-link';
+import { companyComparisonHref, comparisonPeriodKey, type IndustryComparisonLink } from '@/lib/industry-performance';
 import styles from './company-performance.module.css';
 
 const money = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 2 });
@@ -28,21 +30,26 @@ function periodLabel(period: PerformancePeriod, interval: PerformanceInterval, f
   return interval === 'half' ? `${year} ${period.part === 1 ? '상반기' : '하반기'}` : year;
 }
 
-export function CompanyPerformancePanel({ data }: { data: CompanyPerformance }) {
-  const [interval, setInterval] = useState<PerformanceInterval>(() => defaultPerformanceInterval(data));
+export function CompanyPerformancePanel({ companySlug, data, comparisons, initialPeriod }: {
+  companySlug: string; data: CompanyPerformance; comparisons: IndustryComparisonLink[];
+  initialPeriod?: { interval: PerformanceInterval; key: number };
+}) {
+  const [interval, setInterval] = useState<PerformanceInterval>(() => initialPeriod?.interval ?? defaultPerformanceInterval(data));
   const [metric, setMetric] = useState<PerformanceMetric>('revenue');
-  const [selectedKey, setSelectedKey] = useState<number>();
+  const [selectedKey, setSelectedKey] = useState(initialPeriod?.key);
   const periods = performancePeriods(data, interval);
   const latest = periods.findLast(period => period.data);
   const latestData = latest?.data;
   if (!latestData) return null;
+  const selected = periods.find(period => period.key === selectedKey && period.data) ?? latest;
+  const selectedData = selected.data ?? latestData;
 
   const supportedMetrics: PerformanceMetric[] = data.profile === 'banking'
     ? ['revenue', 'netIncome']
     : ['revenue', 'operatingProfit', 'operatingMargin'];
   if (data.profile !== 'banking' && latestData.operatingProfit === null) supportedMetrics.push('netIncome');
   const metrics = supportedMetrics.filter(field => periods.some(period => period.data && performanceValue(period.data, field) !== null));
-  const summaryMetrics = metrics.filter(field => performanceValue(latestData, field) !== null);
+  const summaryMetrics = metrics.filter(field => performanceValue(selectedData, field) !== null);
   const activeMetric = metrics.includes(metric) ? metric : 'revenue';
   const labelFor = (field: PerformanceMetric) => {
     if (field === 'revenue') return data.revenueLabel ?? (data.profile === 'banking' ? '순영업수익' : performanceMetrics.revenue);
@@ -52,15 +59,14 @@ export function CompanyPerformancePanel({ data }: { data: CompanyPerformance }) 
   };
   const { unit: currencyUnit, exactUnit, divisor } = performanceCurrencies[data.currency];
   const fiscal = data.fiscalYearLabels ?? false;
-  const priorYear = periods.find(period => period.key === latest.key - (interval === 'quarter' ? 4 : interval === 'half' ? 2 : 1))?.data;
+  const priorYear = periods.find(period => period.key === selected.key - (interval === 'quarter' ? 4 : interval === 'half' ? 2 : 1))?.data;
   const chartValues = periods.map(period => period.data ? performanceValue(period.data, activeMetric) : null);
   const validValues = chartValues.filter((value): value is number => value !== null);
   const max = Math.max(0, ...validValues);
   const min = Math.min(0, ...validValues);
   const range = max - min || 1;
   const chartUnit = activeMetric === 'operatingMargin' ? marginUnit : currencyUnit;
-  const selected = periods.find(period => period.key === selectedKey && period.data) ?? latest;
-  const selectedData = selected.data ?? latestData;
+  const selectedComparisonPeriod = comparisonPeriodKey(interval, selectedData.end);
   const availableIntervals = (['quarter', 'half', 'annual'] as const)
     .filter(option => performancePeriods(data, option).some(period => period.data));
   const displayValue = (value: number, field: PerformanceMetric) => field === 'operatingMargin'
@@ -86,23 +92,31 @@ export function CompanyPerformancePanel({ data }: { data: CompanyPerformance }) 
           <h2 id="company-performance-title">실적 추이</h2>
           <p>연결 실적 · {data.standard}</p>
         </div>
-        {availableIntervals.length > 1 && <div className={styles.switches} role="group" aria-label="실적 기간">
-          {availableIntervals.map(option => (
-            <button key={option} type="button" aria-pressed={interval === option} onClick={() => {
-              setInterval(option);
-              setSelectedKey(undefined);
-            }}>{intervals[option]}</button>
-          ))}
-        </div>}
+        <div className={styles.headerActions}>
+          {availableIntervals.length > 1 && <div className={styles.switches} role="group" aria-label="실적 기간">
+            {availableIntervals.map(option => (
+              <button key={option} type="button" aria-pressed={interval === option} onClick={() => {
+                setInterval(option);
+                setSelectedKey(undefined);
+              }}>{intervals[option]}</button>
+            ))}
+          </div>}
+          {comparisons.map(({ slug, name, periods }) => {
+            const period = selectedComparisonPeriod && periods.includes(selectedComparisonPeriod) ? selectedComparisonPeriod : periods[0];
+            return <Link key={slug} className={styles.comparisonLink} href={companyComparisonHref(slug, companySlug, period)}>
+              {comparisons.length === 1 ? '동종기업 비교' : `${name} 기업 비교`} →
+            </Link>;
+          })}
+        </div>
       </header>
 
       <div className={styles.periodHeading}>
-        {periodLabel(latest, interval, fiscal)}{latestData.preliminary && ' · 잠정 발표 기준'}
+        {periodLabel(selected, interval, fiscal)}{selectedData.preliminary && ' · 잠정 발표 기준'}
       </div>
-      <dl className={styles.summary} style={{ gridTemplateColumns: `repeat(${summaryMetrics.length}, minmax(0, 1fr))` }}>
+      <dl className={styles.summary} aria-live="polite" style={{ gridTemplateColumns: `repeat(${summaryMetrics.length}, minmax(0, 1fr))` }}>
         {summaryMetrics.map(field => {
-          const value = performanceValue(latestData, field);
-          const change = priorYear ? yearOverYear(latestData, priorYear, field) : null;
+          const value = performanceValue(selectedData, field);
+          const change = priorYear ? yearOverYear(selectedData, priorYear, field) : null;
           return <div key={field}>
             <dt>{labelFor(field)}</dt>
             <dd>{value === null ? '—' : field === 'operatingMargin' ? displayValue(value, field) : <>

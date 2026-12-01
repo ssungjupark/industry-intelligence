@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
-import { productData } from '@/lib/product-data';
+import { productCatalog, productData } from '@/lib/product-data';
 import { ChangeFeed } from '@/components/product/changes';
 import { CompanyBriefing } from '@/components/product/company-briefing';
 import { CompanyPerformancePanel } from '@/components/product/company-performance';
@@ -10,16 +10,17 @@ import { SourceDocuments } from '@/components/product/source-documents';
 import { OfficialSources } from '@/components/product/official-sources';
 import { PublicationTimeline } from '@/components/product/publication-timeline';
 import { updated } from '@/components/product/format';
-import { getCompanyPerformance } from '@/lib/company-performance-catalog';
+import { catalogIndustryComparison, getCompanyPerformance } from '@/lib/company-performance-catalog';
+import { savedCompanyPeriod, type IndustryComparisonLink } from '@/lib/industry-performance';
 
 export const dynamic = 'force-dynamic';
 
 export default async function CompanyPage({ params, searchParams }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ tab?: string }>;
+  searchParams: Promise<{ tab?: string; period?: string | string[] }>;
 }) {
   const { slug } = await params;
-  const { tab } = await searchParams;
+  const { tab, period } = await searchParams;
   const data = await productData(undefined, slug);
   if (!data.configured) return <p className="empty-state">Supabase 연결이 필요합니다. 연결 후 기업 데이터를 조회합니다.</p>;
   const company = data.company;
@@ -31,6 +32,25 @@ export default async function CompanyPage({ params, searchParams }: {
   const title = company.country === 'KR' ? localName : company.name;
   const companyChanges = data.changes.filter((change) => change.entity_id === company.id);
   const performance = getCompanyPerformance(company.slug);
+  const initialPeriod = performance ? savedCompanyPeriod(performance, typeof period === 'string' ? period : undefined) : undefined;
+  const comparisons: IndustryComparisonLink[] = [];
+  if (performance && tab !== 'implications') {
+    const catalog = await productCatalog();
+    const memberships = catalog.mappings.filter(mapping => mapping.entity_id === company.id)
+      .sort((a, b) => b.weight - a.weight);
+    for (const membership of memberships) {
+      const industry = catalog.industries.find(item => item.id === membership.industry_id);
+      if (!industry) continue;
+      const memberIds = new Set(catalog.mappings.filter(mapping => mapping.industry_id === industry.id).map(mapping => mapping.entity_id));
+      const { groups } = catalogIndustryComparison(catalog.companies.filter(item => memberIds.has(item.id)));
+      const periods = groups.filter(group => group.rows.length >= 2 && group.rows.some(row => row.slug === company.slug)).map(group => group.key);
+      if (periods.length) comparisons.push({
+        slug: industry.slug,
+        name: typeof industry.metadata?.label === 'string' ? industry.metadata.label : industry.name,
+        periods,
+      });
+    }
+  }
 
   return (
     <>
@@ -52,7 +72,7 @@ export default async function CompanyPage({ params, searchParams }: {
       {tab === 'implications'
         ? <Implications items={data.implications} changes={data.changes}/>
         : <>
-          {performance ? <CompanyPerformancePanel key={company.slug} data={performance}/> : (
+          {performance ? <CompanyPerformancePanel key={`${company.slug}:${initialPeriod?.interval}:${initialPeriod?.key}`} companySlug={company.slug} data={performance} comparisons={comparisons} initialPeriod={initialPeriod}/> : (
             <section className="product-section" aria-labelledby="company-performance-title">
               <div className="section-title">
                 <h2 id="company-performance-title">실적 추이</h2>

@@ -256,6 +256,8 @@
 .visitor-comparison-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(150px, 1.25fr); gap: 9px; }
 .visitor-comparison-controls label { display: grid; gap: 4px; color: #526173; font-size: 12px; }
 .visitor-comparison-controls select { min-width: 0; width: 100%; background: var(--paper); color: var(--ink); padding: 7px; border: 1px solid var(--line); border-radius: 4px; font: inherit; }
+.visitor-share { padding: 5px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--accent); font-size: 12px; }
+.visitor-share:hover { border-color: var(--accent); }
 .visitor-comparison :is(td, th) small { display: block; font-size: 11px; color: #526173; }
 .visitor-shortcuts { display: flex; gap: 12px; margin: 0 0 14px; color: var(--accent); font-size: 12px; }
 .visitor-archive { margin: 20px 0; padding: 10px 12px; border-top: 1px solid var(--line); }
