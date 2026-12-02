@@ -20,10 +20,10 @@
   {
     "id": "us-crude-stocks",
     "industrySlug": "energy",
-    "period": "2026-11-20",
-    "publishedAt": "2026-11-25",
-    "value": 418906,
-    "change": 1109,
+    "period": "2026-11-27",
+    "publishedAt": "2026-12-02",
+    "value": 422194,
+    "change": 3288,
     "sourceUrl": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCESTUS1"
   }
 ]
