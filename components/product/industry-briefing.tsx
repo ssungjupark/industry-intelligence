@@ -25,7 +25,8 @@ export function IndustryBriefing({ industrySlug, documents = [] }: { industrySlu
         <p><time dateTime={briefing.from}>{dateLabel(briefing.from)}</time>–<time dateTime={briefing.through}>{dateLabel(briefing.through)}</time> 공식 발표 기준</p>
       </header>
       <ol>
-        {briefing.items.map((item,index) => {
+        {briefing.items.map((item, index) => ({ item, index }))
+          .sort((a, b) => b.item.date.localeCompare(a.item.date)).map(({ item, index }) => {
           const href = sourceLink(item.sourceUrl);
           if (!href) return null;
           return (

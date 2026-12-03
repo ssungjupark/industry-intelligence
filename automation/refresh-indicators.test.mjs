@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { applyObservation, parseCrudeStocks, parseEuropeanRegistrations, parseSemiconductorSales } from './refresh-indicators.mjs';
+import { applyObservation, parseDailyMarketQuote, parseCrudeStocks, parseEuropeanRegistrations, parseSemiconductorSales } from './refresh-indicators.mjs';
 
 const dated = (date, body) => '<meta property="article:published_time" content="' + date + 'T09:00:00Z"><body>' + body + '</body>';
 
@@ -29,4 +29,13 @@ test('an old release or a failed comparison cannot erase a verified observation'
   assert.equal(applyObservation(current, { ...current, period: '2026-09' }), current);
   assert.deepEqual(applyObservation(current, { ...current, change: null }), current);
   assert.equal(applyObservation(current, { ...current, period: '2026-11', publishedAt: '2026-12-22', change: null }).change, null);
+});
+
+test('FRED market quotes use the last two valid observations and validate the series', () => {
+  const html = '<table aria-label="metadata - WTI"><tr><th>Series ID</th><td>DCOILWTICO</td></tr></table>' +
+    '<table id="data-table-observations"><tr><td>2026-11-27</td><td>83.44</td></tr></table>' +
+    '<div id="extra-rows">#2026-12-01| 86.72\n #2026-11-30| 82.77 #2026-12-02| . #2026-12-04| 90</div>';
+  assert.deepEqual(parseDailyMarketQuote(html, 'DCOILWTICO', '2026-12-03'),
+    { period: '2026-12-01', value: 86.72, change: 4.77 });
+  assert.equal(parseDailyMarketQuote(html, 'DEXKOUS', '2026-12-03'), null);
 });

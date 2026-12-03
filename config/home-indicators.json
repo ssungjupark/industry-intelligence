@@ -25,5 +25,21 @@
     "value": 422194,
     "change": 3288,
     "sourceUrl": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCESTUS1"
+  },
+  {
+    "id": "usd-krw",
+    "scope": "market",
+    "period": "2026-11-23",
+    "value": 1343.12,
+    "change": 0.05,
+    "sourceUrl": "https://fred.stlouisfed.org/series/DEXKOUS"
+  },
+  {
+    "id": "wti-spot",
+    "scope": "market",
+    "period": "2026-12-01",
+    "value": 86.72,
+    "change": 4.77,
+    "sourceUrl": "https://fred.stlouisfed.org/series/DCOILWTICO"
   }
 ]

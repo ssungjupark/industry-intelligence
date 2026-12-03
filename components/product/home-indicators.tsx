@@ -15,7 +15,7 @@ function formatBarrels(thousandBarrels: number) {
 const signed = (value: number, format = number.format) =>
   `${value > 0 ? '+' : value < 0 ? '−' : ''}${format(Math.abs(value))}`;
 
-type Indicator = (typeof indicators)[number];
+type Indicator = Extract<(typeof indicators)[number], { industrySlug: string }>;
 
 const cards: Record<string, {
   title: string;
@@ -63,6 +63,7 @@ export function HomeIndicators() {
       <h2 id="home-indicators-title">산업 주요 지표</h2>
       <ul className="home-indicator-list">
         {indicators.map((row) => {
+          if (!('industrySlug' in row) || !row.industrySlug) return null;
           const card = cards[row.id];
           const href = sourceLink(row.sourceUrl);
           if (!card || !href) return null;

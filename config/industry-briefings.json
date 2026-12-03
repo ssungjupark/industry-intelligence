@@ -32,7 +32,8 @@
             "url": "https://samsungsem.com/global/newsroom/news/view.do?id=10614",
             "label": "삼성전기 10월 협약 발표"
           }
-        ]
+        ],
+        "homeCategory": "capacity"
       },
       {
         "date": "2026-11-17",
@@ -52,7 +53,8 @@
             "value": "1,158억 달러",
             "baseline": "전분기 대비 +20% · 전년 동기 대비 +103%"
           }
-        ]
+        ],
+        "homeCategory": "demand"
       },
       {
         "date": "2026-10-28",
@@ -72,7 +74,8 @@
             "value": "50% 초과",
             "baseline": "2027~2028년 총생산능력 대비"
           }
-        ]
+        ],
+        "homeCategory": "capacity"
       }
     ]
   },
@@ -95,7 +98,8 @@
         "title": "엔비디아, AI 칩 생산을 위한 부품·패키징 협력 확대",
         "summary": "엔비디아는 암코어 등 제조 파트너와 협력해 첨단 패키징과 핵심 부품의 생산 능력을 확대하는 계획을 발표했습니다.",
         "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout",
-        "sourceLabel": "엔비디아 뉴스룸"
+        "sourceLabel": "엔비디아 뉴스룸",
+        "homeCategory": "capacity"
       },
       {
         "date": "2026-11-17",
@@ -150,7 +154,8 @@
         "title": "AWS, 칠레 첫 클라우드 리전을 일부 고객에 개방",
         "summary": "AWS는 칠레의 첫 클라우드 리전이 일부 고객에게 먼저 운영되고 있다고 밝혔습니다. 일반 고객을 대상으로 하는 정식 개방은 이후 단계입니다.",
         "sourceUrl": "https://www.aboutamazon.com/news/aws/aws-south-america-chile-region-launch",
-        "sourceLabel": "아마존 공식 발표"
+        "sourceLabel": "아마존 공식 발표",
+        "homeCategory": "capacity"
       }
     ]
   },
@@ -196,7 +201,7 @@
   {
     "industrySlug": "automotive",
     "from": "2026-11-02",
-    "through": "2026-11-27",
+    "through": "2026-12-01",
     "items": [
       {
         "date": "2026-11-27",
@@ -222,7 +227,8 @@
             "url": "https://global.toyota/pages/global_toyota/company/profile/production-sales-figures/production_sales_figures_202610.xlsx",
             "label": "토요타 공식 상세표 (Excel)"
           }
-        ]
+        ],
+        "homeCategory": "demand"
       },
       {
         "date": "2026-11-27",
@@ -250,7 +256,8 @@
             "value": "7,800억 엔",
             "baseline": "종전 대비 +1,300억 엔"
           }
-        ]
+        ],
+        "homeCategory": "outlook"
       },
       {
         "date": "2026-11-02",
@@ -276,7 +283,35 @@
             "url": "https://www.hyundaimotorgroup.com/ko/news/kia-october-2026-sales",
             "label": "기아 공식 판매 발표"
           }
-        ]
+        ],
+        "homeCategory": "demand"
+      },
+      {
+        "date": "2026-12-01",
+        "company": "현대자동차 · 기아",
+        "title": "11월 세계 판매, 현대차 5.9% 감소·기아 6.0% 증가",
+        "summary": "현대차는 국내와 해외 판매가 모두 줄었고, 기아는 두 시장 모두 늘었습니다. 기아의 세계 판매는 특수차 984대를 포함한 도매 기준입니다.",
+        "sourceUrl": "https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-company-november-2026-sales",
+        "sourceLabel": "현대차 11월 판매",
+        "comparisons": [
+          {
+            "label": "현대차 세계 판매",
+            "value": "331,494대",
+            "baseline": "전년 동월 대비 −5.9%"
+          },
+          {
+            "label": "기아 세계 도매 판매",
+            "value": "278,180대",
+            "baseline": "전년 동월 대비 +6.0%"
+          }
+        ],
+        "references": [
+          {
+            "url": "https://www.hyundaimotorgroup.com/ko/news/kia-november-2026-sales",
+            "label": "기아 11월 판매"
+          }
+        ],
+        "homeCategory": "demand"
       }
     ]
   },
@@ -315,7 +350,8 @@
         "title": "필리핀항공, 보잉 787-10 15대 주문 확정",
         "summary": "필리핀항공은 7월 발표했던 보잉 787-10 15대 주문을 확정했습니다. 계약에는 5대를 추가로 구매할 수 있는 옵션이 포함됐습니다.",
         "sourceUrl": "https://boeing.mediaroom.com/2026-11-15-Boeing-and-Philippine-Airlines-Finalize-Order-for-up-to-20-787-Dreamliners?asPDF=1",
-        "sourceLabel": "보잉 공식 발표"
+        "sourceLabel": "보잉 공식 발표",
+        "homeCategory": "demand"
       },
       {
         "date": "2026-11-11",
@@ -323,7 +359,8 @@
         "title": "캐세이그룹, 에어버스 항공기 14대 추가 주문",
         "summary": "캐세이그룹은 에어버스 A330-900 11대와 A321neo 3대를 확정 주문했습니다. 이번 계약으로 캐세이그룹의 A330-900 확정 주문은 총 41대가 됐습니다.",
         "sourceUrl": "https://www.airbus.com/en/newsroom/press-releases/2026-11-the-cathay-group-orders-14-additional-airbus-aircraft",
-        "sourceLabel": "에어버스 공식 발표"
+        "sourceLabel": "에어버스 공식 발표",
+        "homeCategory": "demand"
       }
     ]
   },
@@ -346,7 +383,8 @@
         "title": "지멘스·에넥시스, 네덜란드 변전소 최대 800곳 설치 추진",
         "summary": "네덜란드 배전사 에넥시스는 지멘스의 사전 조립 장비를 적용해 연간 변전소 설치 역량을 약 10곳에서 약 100곳으로 늘릴 계획입니다. 목표는 8년간 최대 800곳입니다.",
         "sourceUrl": "https://press.siemens.com/global/fi/node/7498",
-        "sourceLabel": "지멘스 공식 발표"
+        "sourceLabel": "지멘스 공식 발표",
+        "homeCategory": "capacity"
       },
       {
         "date": "2026-11-11",
@@ -354,7 +392,8 @@
         "title": "지멘스 에너지, 전력망 장비 수주잔고 520억 유로",
         "summary": "지멘스 에너지는 2026 회계연도 결과에서 전력망 부문의 수주잔고가 520억 유로로 늘었다고 밝혔습니다.",
         "sourceUrl": "https://assets.siemens-energy.com/dam/ac28618d-1e18-40ab-9ab6-b505011782e3/2026-11-17-Shareholder-Letter-Q4-FY2026_EN_Final-pdf_Original%20file.pdf",
-        "sourceLabel": "지멘스 에너지 실적 자료"
+        "sourceLabel": "지멘스 에너지 실적 자료",
+        "homeCategory": "demand"
       },
       {
         "date": "2026-11-10",
@@ -362,7 +401,8 @@
         "title": "GE 버노바, 미국 변압기 공장 증설에 3,450만 달러 투자",
         "summary": "GE 버노바는 미국 루이지애나주 슈리브포트의 변압기 생산 시설을 확대한다는 계획을 발표했습니다.",
         "sourceUrl": "https://www.gevernova.com/news/press-releases/ge-vernova-invest-345-million-shreveport-facility-expansion-meet-growing-grid",
-        "sourceLabel": "GE 버노바 공식 발표"
+        "sourceLabel": "GE 버노바 공식 발표",
+        "homeCategory": "investment"
       },
       {
         "date": "2026-11-06",
@@ -370,7 +410,8 @@
         "title": "인도 전력공사, 6GW 송전 사업에 GE 버노바 선정",
         "summary": "GE 버노바는 인도에서 6기가와트 규모의 초고압 직류 송전망을 공급할 사업자로 선정됐다고 발표했습니다.",
         "sourceUrl": "https://www.gevernova.com/news/print/pdf/node/144201",
-        "sourceLabel": "GE 버노바 공식 발표"
+        "sourceLabel": "GE 버노바 공식 발표",
+        "homeCategory": "investment"
       }
     ]
   },
@@ -393,7 +434,8 @@
         "title": "BP, 노르웨이 석유기업 아커BP 지분 5% 매각 공시",
         "summary": "BP는 미국 증권거래위원회에 제출한 공시에서 아커BP 지분 5%를 매각했다고 밝혔습니다.",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/313807/000165495426009536/a9499b.htm",
-        "sourceLabel": "SEC 공시"
+        "sourceLabel": "SEC 공시",
+        "homeCategory": "investment"
       },
       {
         "date": "2026-11-04",
@@ -401,7 +443,8 @@
         "title": "토탈에너지스, 중국에 연 90만 톤 LNG 공급 기본합의",
         "summary": "토탈에너지스는 중국 장쑤궈신그룹에 LNG를 연 90만 톤씩 공급하기로 기본합의했습니다. 최종 매매계약이 체결되면 2028년부터 15년간 공급할 예정입니다.",
         "sourceUrl": "https://totalenergies.com/newsroom/chine-totalenergies-fournira-900-000-tonnes-de-gnl-par-an-a-jiangsu-guoxin-group-pendant-15-ans-517516/?lang=eng",
-        "sourceLabel": "토탈에너지스 공식 발표"
+        "sourceLabel": "토탈에너지스 공식 발표",
+        "homeCategory": "demand"
       },
       {
         "date": "2026-11-01",
@@ -409,14 +452,15 @@
         "title": "에니, 모잠비크 해상 LNG 사업의 시추 시작",
         "summary": "에니와 파트너들은 모잠비크 코럴 노스 부유식 LNG 사업에 필요한 시추를 시작했다고 밝혔습니다.",
         "sourceUrl": "https://www.eni.com/en-IT/media/news/2026/11/eni-announces-begining-drilling-campaign-coral-nrth-flng-project.html",
-        "sourceLabel": "에니 공식 발표"
+        "sourceLabel": "에니 공식 발표",
+        "homeCategory": "capacity"
       }
     ]
   },
   {
     "industrySlug": "mining-materials",
     "from": "2026-10-19",
-    "through": "2026-11-23",
+    "through": "2026-12-01",
     "items": [
       {
         "date": "2026-11-23",
@@ -424,7 +468,8 @@
         "title": "BHP, 남호주 구리 생산 확대 계획 공개",
         "summary": "BHP는 남호주 현장 설명 자료에서 2035년 연간 약 50만 톤의 구리 생산을 목표로 제시했습니다.",
         "sourceUrl": "https://www.bhp.com/-/media/documents/media/reports-and-presentations/2026/261123_bhpcoppersasite_tour.pdf",
-        "sourceLabel": "BHP 현장 설명 자료"
+        "sourceLabel": "BHP 현장 설명 자료",
+        "homeCategory": "capacity"
       },
       {
         "date": "2026-11-04",
@@ -432,7 +477,8 @@
         "title": "프리포트맥모란, 미국 구리 광산에 45억 달러 증설 승인",
         "summary": "프리포트맥모란 이사회는 애리조나주 배그대드 광산의 증설과 현대화에 45억 달러를 투자하는 계획을 승인했습니다. 회사는 증설 후 장기 구리 생산량이 연간 4억 파운드를 넘을 것으로 예상합니다.",
         "sourceUrl": "https://investors.fcx.com/investors/news-releases/news-release-details/2026/Freeport-Announces-Plans-to-Boost-U-S--Copper--Molybdenum-Production/default.aspx",
-        "sourceLabel": "프리포트맥모란 공식 발표"
+        "sourceLabel": "프리포트맥모란 공식 발표",
+        "homeCategory": "investment"
       },
       {
         "date": "2026-10-30",
@@ -440,7 +486,8 @@
         "title": "리오 틴토, 오유톨고이 지하 구리 광산 운영 단계적 재개",
         "summary": "리오 틴토는 몽골 오유톨고이 광산에서 지진성 진동 뒤 안전 점검을 마치고 지하 작업을 단계적으로 재개한다고 밝혔습니다.",
         "sourceUrl": "https://www.riotinto.com/en/news/releases/2026/update-on-oyu-tolgoi-seismic-event",
-        "sourceLabel": "리오 틴토 공식 발표"
+        "sourceLabel": "리오 틴토 공식 발표",
+        "homeCategory": "capacity"
       },
       {
         "date": "2026-10-19",
@@ -449,6 +496,15 @@
         "summary": "글렌코어는 페루 안타파카이 광산의 코로코우아이코 사업에 필요한 토지 접근권을 확보했다고 발표했습니다.",
         "sourceUrl": "https://www.glencore.com/media-and-insights/news/glencore-achieves-land-access-for-coroccohuayco-project",
         "sourceLabel": "글렌코어 공식 발표"
+      },
+      {
+        "date": "2026-12-01",
+        "company": "포스코홀딩스",
+        "title": "포스코홀딩스, 자사주 2,500억 원 매입 후 소각 결정",
+        "summary": "포스코홀딩스는 상장 자회사 지분 매각대금의 10%를 써서 자사주를 사들인 뒤 전량 소각하기로 했습니다. 매입 목표 시점은 이사회 의결일로부터 3개월 이내입니다.",
+        "sourceUrl": "https://newsroom.posco.com/kr/%ED%8F%AC%EC%8A%A4%EC%BD%94%ED%99%80%EB%94%A9%EC%8A%A4-2500%EC%96%B5-%EC%9B%90-%EA%B7%9C%EB%AA%A8-%EC%9E%90%EA%B8%B0%EC%A3%BC%EC%8B%9D-%EC%B7%A8%EB%93%9D-%EA%B2%B0%EC%A0%95-%EC%A3%BC/",
+        "sourceLabel": "포스코그룹 뉴스룸",
+        "homeCategory": "capital"
       }
     ]
   },
@@ -469,7 +525,8 @@
             "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-giredestrant-adjuvant-treatment-er-positive-her2-negative-stage-i-ii-and-iii-breast",
             "label": "미 FDA 승인 발표"
           }
-        ]
+        ],
+        "homeCategory": "regulation"
       },
       {
         "date": "2026-11-20",
@@ -493,7 +550,8 @@
         "title": "아스트라제네카, 방광암 병용요법 미국 승인 공시",
         "summary": "아스트라제네카는 임핀지와 엔포투맙 베도틴 병용요법이 미국에서 특정 근육침습성 방광암에 승인됐다고 공시했습니다.",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/901832/000165495426009811/a2426d.htm",
-        "sourceLabel": "SEC 공시"
+        "sourceLabel": "SEC 공시",
+        "homeCategory": "regulation"
       }
     ]
   },
@@ -516,7 +574,8 @@
         "title": "리치몬트 상반기 주얼리 매출 18% 증가",
         "summary": "리치몬트는 9월 말까지의 6개월간 주얼리 부문 매출이 보고 환율 기준 전년 동기보다 18% 늘었다고 발표했습니다.",
         "sourceUrl": "https://www.richemont.com/media/ztpd2qqu/ad-hoc-announcement-pursuant-to-art-53-lr-fy27-interim-results-en.pdf",
-        "sourceLabel": "리치몬트 반기 실적"
+        "sourceLabel": "리치몬트 반기 실적",
+        "homeCategory": "demand"
       },
       {
         "date": "2026-11-06",
@@ -607,7 +666,8 @@
             "value": "98억 달러",
             "baseline": "전년 동기 대비 +14%"
           }
-        ]
+        ],
+        "homeCategory": "demand"
       }
     ]
   }
