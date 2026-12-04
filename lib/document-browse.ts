@@ -5,7 +5,7 @@ import {productSearch} from './product-search';
 
 export const documentTypeLabels:Record<string,string>={transcript:'발표 전문',prepared_remarks:'발표문',earnings_release:'실적 발표',filing:'공시',presentation:'발표 자료',product_release:'제품·기술',regulatory:'규제',policy:'정책',clinical:'임상',scientific:'연구',statistics:'통계',patent:'특허',job_posting:'채용',other:'공식 발표'};
 export function documentTypeLabel(value?:string){return documentTypeLabels[value||'other']||'공식 자료';}
-const notice=/(?:sets? (?:a )?conference call|to host (?:a )?(?:technology )?webinar|will report (?:its )?(?:quarterly|financial|fiscal)|announces? (?:the )?date of|invitation to (?:a )?(?:conference|webcast)|실적\s*(?:발표\s*예정|발표\s*일정|설명회\s*개최\s*예정))/i;
+const notice=/(?:^\s*\[Invitation\]|sets? (?:a )?conference call|to host (?:a )?(?:technology )?webinar|will report (?:its )?(?:quarterly|financial|fiscal)|announces? (?:the )?date of|invitation to (?:a )?(?:conference|webcast)|실적\s*(?:발표\s*예정|발표\s*일정|설명회\s*개최\s*예정))/i;
 export function isPublicationNotice(document: Pick<ProductDocument,'title'>) {return notice.test(document.title);}
 export function documentPublicationLabel(document: Pick<ProductDocument,'title'|'document_type'>) {
  if(isPublicationNotice(document))return '발표 일정 안내';
