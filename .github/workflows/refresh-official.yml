@@ -10,6 +10,8 @@ on:
       - 'automation/sec-submissions.mjs'
       - 'config/company-onboarding.json'
       - 'automation/refresh-official.mjs'
+      - 'automation/refresh-interest.mjs'
+      - 'config/interest-topics.json'
       - 'automation/refresh-official.test.mjs'
       - 'automation/source-registry.json'
       - 'automation/sec-company-performance.mjs'
@@ -54,16 +56,22 @@ jobs:
         id: home_indicators
         continue-on-error: true
         run: node automation/refresh-indicators.mjs
+      - name: Refresh public interest observations
+        id: home_interest
+        continue-on-error: true
+        run: node automation/refresh-interest.mjs
       - name: Publish changed official data
         shell: bash
         env:
           SEC_RESULT: ${{ steps.sec_performance.outcome }}
           DOCUMENT_RESULT: ${{ steps.official_documents.outcome }}
+          INTEREST_RESULT: ${{ steps.home_interest.outcome }}
           INDICATOR_RESULT: ${{ steps.home_indicators.outcome }}
         run: |
           if [ "$SEC_RESULT" = success ]; then git add -- config/sec-company-performance.json; fi
           if [ "$DOCUMENT_RESULT" = success ]; then git add -- data/official-catalog.json data/reading-content.json; fi
           if [ "$INDICATOR_RESULT" = success ]; then git add -- config/home-indicators.json; fi
+          if [ "$INTEREST_RESULT" = success ]; then git add -- config/home-interest.json; fi
           if git diff --cached --quiet; then
             echo 'No changes to official data; no deployment needed.'
             exit 0

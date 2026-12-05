@@ -2,6 +2,7 @@ import Link from '@/lib/site-link';
 import { CatalystAgenda } from '@/components/product/catalyst-agenda';
 import { HomeBriefing } from '@/components/product/home-briefing';
 import { HomeIndicators } from '@/components/product/home-indicators';
+import { HomeInterest, HomeMarketStory } from '@/components/product/home-interest';
 import { HomeMarketStrip } from '@/components/product/home-market-strip';
 import { HomePublications } from '@/components/product/home-publications';
 import { productCatalog, productData } from '@/lib/product-data';
@@ -24,9 +25,13 @@ export default async function Home() {
       </form>
     </header>
     <HomeMarketStrip/>
+    <HomeInterest/>
     <div className="home-overview">
       <HomePublications catalog={catalog} documents={data.documents}/>
-      <HomeIndicators/>
+      <aside className="home-context">
+        <HomeMarketStory/>
+        <HomeIndicators/>
+      </aside>
     </div>
     <HomeBriefing industries={data.industries} companies={data.companies} documents={data.documents}/>
     <CatalystAgenda companies={data.members}/>

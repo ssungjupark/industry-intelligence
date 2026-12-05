@@ -1,5 +1,6 @@
 import editions from '@/config/industry-briefings.json';
 import { sourceLink } from './source-link';
+import { officialDocumentKey } from './document-performance';
 
 const categories = {
   outlook: { label: '전망 변경', priority: 3 },
@@ -36,6 +37,16 @@ export function recentPublicationWindow(now: Date) {
 
 export function latestIndustryBriefing(slug?: string) {
   return (editions as Edition[]).filter(edition => edition.industrySlug === slug).sort((a, b) => b.through.localeCompare(a.through))[0];
+}
+
+export function briefingForDocument(url: string | null) {
+  const key = officialDocumentKey(url);
+  if (!key) return null;
+  const items = (editions as Edition[]).flatMap(edition => edition.items)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  return items.find(item => officialDocumentKey(item.sourceUrl) === key)
+    ?? items.find(item => item.references?.some(source => officialDocumentKey(source.url) === key))
+    ?? null;
 }
 
 export function homeChanges(industries: { slug: string; label: string }[], additions: DatedChange[], now = new Date()) {

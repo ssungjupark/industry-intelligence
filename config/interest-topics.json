@@ -1,0 +1,15 @@
+[
+  { "label": "OpenAI", "article": "OpenAI", "href": "/search?q=OpenAI" },
+  { "label": "엔비디아", "article": "Nvidia", "href": "/companies/nvidia" },
+  { "label": "AMD", "article": "Advanced_Micro_Devices", "href": "/companies/amd" },
+  { "label": "ASML", "article": "ASML_Holding", "href": "/companies/asml" },
+  { "label": "삼성전자", "article": "Samsung_Electronics", "href": "/companies/samsung-electronics" },
+  { "label": "SK하이닉스", "article": "SK_Hynix", "href": "/search?q=SK%20Hynix" },
+  { "label": "미국 연방준비제도", "article": "Federal_Reserve", "href": "/search?q=Federal%20Reserve" },
+  { "label": "데이터센터", "article": "Data_center", "href": "/industries/ai-infrastructure" },
+  { "label": "테슬라", "article": "Tesla,_Inc.", "href": "/search?q=Tesla" },
+  { "label": "토요타", "article": "Toyota", "href": "/search?q=Toyota" },
+  { "label": "일라이 릴리", "article": "Eli_Lilly_and_Company", "href": "/search?q=Eli%20Lilly" },
+  { "label": "보잉", "article": "Boeing", "href": "/search?q=Boeing" },
+  { "label": "브렌트유", "article": "Brent_Crude", "href": "/industries/energy" }
+]

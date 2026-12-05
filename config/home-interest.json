@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-04",
+  "rows": [
+    {
+      "article": "OpenAI",
+      "views": 7497,
+      "previousTotal": 45382
+    },
+    {
+      "article": "Nvidia",
+      "views": 38123,
+      "previousTotal": 110872
+    },
+    {
+      "article": "Advanced_Micro_Devices",
+      "views": 137,
+      "previousTotal": 862
+    },
+    {
+      "article": "ASML_Holding",
+      "views": 206,
+      "previousTotal": 1082
+    },
+    {
+      "article": "Samsung_Electronics",
+      "views": 971,
+      "previousTotal": 6759
+    },
+    {
+      "article": "SK_Hynix",
+      "views": 720,
+      "previousTotal": 5048
+    },
+    {
+      "article": "Federal_Reserve",
+      "views": 989,
+      "previousTotal": 5312
+    },
+    {
+      "article": "Data_center",
+      "views": 1355,
+      "previousTotal": 10321
+    },
+    {
+      "article": "Tesla,_Inc.",
+      "views": 3081,
+      "previousTotal": 17697
+    },
+    {
+      "article": "Toyota",
+      "views": 2220,
+      "previousTotal": 15267
+    },
+    {
+      "article": "Eli_Lilly_and_Company",
+      "views": 1036,
+      "previousTotal": 7100
+    },
+    {
+      "article": "Boeing",
+      "views": 1463,
+      "previousTotal": 9403
+    },
+    {
+      "article": "Brent_Crude",
+      "views": 168,
+      "previousTotal": 1462
+    }
+  ]
+}

@@ -20,10 +20,10 @@ export function officialDocumentKey(value: string | null | undefined) {
 }
 
 type Binding = { company: string; url: string; end: string; interval: PerformanceInterval; sourceUrl: string };
-type SummaryMetric = { key: PerformanceMetric; label: string; value: string; comparison: string | null };
+type SummaryMetric = { key: PerformanceMetric; label: string; value: string; previousValue: string | null; comparison: string | null };
 export type DocumentPerformanceSummary = {
   period: string; end: string; standard: string; preliminary: boolean; sentence: string;
-  metrics: SummaryMetric[]; sourceUrl: string;
+  metrics: SummaryMetric[]; sourceUrl: string; previousSourceUrl: string | null; previousCalculationUrl: string | null;
 };
 
 const releaseBindings = new Map((bindings as Binding[]).map(binding => [officialDocumentKey(binding.url), binding]));
@@ -62,12 +62,16 @@ export function documentPerformance(document: ProductDocument, company: { id: st
   if (row.operatingProfit != null) fields.push(['operatingProfit', operating], ['operatingMargin', `${operating}률`]);
   else if (row.netIncome != null) fields.push(['netIncome', '순이익']);
   const currency = performanceCurrencies[series.currency];
+  const format = (value: number, field: PerformanceMetric) => field === 'operatingMargin'
+    ? `${percentFormatter.format(value)}%` : `${moneyFormatter.format(value / currency.divisor)} ${currency.unit}`;
   const metrics = fields.flatMap(([field, label]) => {
     const value = performanceValue(row, field);
+    const previousValue = previous ? performanceValue(previous, field) : null;
     return value === null ? [] : [{
       key: field,
       label,
-      value: field === 'operatingMargin' ? `${percentFormatter.format(value)}%` : `${moneyFormatter.format(value / currency.divisor)} ${currency.unit}`,
+      value: format(value, field),
+      previousValue: previousValue === null ? null : format(previousValue, field),
       comparison: previous ? yearOverYear(row, previous, field) : null,
     }];
   });
@@ -75,5 +79,7 @@ export function documentPerformance(document: ProductDocument, company: { id: st
     period, end: row.end, standard: series.standard, preliminary: row.preliminary ?? false,
     sentence: `${company.name}의 ${period} ${metrics.slice(0, 2).map(metric => `${metric.label} ${metric.value}`).join(', ')}입니다.`,
     metrics, sourceUrl,
+    previousSourceUrl: sourceLink(previous?.sourceUrl),
+    previousCalculationUrl: sourceLink(previous?.calculationBaseUrl),
   };
 }
