@@ -20416,16 +20416,6 @@
     "fiscalYearLabels": true,
     "quarters": [
       {
-        "year": 2023,
-        "quarter": 4,
-        "end": "2023-10-31",
-        "revenue": 13817,
-        "operatingProfit": 1014,
-        "netIncome": 974,
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/47217/000004721725000071/0000047217-25-000071-index.htm",
-        "calculationBaseUrl": "https://www.sec.gov/Archives/edgar/data/47217/000004721724000070/0000047217-24-000070-index.htm"
-      },
-      {
         "year": 2024,
         "quarter": 1,
         "end": "2024-01-31",
@@ -20525,19 +20515,19 @@
         "operatingProfit": 892,
         "netIncome": 661,
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000051/0000047217-26-000051-index.htm"
+      },
+      {
+        "year": 2026,
+        "quarter": 4,
+        "end": "2026-10-31",
+        "revenue": 16004,
+        "operatingProfit": 844,
+        "netIncome": 769,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000057/0000047217-26-000057-index.htm",
+        "calculationBaseUrl": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000051/0000047217-26-000051-index.htm"
       }
     ],
     "reportedHalves": [
-      {
-        "year": 2023,
-        "half": 2,
-        "end": "2023-10-31",
-        "revenue": 27013,
-        "operatingProfit": 1966,
-        "netIncome": 1740,
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/47217/000004721725000071/0000047217-25-000071-index.htm",
-        "calculationBaseUrl": "https://www.sec.gov/Archives/edgar/data/47217/000004721724000041/0000047217-24-000041-index.htm"
-      },
       {
         "year": 2024,
         "half": 1,
@@ -20584,6 +20574,16 @@
         "operatingProfit": 1371,
         "netIncome": 995,
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000029/0000047217-26-000029-index.htm"
+      },
+      {
+        "year": 2026,
+        "half": 2,
+        "end": "2026-10-31",
+        "revenue": 31681,
+        "operatingProfit": 1736,
+        "netIncome": 1430,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000057/0000047217-26-000057-index.htm",
+        "calculationBaseUrl": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000029/0000047217-26-000029-index.htm"
       }
     ]
   },
@@ -30051,15 +30051,6 @@
     "quarters": [
       {
         "year": 2024,
-        "quarter": 3,
-        "end": "2023-10-31",
-        "revenue": 734.173,
-        "operatingProfit": -260.623,
-        "netIncome": -214.251,
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1640147/000164014724000250/0001640147-24-000250-index.htm"
-      },
-      {
-        "year": 2024,
         "quarter": 4,
         "end": "2024-01-31",
         "revenue": 774.699,
@@ -30159,6 +30150,15 @@
         "operatingProfit": -262.967,
         "netIncome": -191.72,
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000037/0001640147-26-000037-index.htm"
+      },
+      {
+        "year": 2027,
+        "quarter": 3,
+        "end": "2026-10-31",
+        "revenue": 1735.375,
+        "operatingProfit": -224.513,
+        "netIncome": -228.789,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000051/0001640147-26-000051-index.htm"
       }
     ],
     "reportedHalves": [
