@@ -1,11 +1,51 @@
 [
   {
+    "slug": "openai-nvidia-ai-market",
     "date": "2026-12-05",
-    "title": "OpenAI 매출 목표 우려에 흔들린 AI 관련주",
-    "summary": "월스트리트저널은 OpenAI의 4분기 매출이 회사 내부 목표에 못 미치고 있다고 보도했습니다. 더스쿠프와 AP는 이 보도가 나온 뒤 한국 증시와 미국 AI 관련주가 하락했다고 전했습니다.",
-    "sources": [
-      { "label": "더스쿠프", "url": "https://www.thescoop.co.kr/news/articleView.html?idxno=312544" },
-      { "label": "AP", "url": "https://apnews.com/article/241e864d287230b0b68d809d508db46d" }
+    "title": "OpenAI 매출 목표 우려와 엔비디아 주가 하락",
+    "summary": "12월 4일 OpenAI의 4분기 내부 매출 목표에 관한 보도가 나왔고, 같은 날 엔비디아와 한국 반도체주가 하락했습니다. 엔비디아는 같은 날 분기보고서 제출 지연을 별도로 공시했습니다.",
+    "interestArticles": ["OpenAI", "Nvidia"],
+    "related": [
+      { "label": "OpenAI 관련 공식자료", "href": "/search?q=OpenAI" },
+      { "label": "엔비디아", "href": "/companies/nvidia" },
+      { "label": "반도체 산업", "href": "/industries/semiconductor" }
+    ],
+    "timeline": [
+      {
+        "date": "2026-12-04",
+        "kind": "보도",
+        "title": "OpenAI의 4분기 내부 매출 목표 관련 보도",
+        "summary": "AP는 월스트리트저널을 인용해 OpenAI가 4분기 내부 매출 목표에 못 미치고 있다고 전했습니다. AP는 이날 엔비디아 등 미국 AI 관련주의 하락도 보도했습니다.",
+        "sources": [{ "label": "AP", "url": "https://apnews.com/article/241e864d287230b0b68d809d508db46d" }]
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "공시",
+        "title": "엔비디아, 분기보고서 제출 지연 공시",
+        "summary": "엔비디아는 10월 25일 종료 분기의 10-Q를 기한 내 내지 못한다고 SEC에 통지했습니다.",
+        "sources": [{ "label": "SEC · Form NT 10-Q", "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm" }]
+      },
+      {
+        "date": "2026-12-05",
+        "kind": "보도",
+        "title": "더스쿠프, 한국 증시와 반도체주 하락 정리",
+        "summary": "더스쿠프는 4일 코스피와 코스닥이 5% 넘게 하락했고, 삼성전자와 SK하이닉스도 각각 6%대 하락했다고 보도했습니다.",
+        "sources": [{ "label": "더스쿠프", "url": "https://www.thescoop.co.kr/news/articleView.html?idxno=312544" }]
+      },
+      {
+        "date": "2026-12-07",
+        "kind": "후속 보도",
+        "title": "주 초에도 AI 관련주에 신중한 분위기",
+        "summary": "AP는 월요일 아시아 주요 증시가 엇갈린 가운데 AI 관련주에 대한 경계감이 이어졌다고 전했습니다.",
+        "sources": [{ "label": "AP · 12월 7일 시장 보도", "url": "https://apnews.com/article/795ecad8f6e3515f40aa5e31b46a5fb4" }]
+      }
+    ],
+    "background": [
+      {
+        "date": "2025-09-22",
+        "label": "OpenAI·엔비디아 AI 인프라 협력 의향서",
+        "url": "https://openai.com/index/openai-nvidia-systems-partnership/"
+      }
     ]
   }
 ]

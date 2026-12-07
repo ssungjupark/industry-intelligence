@@ -22,16 +22,22 @@ function dailyViews(payload) {
 
 export function interestSnapshot(series, through) {
   const last = Date.parse(through);
+  const articles = series.map(({ article, payload }) => ({ article, values: dailyViews(payload) }));
   for (let age = 0; age <= 4; age++) {
     const date = day(last - age * dayMs);
-    const rows = series.flatMap(({ article, payload }) => {
-      const values = dailyViews(payload);
+    const rows = articles.flatMap(({ article, values }) => {
       const views = values.get(date);
       const prior = Array.from({ length: 7 }, (_, index) => values.get(day(last - (age + index + 1) * dayMs)));
       if (views === undefined || prior.some(value => value === undefined)) return [];
       return [{ article, views, previousTotal: prior.reduce((sum, value) => sum + value, 0) }];
     });
-    if (rows.length && rows.length >= Math.ceil(series.length * 0.75)) return { date, rows };
+    if (rows.length && rows.length >= Math.ceil(series.length * 0.75)) {
+      const history = articles.map(({ article, values }) => ({
+        article,
+        days: [...values].filter(([when]) => when <= date).map(([date, views]) => ({ date, views })),
+      }));
+      return { date, rows, history };
+    }
   }
   return null;
 }
@@ -62,11 +68,29 @@ export async function refreshInterest({ now = new Date(), dryRun = false } = {})
   const next = interestSnapshot(rows, through);
   if (!next) throw Error('Wikimedia did not provide a common observation day with sufficient coverage');
   const previous = JSON.parse((await readFile(outputFile, 'utf8')).replace(/^\uFEFF/, ''));
-  if (!priorIsBetter(previous, next) && !dryRun && JSON.stringify(previous) !== JSON.stringify(next)) {
-    await writeFile(outputFile, JSON.stringify(next, null, 2) + '\n');
+  const ranking = priorIsBetter(previous, next) ? previous : next;
+  const merged = { ...ranking, history: mergeInterestHistory(previous.history, next.history, ranking.date) };
+  if (!dryRun && JSON.stringify(previous) !== JSON.stringify(merged)) {
+    await writeFile(outputFile, JSON.stringify(merged, null, 2) + '\n');
   }
   console.log(`Wikimedia interest: ${next.date}, ${next.rows.length}/${topics.length} topics`);
   return next;
+}
+
+export function mergeInterestHistory(previous = [], next = [], through) {
+  const first = day(Date.parse(through) - 44 * dayMs);
+  const articles = new Map();
+  for (const entry of [...previous, ...next]) {
+    if (!articles.has(entry.article)) articles.set(entry.article, new Map());
+    const values = articles.get(entry.article);
+    for (const { date, views } of entry.days) {
+      if (date >= first && date <= through) values.set(date, views);
+    }
+  }
+  return [...articles].flatMap(([article, values]) => values.size ? [{
+    article,
+    days: [...values].sort(([a], [b]) => a.localeCompare(b)).map(([date, views]) => ({ date, views })),
+  }] : []);
 }
 
 function priorIsBetter(previous, next) {
