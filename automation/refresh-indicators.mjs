@@ -146,45 +146,6 @@ async function getCrudeStocks() {
   return { ...row, sourceUrl: eiaUrl };
 }
 
-const marketSeries = {
-  'usd-krw': 'DEXKOUS',
-  'wti-spot': 'DCOILWTICO',
-};
-
-export function parseDailyMarketQuote(html, series, through = new Date().toISOString().slice(0, 10)) {
-  const $ = load(html);
-  const labelled = $('table[aria-label^="metadata"] tr').toArray().some(row =>
-    clean($(row).children('th').text()) === 'Series ID' && clean($(row).children('td').text()) === series);
-  if (!labelled) return null;
-
-  const tableRows = $('#data-table-observations tbody tr').toArray().map(row =>
-    $(row).children('th, td').map((_, cell) => clean($(cell).text())).get());
-  // FRED stores most observations in a text block and appends them to the table in the browser.
-  const extraRows = $('#extra-rows').text().split('#').slice(1).map(row => row.split('|').map(clean));
-  const observations = new Map();
-  for (const [label, raw] of [...tableRows, ...extraRows]) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(label ?? '') || label > through || !/^-?\d+(?:\.\d+)?$/.test(raw ?? '')) continue;
-    const date = new Date(label);
-    if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== label) continue;
-    const value = Number(raw);
-    if (Number.isFinite(value) && (series !== marketSeries['usd-krw'] || value > 0)) observations.set(label, value);
-  }
-  if (observations.size < 2) return null;
-  const [[period, value], [, previous]] = [...observations].sort(([a], [b]) => b.localeCompare(a));
-  const change = previous > 0 ? Number(((value / previous - 1) * 100).toFixed(2)) : null;
-  return { period, value, change };
-}
-
-async function getMarketQuote(previous) {
-  const series = marketSeries[previous.id];
-  if (!series) return previous;
-  const host = 'fred.stlouisfed.org';
-  const response = await officialResponse(`https://${host}/data/${series}`, host);
-  const observation = parseDailyMarketQuote(await response.text(), series);
-  if (!observation) throw Error('No dated observations for ' + series);
-  return observation.period >= previous.period ? { ...previous, ...observation } : previous;
-}
-
 const sources = {
   'semiconductor-sales': getSemiconductorSales,
   'eu-bev-share': getEuropeanRegistrations,
@@ -205,11 +166,9 @@ export async function refreshIndicators(file, { dryRun = false } = {}) {
   const current = JSON.parse(await readFile(file, 'utf8'));
   const rows = await Promise.all(current.map(async (previous) => {
     const source = sources[previous.id];
-    if (previous.scope !== 'market' && !source) return previous;
+    if (!source) return previous;
     try {
-      const next = previous.scope === 'market'
-        ? await getMarketQuote(previous)
-        : applyObservation(previous, await source());
+      const next = applyObservation(previous, await source());
       console.log(previous.id + ': ' + next.period + (next.publishedAt ? ' (' + next.publishedAt + ')' : ''));
       return next;
     } catch (error) {
