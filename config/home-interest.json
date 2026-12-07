@@ -1,70 +1,70 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "rows": [
     {
       "article": "OpenAI",
-      "views": 5707,
-      "previousTotal": 47010
+      "views": 5910,
+      "previousTotal": 47625
     },
     {
       "article": "Nvidia",
-      "views": 19884,
-      "previousTotal": 133063
+      "views": 12591,
+      "previousTotal": 141381
     },
     {
       "article": "Advanced_Micro_Devices",
-      "views": 133,
-      "previousTotal": 878
+      "views": 155,
+      "previousTotal": 891
     },
     {
       "article": "ASML_Holding",
-      "views": 192,
-      "previousTotal": 1129
+      "views": 134,
+      "previousTotal": 1177
     },
     {
       "article": "Samsung_Electronics",
-      "views": 796,
-      "previousTotal": 6855
+      "views": 778,
+      "previousTotal": 6747
     },
     {
       "article": "SK_Hynix",
-      "views": 642,
-      "previousTotal": 5026
+      "views": 572,
+      "previousTotal": 4966
     },
     {
       "article": "Federal_Reserve",
-      "views": 753,
-      "previousTotal": 5579
+      "views": 914,
+      "previousTotal": 5767
     },
     {
       "article": "Data_center",
-      "views": 1152,
-      "previousTotal": 10190
+      "views": 979,
+      "previousTotal": 10060
     },
     {
       "article": "Tesla,_Inc.",
-      "views": 2078,
-      "previousTotal": 18528
+      "views": 2217,
+      "previousTotal": 18399
     },
     {
       "article": "Toyota",
-      "views": 1942,
-      "previousTotal": 15371
+      "views": 2093,
+      "previousTotal": 15145
     },
     {
       "article": "Eli_Lilly_and_Company",
-      "views": 869,
-      "previousTotal": 7196
+      "views": 1007,
+      "previousTotal": 7177
     },
     {
       "article": "Boeing",
-      "views": 1433,
-      "previousTotal": 9538
+      "views": 1451,
+      "previousTotal": 9674
     },
     {
       "article": "Brent_Crude",
-      "views": 119,
-      "previousTotal": 1392
+      "views": 151,
+      "previousTotal": 1338
     }
   ]
 }
