@@ -269,7 +269,7 @@
 .market-strip { margin: 0 0 20px; }
 .market-strip-items {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   list-style: none;
   padding: 0;
   margin: 0;
@@ -340,11 +340,6 @@
 .home-briefing-list .visitor-source-links { display: flex; flex-wrap: wrap; gap: 4px 10px; }
 .home-briefing-list .visitor-source-links a + a { margin-inline-start: 0; }
 
-@media (max-width: 850px) {
-  .market-strip-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .market-strip-items li:nth-child(odd) { border-inline-start: 0; }
-  .market-strip-items li:nth-child(n + 3) { border-top: 1px solid var(--line); }
-}
 @media (max-width: 560px) {
   .market-strip { margin-bottom: 18px; }
   .market-strip-items li { padding-inline: 4px; }

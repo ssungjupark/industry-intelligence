@@ -1,6 +1,4 @@
 const markets = [
-  { symbol: 'AMEX:EWY', label: '한국 주식 ETF (EWY)' },
-  { symbol: 'AMEX:SPY', label: 'S&P 500 ETF (SPY)' },
   { symbol: 'FX_IDC:USDKRW', label: '원·달러 환율' },
   { symbol: 'TVC:USOIL', label: 'WTI 유가 (CFD)' },
 ];
