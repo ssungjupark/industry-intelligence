@@ -7393,15 +7393,6 @@
     "quarters": [
       {
         "year": 2024,
-        "quarter": 3,
-        "end": "2023-10-29",
-        "revenue": 18120,
-        "operatingProfit": 10417,
-        "netIncome": 9243,
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/0001045810-24-000316-index.htm"
-      },
-      {
-        "year": 2024,
         "quarter": 4,
         "end": "2024-01-28",
         "revenue": 22103,
@@ -7501,6 +7492,15 @@
         "operatingProfit": 63734,
         "netIncome": 59688,
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/0001045810-26-000075-index.htm"
+      },
+      {
+        "year": 2027,
+        "quarter": 3,
+        "end": "2026-10-25",
+        "revenue": 115844,
+        "operatingProfit": 77520,
+        "netIncome": 65287,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.htm"
       }
     ],
     "reportedHalves": [
@@ -17373,15 +17373,6 @@
     "quarters": [
       {
         "year": 2024,
-        "quarter": 3,
-        "end": "2023-11-05",
-        "revenue": 762.838,
-        "operatingProfit": 74.211,
-        "netIncome": 70.389,
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1474432/000162828024050852/0001628280-24-050852-index.htm"
-      },
-      {
-        "year": 2024,
         "quarter": 4,
         "end": "2024-02-04",
         "revenue": 789.805,
@@ -17481,6 +17472,15 @@
         "operatingProfit": 63.155,
         "netIncome": 74.149,
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1474432/000147443226000088/0001474432-26-000088-index.htm"
+      },
+      {
+        "year": 2027,
+        "quarter": 3,
+        "end": "2026-11-01",
+        "revenue": 1459.791,
+        "operatingProfit": 150.057,
+        "netIncome": 100.395,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1474432/000147443226000114/0001474432-26-000114-index.htm"
       }
     ],
     "reportedHalves": [
