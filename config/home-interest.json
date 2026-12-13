@@ -1,70 +1,70 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "rows": [
     {
       "article": "OpenAI",
-      "views": 7600,
-      "previousTotal": 47782
+      "views": 6048,
+      "previousTotal": 47885
     },
     {
       "article": "Nvidia",
-      "views": 8574,
-      "previousTotal": 117228
+      "views": 4920,
+      "previousTotal": 87679
     },
     {
       "article": "Advanced_Micro_Devices",
-      "views": 82,
-      "previousTotal": 933
+      "views": 69,
+      "previousTotal": 878
     },
     {
       "article": "ASML_Holding",
-      "views": 95,
-      "previousTotal": 1151
+      "views": 81,
+      "previousTotal": 1040
     },
     {
       "article": "Samsung_Electronics",
-      "views": 901,
-      "previousTotal": 6765
+      "views": 781,
+      "previousTotal": 6695
     },
     {
       "article": "SK_Hynix",
-      "views": 562,
-      "previousTotal": 4192
+      "views": 432,
+      "previousTotal": 4034
     },
     {
       "article": "Federal_Reserve",
-      "views": 1441,
-      "previousTotal": 11242
+      "views": 923,
+      "previousTotal": 11694
     },
     {
       "article": "Data_center",
-      "views": 1311,
-      "previousTotal": 9418
+      "views": 1064,
+      "previousTotal": 9374
     },
     {
       "article": "Tesla,_Inc.",
-      "views": 1869,
-      "previousTotal": 18832
+      "views": 1979,
+      "previousTotal": 17620
     },
     {
       "article": "Toyota",
-      "views": 1975,
-      "previousTotal": 14391
+      "views": 1752,
+      "previousTotal": 14146
     },
     {
       "article": "Eli_Lilly_and_Company",
-      "views": 930,
-      "previousTotal": 7459
+      "views": 803,
+      "previousTotal": 7353
     },
     {
       "article": "Boeing",
-      "views": 1335,
-      "previousTotal": 10034
+      "views": 1078,
+      "previousTotal": 9906
     },
     {
       "article": "Brent_Crude",
-      "views": 353,
-      "previousTotal": 1188
+      "views": 158,
+      "previousTotal": 1373
     }
   ],
   "history": [
@@ -138,6 +138,10 @@
         {
           "date": "2026-12-11",
           "views": 7600
+        },
+        {
+          "date": "2026-12-12",
+          "views": 6048
         }
       ]
     },
@@ -211,6 +215,10 @@
         {
           "date": "2026-12-11",
           "views": 8574
+        },
+        {
+          "date": "2026-12-12",
+          "views": 4920
         }
       ]
     },
@@ -284,6 +292,10 @@
         {
           "date": "2026-12-11",
           "views": 82
+        },
+        {
+          "date": "2026-12-12",
+          "views": 69
         }
       ]
     },
@@ -357,6 +369,10 @@
         {
           "date": "2026-12-11",
           "views": 95
+        },
+        {
+          "date": "2026-12-12",
+          "views": 81
         }
       ]
     },
@@ -430,6 +446,10 @@
         {
           "date": "2026-12-11",
           "views": 901
+        },
+        {
+          "date": "2026-12-12",
+          "views": 781
         }
       ]
     },
@@ -503,6 +523,10 @@
         {
           "date": "2026-12-11",
           "views": 562
+        },
+        {
+          "date": "2026-12-12",
+          "views": 432
         }
       ]
     },
@@ -576,6 +600,10 @@
         {
           "date": "2026-12-11",
           "views": 1441
+        },
+        {
+          "date": "2026-12-12",
+          "views": 923
         }
       ]
     },
@@ -649,6 +677,10 @@
         {
           "date": "2026-12-11",
           "views": 1311
+        },
+        {
+          "date": "2026-12-12",
+          "views": 1064
         }
       ]
     },
@@ -722,6 +754,10 @@
         {
           "date": "2026-12-11",
           "views": 1869
+        },
+        {
+          "date": "2026-12-12",
+          "views": 1979
         }
       ]
     },
@@ -795,6 +831,10 @@
         {
           "date": "2026-12-11",
           "views": 1975
+        },
+        {
+          "date": "2026-12-12",
+          "views": 1752
         }
       ]
     },
@@ -868,6 +908,10 @@
         {
           "date": "2026-12-11",
           "views": 930
+        },
+        {
+          "date": "2026-12-12",
+          "views": 803
         }
       ]
     },
@@ -941,6 +985,10 @@
         {
           "date": "2026-12-11",
           "views": 1335
+        },
+        {
+          "date": "2026-12-12",
+          "views": 1078
         }
       ]
     },
@@ -1014,6 +1062,10 @@
         {
           "date": "2026-12-11",
           "views": 353
+        },
+        {
+          "date": "2026-12-12",
+          "views": 158
         }
       ]
     }
