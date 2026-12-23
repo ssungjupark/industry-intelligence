@@ -11,11 +11,11 @@
   {
     "id": "eu-bev-share",
     "industrySlug": "automotive",
-    "period": "2026-10",
-    "publishedAt": "2026-11-24",
-    "value": 23.4,
-    "change": 7,
-    "sourceUrl": "https://www.acea.auto/pc-registrations/new-car-registrations-5-4-in-october-2026-year-to-date-battery-electric-23-4-market-share/"
+    "period": "2026-11",
+    "publishedAt": "2026-12-22",
+    "value": 24.2,
+    "change": 7.3,
+    "sourceUrl": "https://www.acea.auto/pc-registrations/new-car-registrations-5-6-in-november-2026-yearto-date-battery-electric-24-2-market-share/"
   },
   {
     "id": "us-crude-stocks",
